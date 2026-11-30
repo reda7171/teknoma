@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link } from '@/i18n/routing'
 import ImageWithFallback from '@/components/ImageWithFallback'
+import type { HomeSlideConfig } from '@/lib/actions/home-slides'
 import {
   ChevronLeft,
   ChevronRight,
@@ -214,14 +215,18 @@ const SLIDE_ICONS = {
 export default function PetHomeSlider({
   locale,
   featuredProducts = [],
+  customSlides = [],
 }: {
   locale: string
   featuredProducts?: SliderProductPreview[]
+  customSlides?: HomeSlideConfig[]
 }) {
   const lang = (locale in SLIDES_BY_LOCALE ? locale : 'fr') as 'fr' | 'en' | 'ar'
+  const activeCustomSlides = customSlides.filter((s) => s.active && s.image)
+  const useCustom = activeCustomSlides.length > 0
   const baseSlides = SLIDES_BY_LOCALE[lang]
 
-  // Associer un produit réel du catalogue à chaque slide selon sa catégorie
+  // Associer un produit réel du catalogue à chaque slide par défaut
   const slides: SlideItem[] = baseSlides.map((slide, idx) => {
     const matched =
       featuredProducts.find((p) => {
@@ -235,25 +240,164 @@ export default function PetHomeSlider({
     return { ...slide, product: matched }
   })
 
+  const totalCount = useCustom ? activeCustomSlides.length : slides.length
   const [active, setActive] = useState(0)
   const [paused, setPaused] = useState(false)
   const touchStartX = useRef<number | null>(null)
 
   const next = useCallback(() => {
-    setActive((prev) => (prev + 1) % slides.length)
-  }, [slides.length])
+    setActive((prev) => (prev + 1) % totalCount)
+  }, [totalCount])
 
   const prev = useCallback(() => {
-    setActive((prev) => (prev - 1 + slides.length) % slides.length)
-  }, [slides.length])
+    setActive((prev) => (prev - 1 + totalCount) % totalCount)
+  }, [totalCount])
 
   useEffect(() => {
-    if (paused) return
+    if (paused || totalCount <= 1) return
     const timer = setInterval(next, 5500)
     return () => clearInterval(timer)
-  }, [paused, next])
+  }, [paused, next, totalCount])
 
-  const current = slides[active]
+  const safeIndex = active % totalCount
+
+  // Mode Bannières Plein Slide configurées depuis /admin/sliders
+  if (useCustom) {
+    const cur = activeCustomSlides[safeIndex]
+    const hasTextOverlay = Boolean(cur.title || cur.badge || cur.subtitle || cur.ctaLabel)
+    const bannerContent = (
+      <div className="relative h-[220px] w-full overflow-hidden bg-[#1A1C1F] sm:h-[340px] lg:h-[430px]">
+        {cur.mobileImage ? (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={cur.mobileImage}
+              alt={cur.title || 'Tekno Store'}
+              className="h-full w-full object-cover sm:hidden"
+            />
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={cur.image}
+              alt={cur.title || 'Tekno Store'}
+              className="hidden h-full w-full object-cover sm:block"
+            />
+          </>
+        ) : (
+          /* eslint-disable-next-line @next/next/no-img-element */
+          <img
+            src={cur.image}
+            alt={cur.title || 'Tekno Store'}
+            className="h-full w-full object-cover"
+          />
+        )}
+
+        {hasTextOverlay ? (
+          <div
+            className="absolute inset-0 flex flex-col justify-center px-6 sm:px-14"
+            style={{
+              background: `linear-gradient(90deg, rgba(0,0,0,${(cur.overlayOpacity ?? 35) / 100}) 0%, rgba(0,0,0,0.05) 100%)`,
+            }}
+          >
+            {cur.badge && (
+              <span className="w-fit rounded-full bg-[#75C300] px-3.5 py-1 text-xs font-black text-[#1A1C1F]">
+                {cur.badge}
+              </span>
+            )}
+            {cur.title ? (
+              <h1 className="mt-3 max-w-2xl font-sans text-2xl font-black leading-tight text-white sm:text-4xl lg:text-5xl">
+                {cur.title}
+              </h1>
+            ) : (
+              <h1 className="sr-only">Tekno Store — Smartphones, PC, Mac & Accessoires au Maroc</h1>
+            )}
+            {cur.subtitle && (
+              <p className="mt-2.5 max-w-xl text-xs text-gray-200 sm:text-base">{cur.subtitle}</p>
+            )}
+            {cur.ctaLabel && (
+              <span className="mt-5 inline-flex w-fit items-center gap-2 rounded-full bg-[#75C300] px-6 py-2.5 text-xs font-black text-[#1A1C1F] shadow-sm sm:text-sm">
+                <span>{cur.ctaLabel}</span>
+                <ArrowUpRight className="h-4 w-4" />
+              </span>
+            )}
+          </div>
+        ) : (
+          <h1 className="sr-only">Tekno Store — Smartphones, PC, Mac & Accessoires au Maroc</h1>
+        )}
+      </div>
+    )
+
+    return (
+      <section
+        aria-roledescription="carousel"
+        aria-label="Promotions Tekno Store"
+        className="border-b border-gray-200 bg-[#F0EFF2] pt-4 pb-2 sm:pt-6 sm:pb-4"
+        onMouseEnter={() => setPaused(true)}
+        onMouseLeave={() => setPaused(false)}
+        onTouchStart={(e) => {
+          touchStartX.current = e.touches[0]?.clientX ?? null
+        }}
+        onTouchEnd={(e) => {
+          if (touchStartX.current === null) return
+          const diff = touchStartX.current - (e.changedTouches[0]?.clientX ?? touchStartX.current)
+          if (Math.abs(diff) > 45) {
+            if (diff > 0) next()
+            else prev()
+          }
+          touchStartX.current = null
+        }}
+      >
+        <div className="mx-auto max-w-7xl px-4 sm:px-8">
+          <div className="relative overflow-hidden rounded-3xl shadow-lg">
+            {cur.ctaHref ? (
+              <Link href={cur.ctaHref} className="block">
+                {bannerContent}
+              </Link>
+            ) : (
+              bannerContent
+            )}
+
+            {totalCount > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={prev}
+                  aria-label={lang === 'ar' ? 'السابق' : lang === 'en' ? 'Previous slide' : 'Slide précédente'}
+                  className="absolute start-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-xs transition hover:bg-black/75"
+                >
+                  <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+                </button>
+                <button
+                  type="button"
+                  onClick={next}
+                  aria-label={lang === 'ar' ? 'التالي' : lang === 'en' ? 'Next slide' : 'Slide suivante'}
+                  className="absolute end-3 top-1/2 z-20 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-black/45 text-white backdrop-blur-xs transition hover:bg-black/75"
+                >
+                  <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+                </button>
+
+                <div className="absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-2">
+                  {activeCustomSlides.map((s, idx) => (
+                    <button
+                      key={s.id}
+                      type="button"
+                      onClick={() => setActive(idx)}
+                      aria-label={`Slide ${idx + 1}`}
+                      aria-current={idx === safeIndex ? 'true' : undefined}
+                      className={`h-2 rounded-full transition-all ${
+                        idx === safeIndex ? 'w-7 bg-[#75C300]' : 'w-2 bg-white/50 hover:bg-white/80'
+                      }`}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+        </div>
+      </section>
+    )
+  }
+
+  const current = slides[safeIndex]
   const SlideIcon = SLIDE_ICONS[current.iconName]
 
   return (
@@ -292,7 +436,7 @@ export default function PetHomeSlider({
 
           <div className="relative grid min-h-[300px] items-center gap-6 px-6 py-8 sm:min-h-[340px] sm:px-12 sm:py-10 lg:grid-cols-[1.25fr_0.75fr]">
             {/* Texte & CTA */}
-            <div className="z-10">
+            <div className="z-10 order-2 lg:order-1">
               <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-3.5 py-1.5 text-xs font-bold tracking-wide text-[#75C300]">
                 <SlideIcon className="h-3.5 w-3.5" />
                 <span>{current.badge}</span>
@@ -335,29 +479,29 @@ export default function PetHomeSlider({
             </div>
 
             {/* Aperçu produit du catalogue */}
-            <div className="z-10 flex justify-center lg:justify-end">
+            <div className="z-10 order-1 flex justify-center lg:order-2 lg:justify-end">
               {current.product ? (
                 <Link
                   href={`/products/${current.product.id}`}
-                  className="group flex w-full max-w-[290px] items-center gap-4 rounded-2xl border border-white/15 bg-white/95 p-3.5 text-[#1A1C1F] shadow-2xl transition hover:-translate-y-1 sm:flex-col sm:items-stretch sm:p-4"
+                  className="group flex w-full flex-col items-stretch gap-3.5 rounded-2xl border border-white/15 bg-white/95 p-4 text-[#1A1C1F] shadow-2xl transition hover:-translate-y-1 sm:max-w-[290px]"
                 >
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl bg-gray-50 sm:h-40 sm:w-full">
+                  <div className="relative h-52 w-full shrink-0 overflow-hidden rounded-xl bg-gray-50 sm:h-40">
                     <ImageWithFallback
                       src={current.product.image}
                       alt={current.product.title}
                       fallback="/book-placeholder.png"
-                      className="h-full w-full object-contain p-2 transition-transform duration-300 group-hover:scale-105"
+                      className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                       priority={active === 0}
                     />
                   </div>
                   <div className="min-w-0 flex-1">
-                    <p className="text-[10px] font-bold uppercase tracking-wider text-[#1976D2]">
+                    <p className="text-[11px] font-bold uppercase tracking-wider text-[#1976D2] sm:text-[10px]">
                       {current.product.author || 'Tekno Store'}
                     </p>
-                    <p className="mt-0.5 line-clamp-2 text-xs font-bold text-[#1A1C1F] sm:text-sm">
+                    <p className="mt-1 line-clamp-2 text-base font-black text-[#1A1C1F] sm:text-sm sm:font-bold">
                       {current.product.title}
                     </p>
-                    <p className="mt-1.5 text-base font-black text-[#1A1C1F]">
+                    <p className="mt-1.5 text-lg font-black text-[#1A1C1F] sm:text-base">
                       {current.product.price.toLocaleString('fr-FR')}{' '}
                       <span className="text-xs font-bold text-[#1976D2]">DH</span>
                     </p>

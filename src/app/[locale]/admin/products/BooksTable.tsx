@@ -1430,7 +1430,13 @@ Do not add explanatory text outside the JSON array or code block.`
                                                                                     : displayTitle}
                                                                             </Link>
                                                                         </div>
-                                                                        <div className="text-sm text-gray-500">{book.author}</div>
+                                                                        <Link
+                                            href={`/admin/products?search=${encodeURIComponent(book.author)}`}
+                                            className="inline-flex items-center rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-bold text-[#1976D2] hover:bg-blue-100 transition-colors"
+                                            title={`Filtrer par marque : ${book.author}`}
+                                        >
+                                            {book.author}
+                                        </Link>
                                                                         <div className="mt-1 flex max-w-[190px] flex-wrap items-center gap-1">
                                                                             <span className={`px-1.5 py-0.5 text-[8px] font-black uppercase tracking-tighter rounded-md border ${book.isOriginal ? 'bg-amber-100 text-amber-700 border-amber-200' : 'bg-gray-100 text-gray-600 border-gray-200'}`}>
                                                                                 {book.isOriginal ? 'Original' : 'Copie'}
@@ -1915,7 +1921,12 @@ Do not add explanatory text outside the JSON array or code block.`
                                             </div>
                                         )}
                                         <p className="text-xs text-gray-500 mt-1 truncate flex items-center flex-wrap gap-1">
-                                            <span>{book.author}</span>
+                                            <Link
+                                            href={`/admin/products?search=${encodeURIComponent(book.author)}`}
+                                            className="inline-flex items-center rounded-full bg-blue-50 px-2 py-0.5 text-[11px] font-bold text-[#1976D2] hover:bg-blue-100"
+                                        >
+                                            {book.author}
+                                        </Link>
                                             {book.sellerSku && (
                                                 <a
                                                     href={`https://www.jumia.ma/catalog/?q=${encodeURIComponent(book.title)}`}

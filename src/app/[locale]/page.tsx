@@ -10,6 +10,7 @@ import { Link } from '@/i18n/routing'
 import { getPetCopy } from '@/lib/pets'
 import { prisma } from '@/lib/prisma'
 import { getSetting } from '@/lib/actions/site-settings'
+import { getHomeSlides } from '@/lib/actions/home-slides'
 import {
   ArrowUpRight,
   Smartphone,
@@ -60,7 +61,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const { locale } = await params
   const c = getPetCopy(locale)
 
-  const [products, pinnedSettingId] = await Promise.all([
+  const [products, pinnedSettingId, customSlides] = await Promise.all([
     prisma.book.findMany({
       where: { active: true, status: 'APPROVED' },
       orderBy: { createdAt: 'desc' },
@@ -77,7 +78,8 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
       },
       take: 120
     }),
-    getSetting('hero_pinned_book_id')
+    getSetting('hero_pinned_book_id'),
+    getHomeSlides()
   ])
 
   let pinnedProduct = null
@@ -134,6 +136,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         {/* SLIDER PROMO / MISES EN AVANT APRÈS LE MENU */}
         <PetHomeSlider
           locale={locale}
+          customSlides={customSlides}
           featuredProducts={products.slice(0, 6).map((p) => {
             let img = p.image
             try {

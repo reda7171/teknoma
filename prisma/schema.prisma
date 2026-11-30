@@ -1624,3 +1624,18 @@ model SupplierContact {
   @@index([phone])
   @@map("supplier_contacts")
 }
+
+model Brand {
+  id           String   @id @default(uuid())
+  name         String   @unique @db.VarChar(100)
+  slug         String   @unique @db.VarChar(120)
+  logo         String?  @db.VarChar(500)
+  description  String?  @db.VarChar(500)
+  displayOrder Int      @default(0)
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([active, displayOrder])
+  @@map("brands")
+}

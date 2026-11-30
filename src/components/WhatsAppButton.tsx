@@ -46,23 +46,26 @@ export default function WhatsAppButton({ phone, agentName }: WhatsAppButtonProps
             .catch(() => { })
     }
 
-    // Capture dynamic product or pack title from DOM on route change
-    const inspectPageTitle = useCallback(() => {
+    // Lecture pure du titre depuis le DOM (sans setState pendant le rendu)
+    const readPageTitleFromDom = useCallback(() => {
         if (typeof document === 'undefined') return ''
         const h1 = document.querySelector('main h1') || document.querySelector('h1')
         const text = h1?.textContent?.trim()
         if (text && text.length > 2 && text.length < 120) {
-            setPageTitle(text)
             return text
         }
         const docTitle = document.title ? document.title.split('|')[0].replace(/ - Tekno.*/i, '').trim() : ''
         if (docTitle && docTitle.length > 2 && docTitle.length < 120) {
-            setPageTitle(docTitle)
             return docTitle
         }
-        setPageTitle('')
         return ''
     }, [])
+
+    const inspectPageTitle = useCallback(() => {
+        const nextTitle = readPageTitleFromDom()
+        setPageTitle((prev) => (prev === nextTitle ? prev : nextTitle))
+        return nextTitle
+    }, [readPageTitleFromDom])
 
     useEffect(() => {
         setMounted(true)
@@ -83,8 +86,8 @@ export default function WhatsAppButton({ phone, agentName }: WhatsAppButtonProps
 
     // Build context-aware pre-filled WhatsApp message based on current page
     const generateMessage = (): string => {
-        const currentUrl = typeof window !== 'undefined' ? window.location.href : 'https://tekno.ma'
-        const title = pageTitle || inspectPageTitle()
+        const currentUrl = mounted && typeof window !== 'undefined' ? window.location.href : 'https://tekno.ma'
+        const title = pageTitle || (mounted ? readPageTitleFromDom() : '')
         const path = pathname || ''
 
         // 1. Page Produit (/products/[id], /books/[id])

@@ -248,7 +248,7 @@ export default function StatsGridController({ cards, colorClasses }: StatsGridCo
                                     <span className="text-[9px] font-bold text-blue-500 uppercase tracking-tighter">Nouveau ce mois</span>
                                 ) : stat.href ? (
                                     <span className="text-[9px] font-black text-blue-600 group-hover:underline uppercase tracking-tighter flex items-center gap-1">
-                                        Filtrer livres →
+                                        {stat.href.includes('/settings') ? 'Voir paramètres →' : 'Filtrer produits →'}
                                     </span>
                                 ) : (
                                     <span className="text-[9px] font-bold text-gray-300 uppercase tracking-tighter">Données cumulées</span>

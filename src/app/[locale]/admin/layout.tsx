@@ -7,6 +7,7 @@ import { logout, isAuthenticated, getAdminRole } from '@/lib/actions/auth'
 import { getSettingsByCategory } from '@/lib/actions/site-settings'
 import {
     LayoutDashboard,
+    Award,
     BookOpen,
     Package,
     ShoppingCart,
@@ -128,6 +129,7 @@ export default function AdminLayout({
             icon: LayoutDashboard,
             children: [
                 { name: 'Vue Globale', href: `/${lang}/admin`, icon: LayoutDashboard },
+                { name: 'Sliders Accueil', href: `/${lang}/admin/sliders`, icon: Sparkles },
                 { name: 'Planning & Tâches', href: `/${lang}/admin/planning`, icon: Calendar },
             ]
         },
@@ -137,6 +139,7 @@ export default function AdminLayout({
             icon: BookOpen,
             children: [
                 { name: 'Produits High-Tech', href: `/${lang}/admin/products`, icon: Smartphone },
+                { name: 'Marques & Logos', href: `/${lang}/admin/brands`, icon: Award },
                 { name: 'Catalogue Jumia', href: `/${lang}/admin/jumia-products`, icon: ShoppingBag },
                 { name: 'Packs & Lots', href: `/${lang}/admin/packs`, icon: Package, featureKey: 'feature_packs' },
                 { name: 'Entrepôts', href: `/${lang}/admin/warehouses`, icon: Package },

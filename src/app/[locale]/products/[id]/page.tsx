@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation'
 import HeaderWithUser from '@/components/HeaderWithUser'
 import Footer from '@/components/Footer'
 import ProductPurchase from '@/components/pets/ProductPurchase'
+import ProductCard from '@/components/pets/ProductCard'
 import ImageWithFallback from '@/components/ImageWithFallback'
 import { prisma } from '@/lib/prisma'
 import { getPetCopy, productTitle } from '@/lib/pets'
@@ -67,6 +68,41 @@ export default async function Product({ params }: { params: Promise<{ locale: st
   const p = await prisma.book.findFirst({ where: { id, active: true, status: 'APPROVED' } })
   if (!p) notFound()
 
+  const [brandRecord, relatedProducts] = await Promise.all([
+    p.author
+      ? prisma.brand
+          .findFirst({
+            where: { name: p.author, active: true },
+            select: { logo: true },
+          })
+          .catch(() => null)
+      : Promise.resolve(null),
+    prisma.book.findMany({
+      where: {
+        id: { not: p.id },
+        active: true,
+        status: 'APPROVED',
+        OR: [
+          ...(p.author ? [{ author: p.author }] : []),
+          ...(p.category ? [{ category: p.category }] : []),
+        ],
+      },
+      select: {
+        id: true,
+        title: true,
+        titleFr: true,
+        titleEn: true,
+        author: true,
+        price: true,
+        image: true,
+        stock: true,
+        category: true,
+      },
+      orderBy: [{ stock: 'desc' }, { createdAt: 'desc' }],
+      take: 4,
+    }),
+  ])
+
   const title = productTitle(p, locale)
   const description = (locale === 'fr' ? p.descriptionFr : locale === 'en' ? p.descriptionEn : p.description) || p.descriptionFr || p.description
   let image = p.image
@@ -101,10 +137,18 @@ export default async function Product({ params }: { params: Promise<{ locale: st
                 <span>{c.brand} :</span>
                 <Link
                   href={'/products?brand=' + encodeURIComponent(p.author)}
-                  className="inline-flex items-center rounded-full bg-blue-50 px-3 py-0.5 text-xs font-bold text-[#1976D2] hover:bg-blue-100 transition-colors"
+                  className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold text-[#1976D2] hover:bg-blue-100 transition-colors"
                   title={`Voir tous les produits ${p.author}`}
                 >
-                  {p.author}
+                  {brandRecord?.logo && (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      src={brandRecord.logo}
+                      alt={p.author}
+                      className="h-4 w-4 object-contain"
+                    />
+                  )}
+                  <span>{p.author}</span>
                 </Link>
               </p>
               <p className="mt-7 text-3xl font-bold">
@@ -112,12 +156,42 @@ export default async function Product({ params }: { params: Promise<{ locale: st
               </p>
               <p className="my-5 text-sm text-gray-500">{p.stock > 0 ? c.stock : c.out}</p>
               <ProductPurchase product={{ id: p.id, title, price: p.price, image, stock: p.stock }} locale={locale} />
-              <div className="mt-8 border-t border-gray-200 pt-7">
-                <h2 className="font-bold">{c.description}</h2>
-                <p className="mt-4 whitespace-pre-line text-sm leading-8 text-gray-500">{description.replace(/<[^>]*>/g, ' ')}</p>
+              <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs">
+                <h2 className="flex items-center gap-2 text-sm font-black uppercase tracking-wider text-[#1A1C1F]">
+                  <span className="h-4 w-1 rounded-full bg-[#75C300]" />
+                  <span>{c.description}</span>
+                </h2>
+                <p className="mt-4 whitespace-pre-line text-sm leading-7 text-gray-600">{description.replace(/<[^>]*>/g, ' ')}</p>
               </div>
             </div>
           </div>
+
+          {/* Produits similaires (même marque ou catégorie) */}
+          {relatedProducts.length > 0 && (
+            <section aria-labelledby="related-products-title" className="mt-14 border-t border-gray-200 pt-10">
+              <div className="mb-6 flex flex-wrap items-end justify-between gap-4">
+                <div>
+                  <p className="text-xs font-bold uppercase tracking-wider text-[#1976D2]">
+                    {locale === 'ar' ? 'قد يعجبك أيضاً' : locale === 'en' ? 'You may also like' : 'Recommandations Tekno Store'}
+                  </p>
+                  <h2 id="related-products-title" className="mt-1 font-sans text-2xl font-black text-[#1A1C1F]">
+                    {locale === 'ar' ? 'منتجات مشابهة' : locale === 'en' ? 'Similar Products' : 'Produits similaires'}
+                  </h2>
+                </div>
+                <Link
+                  href={p.category ? '/products?category=' + encodeURIComponent(p.category) : '/products'}
+                  className="text-xs font-bold text-[#1976D2] hover:underline"
+                >
+                  {c.all} →
+                </Link>
+              </div>
+              <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+                {relatedProducts.map((rel) => (
+                  <ProductCard key={rel.id} product={rel} locale={locale} />
+                ))}
+              </div>
+            </section>
+          )}
         </div>
       </main>
       <PetHelpBanner locale={locale} />
