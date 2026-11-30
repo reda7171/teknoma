@@ -1,6 +1,7 @@
 import { Link } from '@/i18n/routing'
 import { Smartphone, ArrowUpRight, CheckCircle2 } from 'lucide-react'
 import ImageWithFallback from '@/components/ImageWithFallback'
+import ProductPurchase from '@/components/pets/ProductPurchase'
 import { getPetCopy, productTitle } from '@/lib/pets'
 
 type Product = {
@@ -106,6 +107,18 @@ export default function ProductCard({ product, locale }: { product: Product; loc
             <ArrowUpRight className="h-4 w-4" />
           </Link>
         </div>
+
+        <ProductPurchase
+          product={{
+            id: product.id,
+            title,
+            price: product.price,
+            image,
+            stock: product.stock,
+          }}
+          locale={locale}
+          compact
+        />
       </div>
     </div>
   )

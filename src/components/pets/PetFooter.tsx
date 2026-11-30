@@ -109,13 +109,17 @@ export default async function PetFooter() {
         <div className="grid gap-10 py-12 sm:grid-cols-2 lg:grid-cols-5">
           {/* Brand info */}
           <div>
-            <Link href="/" className="inline-block" dir="ltr">
+            <Link
+              href="/"
+              className="inline-flex items-center rounded-2xl bg-white px-4 py-2.5 shadow-sm"
+              dir="ltr"
+            >
               <Image
                 src={siteLogo}
                 alt="Tekno Store"
                 width={160}
                 height={50}
-                className="h-11 w-auto object-contain brightness-110"
+                className="h-10 w-auto object-contain"
               />
             </Link>
             <p className="mt-4 max-w-xs text-xs leading-6 text-gray-400">

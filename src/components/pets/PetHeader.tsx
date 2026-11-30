@@ -7,7 +7,6 @@ import {
   ShoppingBag,
   Menu,
   X,
-  Search,
   Phone,
   MessageCircle,
   Truck,
@@ -22,11 +21,16 @@ import {
   HardDrive,
 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
+import { useUIStore } from '@/store/ui'
 import { useEffect, useRef, useState } from 'react'
+import dynamic from 'next/dynamic'
 import LanguageSwitcher from '@/components/LanguageSwitcher'
 import { getPetCopy, PET_CATEGORIES } from '@/lib/pets'
 import { getPetContent } from '@/lib/pet-content'
 import { useSiteLogo } from '@/components/SiteLogoProvider'
+import HeaderSearchBar from '@/components/pets/HeaderSearchBar'
+
+const CartDrawer = dynamic(() => import('@/components/CartDrawer'), { ssr: false })
 
 const CATEGORY_ICONS: Record<string, typeof Smartphone> = {
   Smartphones: Smartphone,
@@ -43,6 +47,9 @@ export default function PetHeader() {
   const t = getPetContent(locale)
   const siteLogo = useSiteLogo()
   const count = useCartStore((s) => s.items.reduce((n, i) => n + i.quantity, 0))
+  const isCartOpen = useUIStore((s) => s.isCartOpen)
+  const openCart = useUIStore((s) => s.openCart)
+  const closeCart = useUIStore((s) => s.closeCart)
   const [mounted, setMounted] = useState(false)
   const [open, setOpen] = useState(false)
   const [expandedCat, setExpandedCat] = useState<string | null>(null)
@@ -143,42 +150,30 @@ export default function PetHeader() {
             />
           </Link>
 
-          {/* Central Search Bar (MicroMagma style) */}
-          <form
-            action={'/' + locale + '/products'}
-            className="hidden w-full max-w-lg items-center rounded-full border border-gray-200 bg-gray-50/80 px-2 py-1 transition focus-within:border-[#1976D2] focus-within:bg-white focus-within:shadow-sm md:flex"
-          >
-            <input
-              name="search"
-              aria-label={c.search}
-              placeholder={c.search || 'Rechercher un smartphone, PC, marque...'}
-              className="min-w-0 flex-1 bg-transparent px-3 py-1.5 text-xs text-[#1A1C1F] outline-none placeholder:text-gray-400"
-            />
-            <button
-              type="submit"
-              aria-label={c.searchButton}
-              className="flex items-center gap-1.5 rounded-full bg-[#75C300] px-4 py-1.5 text-xs font-bold text-[#1A1C1F] hover:bg-[#68ad00] transition active:scale-95 cursor-pointer"
-            >
-              <Search className="h-3.5 w-3.5" />
-              <span className="hidden lg:inline">Rechercher</span>
-            </button>
-          </form>
+          {/* Central Search Bar (MicroMagma style avec suggestions) */}
+          <HeaderSearchBar
+            locale={locale}
+            placeholder={c.search || 'Rechercher un smartphone, PC, marque...'}
+            searchButtonLabel={c.searchButton || 'Rechercher'}
+            variant="desktop"
+          />
 
           {/* Actions: Lang switcher + Cart */}
           <div className="flex shrink-0 items-center gap-3 sm:gap-4">
             <LanguageSwitcher />
 
-            <Link
-              href="/cart"
+            <button
+              type="button"
+              onClick={openCart}
               aria-label={c.cart + ' (' + (mounted ? count : 0) + ')'}
-              className="group relative flex items-center gap-2.5 rounded-full bg-gray-100 hover:bg-gray-200/80 px-4 py-2 text-xs font-bold text-[#1A1C1F] transition-colors"
+              className="group relative flex items-center gap-2.5 rounded-full bg-gray-100 hover:bg-gray-200/80 px-4 py-2 text-xs font-bold text-[#1A1C1F] transition-colors cursor-pointer"
             >
               <ShoppingBag className="h-4 w-4 text-[#1976D2] group-hover:scale-110 transition-transform" />
               <span className="hidden sm:inline">{c.cart}</span>
               <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-[#75C300] px-1.5 text-[10px] font-black text-[#1A1C1F]">
                 {mounted ? count : 0}
               </span>
-            </Link>
+            </button>
 
             <button
               aria-label={open ? 'Fermer / Close' : 'Menu'}
@@ -194,24 +189,12 @@ export default function PetHeader() {
 
         {/* Mobile Search Bar */}
         <div className="px-4 pb-3 md:hidden">
-          <form
-            action={'/' + locale + '/products'}
-            className="flex w-full items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-1.5"
-          >
-            <input
-              name="search"
-              aria-label={c.search}
-              placeholder={c.search || 'Rechercher un produit...'}
-              className="min-w-0 flex-1 bg-transparent text-xs text-[#1A1C1F] outline-none"
-            />
-            <button
-              type="submit"
-              aria-label={c.searchButton}
-              className="rounded-full bg-[#75C300] p-1.5 text-[#1A1C1F]"
-            >
-              <Search className="h-3.5 w-3.5" />
-            </button>
-          </form>
+          <HeaderSearchBar
+            locale={locale}
+            placeholder={c.search || 'Rechercher un produit...'}
+            searchButtonLabel={c.searchButton || 'Rechercher'}
+            variant="mobile"
+          />
         </div>
       </div>
 
@@ -270,25 +253,13 @@ export default function PetHeader() {
 
           {/* Barre de recherche en haut du menu mobile */}
           <div className="border-b border-gray-100 px-4 py-3">
-            <form
-              action={'/' + locale + '/products'}
-              onSubmit={() => setOpen(false)}
-              className="flex w-full items-center rounded-full border border-gray-200 bg-gray-50 px-3 py-2 focus-within:border-[#1976D2] focus-within:bg-white"
-            >
-              <input
-                name="search"
-                aria-label={c.search}
-                placeholder={c.search || 'Rechercher un produit...'}
-                className="min-w-0 flex-1 bg-transparent text-xs text-[#1A1C1F] outline-none placeholder:text-gray-400"
-              />
-              <button
-                type="submit"
-                aria-label={c.searchButton}
-                className="rounded-full bg-[#75C300] p-1.5 text-[#1A1C1F] hover:bg-[#68ad00]"
-              >
-                <Search className="h-4 w-4" />
-              </button>
-            </form>
+            <HeaderSearchBar
+              locale={locale}
+              placeholder={c.search || 'Rechercher un produit...'}
+              searchButtonLabel={c.searchButton || 'Rechercher'}
+              variant="mobile"
+              onNavigate={() => setOpen(false)}
+            />
           </div>
 
           {/* Liste plein écran des catégories Tekno (sous-menus au clic) */}
@@ -366,6 +337,7 @@ export default function PetHeader() {
       style={headerHeight ? { height: `${headerHeight}px` } : undefined}
       className="h-[146px] sm:h-[154px] md:h-[156px]"
     />
+    <CartDrawer isOpen={isCartOpen} onClose={closeCart} />
     </>
   )
 }

@@ -298,9 +298,9 @@ export default function PetHomeSlider({
                 <span>{current.badge}</span>
               </div>
 
-              <h2 className="mt-4 max-w-2xl font-sans text-2xl font-black leading-tight tracking-tight text-white sm:text-4xl">
+              <h1 className="mt-4 max-w-2xl font-sans text-2xl font-black leading-tight tracking-tight text-white sm:text-4xl">
                 {current.title}
-              </h2>
+              </h1>
 
               <p className="mt-3 max-w-xl text-sm leading-relaxed text-gray-300 sm:text-base">
                 {current.subtitle}

@@ -1,4 +1,7 @@
-import { Star, CheckCircle2, Quote, Laptop, Smartphone, Headphones } from 'lucide-react'
+'use client'
+
+import { useRef } from 'react'
+import { Star, CheckCircle2, ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface Testimonial {
   name: string
@@ -47,6 +50,42 @@ const REVIEWS: Record<string, Testimonial[]> = {
       date: 'Il y a 2 semaines',
       text: 'Une bête de course pour le gaming et le dev ! Prix imbattable au Maroc et service client réactif qui m’a guidé sur les spécifications. Je recommande Tekno.ma les yeux fermés.',
       badge: 'Client Vérifié'
+    },
+    {
+      name: 'Omar Berrada',
+      device: 'Samsung Galaxy S24 Ultra 256GB',
+      city: 'Fès',
+      rating: 5,
+      date: 'Il y a 3 jours',
+      text: 'Livré à Fès en moins de 48h. Boîte scellée d’usine, S-Pen et appareil photo incroyables. Le livreur m’a laissé contrôler le carton avant le paiement en espèces.',
+      badge: 'Achat Vérifié · COD'
+    },
+    {
+      name: 'Hajar Mansouri',
+      device: 'Apple Watch Ultra / Série 10',
+      city: 'Agadir',
+      rating: 5,
+      date: 'Il y a 6 jours',
+      text: 'Super expérience client ! L’équipe m’a conseillé sur la taille du boîtier et la compatibilité sur WhatsApp avant l’envoi. Reçue bien protégée à Agadir.',
+      badge: 'Commande vérifiée'
+    },
+    {
+      name: 'Amine Idrissi',
+      device: 'Xiaomi Redmi Note Pro 256GB',
+      city: 'Salé',
+      rating: 5,
+      date: 'Il y a 10 jours',
+      text: 'Rapport qualité-prix imbattable et retrait rapide sans souci. Produit officiel avec facture et garantie 12 mois. Je rachèterai mes accessoires ici.',
+      badge: 'Client Vérifié'
+    },
+    {
+      name: 'Nadia Alaoui',
+      device: 'Pack Chargeur GaN + SSD Externe',
+      city: 'Meknès',
+      rating: 5,
+      date: 'Il y a 2 semaines',
+      text: 'J’ai commandé un chargeur rapide Ugreen et un SSD Samsung pour mon travail. Tout fonctionne parfaitement et la charge est ultra rapide.',
+      badge: 'Achat Vérifié'
     }
   ],
   en: [
@@ -85,6 +124,42 @@ const REVIEWS: Record<string, Testimonial[]> = {
       date: '2 weeks ago',
       text: 'A gaming powerhouse! Best price in Morocco and helpful support team. Highly recommend Tekno.ma to everyone.',
       badge: 'Verified Customer'
+    },
+    {
+      name: 'Omar Berrada',
+      device: 'Samsung Galaxy S24 Ultra 256GB',
+      city: 'Fez',
+      rating: 5,
+      date: '3 days ago',
+      text: 'Delivered to Fez in under 48 hours. Factory-sealed box and incredible camera. Being able to inspect the package before paying cash is awesome.',
+      badge: 'Verified Purchase · COD'
+    },
+    {
+      name: 'Hajar Mansouri',
+      device: 'Apple Watch',
+      city: 'Agadir',
+      rating: 5,
+      date: '6 days ago',
+      text: 'Great customer care! They helped me pick the right case size on WhatsApp before shipping. Arrived safely in Agadir.',
+      badge: 'Verified Order'
+    },
+    {
+      name: 'Amine Idrissi',
+      device: 'Xiaomi Redmi Note Pro 256GB',
+      city: 'Salé',
+      rating: 5,
+      date: '10 days ago',
+      text: 'Unbeatable value for money and official 12-month warranty included. Will definitely buy my next tech gear from Tekno Store.',
+      badge: 'Verified Customer'
+    },
+    {
+      name: 'Nadia Alaoui',
+      device: 'GaN Fast Charger + External SSD',
+      city: 'Meknes',
+      rating: 5,
+      date: '2 weeks ago',
+      text: 'Bought a Ugreen fast charger and Samsung SSD for work. Everything works flawlessly and shipping was super quick.',
+      badge: 'Verified Purchase'
     }
   ],
   ar: [
@@ -123,6 +198,42 @@ const REVIEWS: Record<string, Testimonial[]> = {
       date: 'منذ أسبوعين',
       text: 'أداء خارق للألعاب والبرمجة! أفضل سعر مقارنة بالسوق المغربي وفريق متعاون جداً عبر واتساب. أنصح بـ Tekno.ma لكل عشاق التكنولوجيا.',
       badge: 'زبون موثق'
+    },
+    {
+      name: 'عمر برادة',
+      device: 'سامسونج جالكسي S24 ألترا 256GB',
+      city: 'فاس',
+      rating: 5,
+      date: 'منذ 3 أيام',
+      text: 'وصلت الطلبية إلى فاس في أقل من 48 ساعة. العلبة مغلقة بإحكام والهاتف أصلي 100% مع إمكانية معاينة الطرد قبل الدفع.',
+      badge: 'شراء موثق · دفع عند الاستلام'
+    },
+    {
+      name: 'هاجر المنصوري',
+      device: 'ساعة Apple Watch',
+      city: 'أكادير',
+      rating: 5,
+      date: 'منذ 6 أيام',
+      text: 'معاملة راقية جداً! ساعدوني في اختيار المقاس المناسب عبر واتساب قبل الشحن ووصلتني الساعة مغلفة بعناية في أكادير.',
+      badge: 'طلبية موثقة'
+    },
+    {
+      name: 'أمين الإدريسي',
+      device: 'شاومي ريدمي نوت برو 256GB',
+      city: 'سلا',
+      rating: 5,
+      date: 'منذ 10 أيام',
+      text: 'أفضل قيمة مقابل السعر مع ضمان 12 شهراً. تجربة شراء موثوقة وسريعة جداً، بالتأكيد سأكرر الشراء من Tekno Store.',
+      badge: 'زبون موثق'
+    },
+    {
+      name: 'نادية العلوي',
+      device: 'شاحن سريع GaN + قرص SSD',
+      city: 'مكناس',
+      rating: 5,
+      date: 'منذ أسبوعين',
+      text: 'طلبت شاحن Ugreen السريع وقرص تخزين للعمل، الجودة ممتازة والتوصيل كان سريعاً لمكناس.',
+      badge: 'شراء موثق'
     }
   ]
 }
@@ -137,28 +248,69 @@ export default function PetTestimonials({
   subtitle: string
 }) {
   const reviews = REVIEWS[locale] || REVIEWS.fr
+  const trackRef = useRef<HTMLDivElement>(null)
+
+  const scrollByAmount = (dir: 'prev' | 'next') => {
+    const el = trackRef.current
+    if (!el) return
+    const step = Math.min(el.clientWidth * 0.8, 680)
+    const sign = dir === 'next' ? 1 : -1
+    el.scrollBy({ left: locale === 'ar' ? -sign * step : sign * step, behavior: 'smooth' })
+  }
 
   return (
     <section className="bg-white py-16 sm:py-20 border-b border-gray-200">
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
-        <div className="mb-12 max-w-2xl">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1 text-xs font-bold text-[#1976D2]">
-            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
-            <span>Avis Clients Vérifiés Tekno Store</span>
+        <div className="mb-10 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="max-w-2xl">
+            <div className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-3.5 py-1 text-xs font-bold text-[#1976D2]">
+              <CheckCircle2 className="h-3.5 w-3.5 text-emerald-700" />
+              <span>
+                {locale === 'ar'
+                  ? 'آراء زبناء Tekno Store الموثقة'
+                  : locale === 'en'
+                    ? 'Verified Tekno Store Reviews'
+                    : 'Avis Clients Vérifiés Tekno Store'}
+              </span>
+            </div>
+            <h2 className="mt-3 font-sans text-3xl font-bold tracking-tight text-[#1A1C1F] sm:text-4xl">
+              {title}
+            </h2>
+            <p className="mt-3 text-sm leading-relaxed text-gray-500">
+              {subtitle}
+            </p>
           </div>
-          <h2 className="mt-3 font-sans text-3xl font-bold tracking-tight text-[#1A1C1F] sm:text-4xl">
-            {title}
-          </h2>
-          <p className="mt-3 text-sm leading-relaxed text-gray-500">
-            {subtitle}
-          </p>
+
+          {/* Boutons navigation horizontale */}
+          <div className="flex items-center gap-2 self-end">
+            <button
+              type="button"
+              onClick={() => scrollByAmount('prev')}
+              aria-label={locale === 'ar' ? 'السابق' : locale === 'en' ? 'Previous reviews' : 'Avis précédents'}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-white text-[#1A1C1F] shadow-xs transition hover:border-[#1976D2] hover:text-[#1976D2]"
+            >
+              <ChevronLeft className="h-5 w-5 rtl:rotate-180" />
+            </button>
+            <button
+              type="button"
+              onClick={() => scrollByAmount('next')}
+              aria-label={locale === 'ar' ? 'التالي' : locale === 'en' ? 'Next reviews' : 'Avis suivants'}
+              className="flex h-10 w-10 items-center justify-center rounded-full border border-gray-200 bg-[#1A1C1F] text-[#75C300] shadow-xs transition hover:bg-black"
+            >
+              <ChevronRight className="h-5 w-5 rtl:rotate-180" />
+            </button>
+          </div>
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        {/* Carrousel horizontal */}
+        <div
+          ref={trackRef}
+          className="flex gap-5 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4 no-scrollbar"
+        >
           {reviews.map((rev, idx) => (
             <div
               key={idx}
-              className="relative flex flex-col justify-between rounded-3xl border border-gray-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:shadow-md"
+              className="relative flex w-[85%] shrink-0 snap-start flex-col justify-between rounded-3xl border border-gray-200 bg-white p-6 shadow-xs transition hover:-translate-y-1 hover:shadow-md sm:w-[310px]"
             >
               <div>
                 <div className="flex items-center justify-between gap-2">
@@ -171,7 +323,7 @@ export default function PetTestimonials({
                 </div>
 
                 <p className="mt-4 text-xs leading-relaxed text-gray-700">
-                  "{rev.text}"
+                  &ldquo;{rev.text}&rdquo;
                 </p>
               </div>
 
