@@ -51,7 +51,7 @@
     "html5-qrcode": "^2.3.8",
     "jsonwebtoken": "^9.0.3",
     "lottie-react": "^2.4.1",
-    "lucide-react": "^0.563.0",
+    "lucide-react": "^1.81.0",
     "nanoid": "^6.0.2",
     "next": "^16.4.6",
     "next-intl": "^4.15.3",
