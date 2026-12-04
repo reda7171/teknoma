@@ -3,6 +3,8 @@ import { prisma } from '@/lib/prisma'
 import { getAuthenticatedAdmin, hasAdminRole } from '@/lib/admin-auth'
 import ExcelJS from 'exceljs'
 import { generateText } from '@/lib/gemini'
+import { parseImages } from '@/lib/utils/image'
+import { getSetting } from '@/lib/actions/site-settings'
 
 export async function POST(req: Request) {
     try {
@@ -23,12 +25,19 @@ export async function POST(req: Request) {
             }
         })
 
+        const [defaultCategoryCode, defaultCategoryName, defaultBrandName] = await Promise.all([
+            getSetting('jumia_default_category_code', ''),
+            getSetting('jumia_default_category_name', ''),
+            getSetting('jumia_default_brand_name', ''),
+        ])
+        const defaultCategoryLabel = defaultCategoryCode && defaultCategoryName ? `${defaultCategoryCode} - ${defaultCategoryName}` : ''
+
         // Transcription des titres arabes via Gemini
         const transliterations: Record<string, string> = {}
         const arabicBooks = books.filter(b => /[\u0600-\u06FF]/.test(b.title))
 
         if (arabicBooks.length > 0) {
-            const prompt = `Transliterate these Arabic book titles into Latin characters (Transcription style used in Morocco/Maghreb, e.g., using numbers for some letters like 3, 7, 9 if common, or standard transcription).
+            const prompt = `Transliterate these Arabic High-Tech product titles into Latin characters (Transcription style used in Morocco/Maghreb, e.g., using numbers for some letters like 3, 7, 9 if common, or standard transcription).
             Return ONLY a JSON object where keys are the original titles and values are the transliterated versions.
             Titles: ${JSON.stringify(arabicBooks.map(b => b.title))}`
 
@@ -98,10 +107,12 @@ export async function POST(req: Request) {
                         val = book.sellerSku || book.isbn || book.id.substring(0, 8).toUpperCase()
                         break
                     case 'Brand':
-                        val = 'Generic'
+                        val = (book as any).jumiaBrandName || defaultBrandName || book.author || 'Generic'
                         break
                     case 'PrimaryCategory':
-                        val = '1000203 - Books, Movies and Music / Bestselling Books'
+                        val = (book as any).jumiaCategoryCode && (book as any).jumiaCategoryName
+                            ? `${(book as any).jumiaCategoryCode} - ${(book as any).jumiaCategoryName}`
+                            : (defaultCategoryLabel || book.category || '')
                         break
                     case 'GTIN_Barcode':
                     case 'ref_produit':
@@ -143,12 +154,14 @@ export async function POST(req: Request) {
                     case 'warranty_type':
                         val = ''
                         break
-                    case 'MainImage':
-                        val = book.image
+                    case 'MainImage': {
+                        const imgs = parseImages(book.image)
+                        val = imgs[0] || ''
                         if (val && !val.startsWith('http')) {
                             val = `${process.env.NEXT_PUBLIC_APP_URL || 'https://tekno.ma'}${val.startsWith('/') ? '' : '/'}${val}`
                         }
                         break
+                    }
                 }
                 rowData[col] = val
             }

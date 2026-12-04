@@ -4,22 +4,35 @@ import { useState } from 'react'
 import { updateMultipleSettings } from '@/lib/actions/site-settings'
 import { Save, AlertCircle } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import JumiaCatalogSelects from '@/components/admin/JumiaCatalogSelects'
 
 export default function JumiaConfigForm({ 
     initialEnabled,
     initialEmail,
     initialApiKey,
-    initialEnvironment
+    initialEnvironment,
+    initialBrandCode = null,
+    initialBrandName = '',
+    initialCategoryCode = null,
+    initialCategoryName = '',
 }: { 
     initialEnabled: boolean,
     initialEmail: string,
     initialApiKey: string,
-    initialEnvironment: string
+    initialEnvironment: string,
+    initialBrandCode?: number | null,
+    initialBrandName?: string,
+    initialCategoryCode?: number | null,
+    initialCategoryName?: string,
 }) {
     const [enabled, setEnabled] = useState(initialEnabled)
     const [clientId, setClientId] = useState(initialEmail)
     const [refreshToken, setRefreshToken] = useState(initialApiKey)
     const [environment, setEnvironment] = useState(initialEnvironment)
+    const [defaultBrandCode, setDefaultBrandCode] = useState<number | null>(initialBrandCode)
+    const [defaultBrandName, setDefaultBrandName] = useState(initialBrandName)
+    const [defaultCategoryCode, setDefaultCategoryCode] = useState<number | null>(initialCategoryCode)
+    const [defaultCategoryName, setDefaultCategoryName] = useState(initialCategoryName)
     
     const [loading, setLoading] = useState(false)
     const [message, setMessage] = useState('')
@@ -35,7 +48,11 @@ export default function JumiaConfigForm({
                 { key: 'jumia_enabled', value: enabled ? 'true' : 'false', category: 'integration', description: 'Activer l\'intégration Jumia' },
                 { key: 'jumia_email', value: clientId, category: 'integration', description: 'Client ID Jumia' },
                 { key: 'jumia_api_key', value: refreshToken, category: 'integration', description: 'Refresh Token Jumia' },
-                { key: 'jumia_environment', value: environment, category: 'integration', description: 'Environnement Jumia (sandbox ou live)' }
+                { key: 'jumia_environment', value: environment, category: 'integration', description: 'Environnement Jumia (sandbox ou live)' },
+                { key: 'jumia_default_brand_code', value: defaultBrandCode ? String(defaultBrandCode) : '', category: 'integration', description: 'Code marque Jumia par défaut' },
+                { key: 'jumia_default_brand_name', value: defaultBrandName || '', category: 'integration', description: 'Nom marque Jumia par défaut' },
+                { key: 'jumia_default_category_code', value: defaultCategoryCode ? String(defaultCategoryCode) : '', category: 'integration', description: 'Code catégorie Jumia par défaut' },
+                { key: 'jumia_default_category_name', value: defaultCategoryName || '', category: 'integration', description: 'Nom catégorie Jumia par défaut' },
             ])
             setMessage('Configuration Jumia enregistrée avec succès !')
             router.refresh()
@@ -135,6 +152,20 @@ export default function JumiaConfigForm({
                     </div>
                 </div>
             </div>
+
+            <JumiaCatalogSelects
+                initialBrandCode={defaultBrandCode}
+                initialBrandName={defaultBrandName}
+                initialCategoryCode={defaultCategoryCode}
+                initialCategoryName={defaultCategoryName}
+                allowDefaultOption={false}
+                onChange={(val) => {
+                    setDefaultBrandCode(val.brandCode)
+                    setDefaultBrandName(val.brandName)
+                    setDefaultCategoryCode(val.categoryCode)
+                    setDefaultCategoryName(val.categoryName)
+                }}
+            />
 
             <button
                 type="submit"

@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { X, Image as ImageIcon, Loader2, Book, Megaphone } from 'lucide-react'
 import Image from 'next/image'
+import { parseImages } from '@/lib/utils/image'
 
 interface Asset {
     name: string
@@ -47,12 +48,14 @@ export default function MediaLibraryModal({ isOpen, onClose, onSelect, initialTa
             if (mediaRes) {
                 const data = await mediaRes.json()
                 if (data.success && data.books) {
-                    const bImages = data.books.map((b: any) => ({
-                        name: b.title,
-                        url: b.image,
-                        type: 'BOOK',
-                        createdAt: new Date().toISOString()
-                    }))
+                    const bImages = data.books.flatMap((b: any) =>
+                        parseImages(b.image).map((url, idx) => ({
+                            name: idx > 0 ? `${b.title} (${idx + 1})` : b.title,
+                            url,
+                            type: 'BOOK',
+                            createdAt: new Date().toISOString()
+                        }))
+                    )
                     // Remove duplicates
                     const uniqueBooks = Array.from(new Map(bImages.map((item: any) => [item.url, item])).values())
                     setBookImages(uniqueBooks as Asset[])

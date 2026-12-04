@@ -19,6 +19,7 @@ import {
   Zap,
   Headphones,
   HardDrive,
+  Tag,
 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
 import { useUIStore } from '@/store/ui'
@@ -214,6 +215,14 @@ export default function PetHeader() {
         ))}
 
         <Link
+          href="/products?promo=1"
+          className="inline-flex items-center gap-1 rounded-full bg-[#75C300]/15 px-3 py-1.5 font-bold text-[#3f6b00] hover:bg-[#75C300]/30 transition-colors"
+        >
+          <Tag className="h-3.5 w-3.5 text-[#4e8200]" />
+          {c.promoFilter}
+        </Link>
+
+        <Link
           href="/products?packs=true"
           className="inline-flex items-center gap-1 rounded-lg px-3 py-2 font-bold text-[#1976D2] hover:bg-blue-50 transition-colors"
         >
@@ -264,6 +273,19 @@ export default function PetHeader() {
 
           {/* Liste plein écran des catégories Tekno (sous-menus au clic) */}
           <div className="flex-1 overflow-y-auto px-4 py-4 space-y-2.5">
+            <Link
+              href="/products?promo=1"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-2xl border border-[#75C300]/50 bg-[#75C300]/15 px-4 py-3 text-sm font-black text-[#1A1C1F] hover:bg-[#75C300]/25 transition"
+            >
+              <span className="flex items-center gap-2.5">
+                <Tag className="h-4 w-4 text-[#4e8200]" />
+                <span>{c.promoFilter}</span>
+              </span>
+              <span className="rounded-full bg-[#75C300] px-2.5 py-0.5 text-[10px] font-black text-[#1A1C1F]">
+                HOT
+              </span>
+            </Link>
             {Object.entries(PET_CATEGORIES).map(([cat, subcats]) => {
               const Icon = CATEGORY_ICONS[cat] || Smartphone
               const isExpanded = expandedCat === cat

@@ -14,6 +14,18 @@ export function normalizeImage(raw: string | null | undefined): string {
     let img = raw?.trim() || ''
     if (!img) return '/book-placeholder.png'
 
+    // Supporte les tableaux JSON d'images (multi-images produit)
+    if (img.startsWith('[') && img.endsWith(']')) {
+        try {
+            const parsed = JSON.parse(img)
+            if (Array.isArray(parsed)) {
+                const firstValid = parsed.find((item): item is string => typeof item === 'string' && item.trim().length > 0)
+                img = firstValid?.trim() || ''
+                if (!img) return '/book-placeholder.png'
+            }
+        } catch {}
+    }
+
     // Si l'URL pointe vers tekno.ma/uploads/, la ramener en chemin local pour next/image
     if (img.includes('tekno.ma/uploads/')) {
         img = img.replace(/^https?:\/\/(www\.)?Tekno Store\.store/, '')

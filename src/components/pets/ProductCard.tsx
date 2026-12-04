@@ -11,6 +11,7 @@ type Product = {
   titleEn?: string | null
   author: string
   price: number
+  originalPrice?: number | null
   image: string
   stock: number
   category?: string | null
@@ -26,6 +27,10 @@ export default function ProductCard({ product, locale }: { product: Product; loc
   } catch {}
 
   const inStock = product.stock > 0
+  const hasPromo = Boolean(product.originalPrice && product.originalPrice > product.price)
+  const discountPercent = hasPromo && product.originalPrice
+    ? Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)
+    : 0
 
   return (
     <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-gray-100 bg-white p-3 shadow-xs transition-all duration-300 hover:-translate-y-1 hover:border-[#1976D2]/30 hover:shadow-xl">
@@ -45,8 +50,8 @@ export default function ProductCard({ product, locale }: { product: Product; loc
           <Smartphone className="absolute inset-0 m-auto h-14 w-14 text-gray-300" />
         )}
 
-        {/* Stock pill in MicroMagma Lime Green */}
-        <div className="absolute top-2 start-2">
+        {/* Stock & Promo pills */}
+        <div className="absolute top-2 start-2 flex items-center gap-1.5">
           {inStock ? (
             <span className="inline-flex items-center gap-1 rounded-full bg-white/95 backdrop-blur-xs px-2 py-0.5 text-[10px] font-bold text-[#4e8200] shadow-xs border border-gray-100">
               <span className="h-1.5 w-1.5 rounded-full bg-[#75C300] animate-pulse" />
@@ -58,6 +63,13 @@ export default function ProductCard({ product, locale }: { product: Product; loc
             </span>
           )}
         </div>
+        {hasPromo && discountPercent > 0 && (
+          <div className="absolute top-2 end-2">
+            <span className="inline-flex items-center rounded-full bg-[#75C300] px-2 py-0.5 text-[10px] font-black text-[#1A1C1F] shadow-xs">
+              -{discountPercent}%
+            </span>
+          </div>
+        )}
       </Link>
 
       <div className="flex flex-1 flex-col p-3">
@@ -92,10 +104,17 @@ export default function ProductCard({ product, locale }: { product: Product; loc
         {/* Price & Action Button (MicroMagma Style) */}
         <div className="mt-auto flex items-end justify-between gap-2 pt-4 border-t border-gray-50">
           <Link href={'/products/' + product.id} className="block">
-            <p className="text-base font-black text-[#1A1C1F]">
-              {product.price.toLocaleString('fr-FR')}{' '}
-              <span className="text-xs font-bold text-[#1976D2]">DH</span>
-            </p>
+            <div className="flex flex-wrap items-baseline gap-1.5">
+              <p className="text-base font-black text-[#1A1C1F]">
+                {product.price.toLocaleString('fr-FR')}{' '}
+                <span className="text-xs font-bold text-[#1976D2]">DH</span>
+              </p>
+              {hasPromo && product.originalPrice && (
+                <p className="text-xs font-semibold text-gray-400 line-through">
+                  {product.originalPrice.toLocaleString('fr-FR')} DH
+                </p>
+              )}
+            </div>
             <p className="text-[11px] text-gray-400 font-medium">Paiement à la livraison</p>
           </Link>
 

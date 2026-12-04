@@ -1,6 +1,7 @@
 import { NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { getBaseUrl } from '@/lib/utils'
+import { getPrimaryImage } from '@/lib/utils/image'
 
 export async function GET(request: Request, props: { params: Promise<{ id: string }> }) {
     const params = await props.params;
@@ -14,7 +15,7 @@ export async function GET(request: Request, props: { params: Promise<{ id: strin
             return new NextResponse('Image not found', { status: 404 })
         }
 
-        const image = book.image;
+        const image = getPrimaryImage(book.image);
 
         if (image.startsWith('http')) {
             return NextResponse.redirect(image)

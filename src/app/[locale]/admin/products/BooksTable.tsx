@@ -22,6 +22,7 @@ interface Book {
     titleEn?: string | null
     author: string
     price: number
+    originalPrice?: number | null
     stock: number
     image: string
     category: string | null
@@ -79,7 +80,13 @@ export default function BooksTable({
     const [selectedIds, setSelectedIds] = useState<string[]>([])
     const [bulkLoading, setBulkLoading] = useState(false)
     const [editingId, setEditingId] = useState<string | null>(null)
-    const [editData, setEditData] = useState({ price: 0, stock: 0, active: true })
+    const [editData, setEditData] = useState<{
+        price: number
+        originalPrice: string
+        promoPercent: string
+        stock: number
+        active: boolean
+    }>({ price: 0, originalPrice: '', promoPercent: '', stock: 0, active: true })
     const [creativeBook, setCreativeBook] = useState<Book | null>(null)
     const [creativeFormat, setCreativeFormat] = useState<'post' | 'story'>('post')
     const [descriptionBook, setDescriptionBook] = useState<Book | null>(null)
@@ -164,8 +171,64 @@ export default function BooksTable({
     }
 
     const handleQuickEdit = (book: Book) => {
+        const hasOrig = Boolean(book.originalPrice && book.originalPrice > book.price)
+        const origStr = hasOrig && book.originalPrice ? String(book.originalPrice) : ''
+        const pctStr = hasOrig && book.originalPrice
+            ? String(Math.max(1, Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100)))
+            : ''
         setEditingId(book.id)
-        setEditData({ price: book.price, stock: book.stock, active: book.active })
+        setEditData({
+            price: book.price,
+            originalPrice: origStr,
+            promoPercent: pctStr,
+            stock: book.stock,
+            active: book.active,
+        })
+    }
+
+    const handleQuickPriceChange = (val: string) => {
+        const sale = parseFloat(val) || 0
+        const orig = parseFloat(editData.originalPrice)
+        const nextPct = !Number.isNaN(orig) && orig > sale && orig > 0
+            ? String(Math.round(((orig - sale) / orig) * 100))
+            : ''
+        setEditData(prev => ({ ...prev, price: sale, promoPercent: nextPct }))
+    }
+
+    const handleQuickOriginalPriceChange = (val: string) => {
+        const orig = parseFloat(val)
+        const nextPct = !Number.isNaN(orig) && orig > editData.price && orig > 0
+            ? String(Math.round(((orig - editData.price) / orig) * 100))
+            : ''
+        setEditData(prev => ({ ...prev, originalPrice: val, promoPercent: nextPct }))
+    }
+
+    const handleQuickPromoPercentChange = (val: string) => {
+        const pct = parseFloat(val)
+        if (!val.trim() || Number.isNaN(pct) || pct <= 0) {
+            const orig = parseFloat(editData.originalPrice)
+            setEditData(prev => ({
+                ...prev,
+                promoPercent: '',
+                originalPrice: '',
+                price: !Number.isNaN(orig) && orig > 0 ? orig : prev.price,
+            }))
+            return
+        }
+        const clamped = Math.min(99, Math.max(1, pct))
+        const currentOrig = parseFloat(editData.originalPrice)
+        const basePrice = !Number.isNaN(currentOrig) && currentOrig > 0 ? currentOrig : editData.price
+        if (basePrice > 0) {
+            const discounted = Math.round(basePrice * (1 - clamped / 100) * 100) / 100
+            setEditData(prev => ({
+                ...prev,
+                promoPercent: val,
+                originalPrice: String(basePrice),
+                price: discounted,
+            }))
+        } else {
+            setEditData(prev => ({ ...prev, promoPercent: val }))
+        }
     }
 
     // Publication immédiate sans modal
@@ -202,12 +265,29 @@ export default function BooksTable({
     const saveQuickEdit = async () => {
         if (!editingId) return
         setLoading(editingId)
-        const result = await updateBookQuick(editingId, editData)
+        const parsedOrig = parseFloat(editData.originalPrice)
+        const cleanOrig = !Number.isNaN(parsedOrig) && parsedOrig > editData.price ? parsedOrig : null
+        const result = await updateBookQuick(editingId, {
+            price: editData.price,
+            originalPrice: cleanOrig,
+            stock: editData.stock,
+            active: editData.active,
+        })
         setLoading(null)
         if (result.success) {
+            const updatedId = editingId
+            setOrderedBooks(prev => prev.map(b =>
+                b.id === updatedId
+                    ? { ...b, price: editData.price, originalPrice: cleanOrig, stock: editData.stock, active: editData.active }
+                    : b
+            ))
             setEditingId(null)
+            setToast({ msg: 'Produit et promotion mis à jour', ok: true })
+            router.refresh()
+            setTimeout(() => setToast(null), 3000)
         } else {
-            alert(result.error)
+            setToast({ msg: result.error || 'Impossible de mettre à jour', ok: false })
+            setTimeout(() => setToast(null), 4000)
         }
     }
 
@@ -928,7 +1008,7 @@ Do not add explanatory text outside the JSON array or code block.`
         return `${pathname}?${params.toString()}`
     }
 
-    const handleSort = (column: 'price' | 'stock' | 'orders' | 'title') => {
+    const handleSort = (column: 'price' | 'promo' | 'stock' | 'orders' | 'title') => {
         let newSort = `${column}-desc`;
         if (column === 'title') {
             const isCurrentAsc = activeFilters.sort === 'title-asc' || activeFilters.sort === 'a-z'
@@ -961,7 +1041,7 @@ Do not add explanatory text outside the JSON array or code block.`
         router.push(`${pathname}?${params.toString()}`)
     }
 
-    const getSortIcon = (column: 'price' | 'stock' | 'orders' | 'title') => {
+    const getSortIcon = (column: 'price' | 'promo' | 'stock' | 'orders' | 'title') => {
         const isAsc = activeFilters.sort === `${column}-asc` || (column === 'title' && activeFilters.sort === 'a-z')
         const isDesc = activeFilters.sort === `${column}-desc` || (column === 'title' && activeFilters.sort === 'z-a')
         if (isAsc) return <ArrowUp className="w-3 h-3 ml-1 text-blue-600" />
@@ -1330,6 +1410,12 @@ Do not add explanatory text outside the JSON array or code block.`
                                             <div className="flex items-center">Prix {getSortIcon('price')}</div>
                                         </th>
                                         <th
+                                            className="px-4 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
+                                            onClick={() => handleSort('promo')}
+                                        >
+                                            <div className="flex items-center">Promo {getSortIcon('promo')}</div>
+                                        </th>
+                                        <th
                                             className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider cursor-pointer hover:bg-gray-100"
                                             onClick={() => handleSort('stock')}
                                         >
@@ -1501,12 +1587,83 @@ Do not add explanatory text outside the JSON array or code block.`
                                                                 {editingId === book.id ? (
                                                                     <input
                                                                         type="number"
+                                                                        min="0"
+                                                                        step="0.01"
+                                                                        aria-label="Prix de vente"
                                                                         value={editData.price}
-                                                                        onChange={e => setEditData({ ...editData, price: Number(e.target.value) })}
-                                                                        className="w-20 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                                        onChange={e => handleQuickPriceChange(e.target.value)}
+                                                                        onKeyDown={e => {
+                                                                            if (e.key === 'Enter') { e.preventDefault(); saveQuickEdit() }
+                                                                            if (e.key === 'Escape') setEditingId(null)
+                                                                        }}
+                                                                        className="w-20 px-2 py-1 border border-gray-300 rounded focus:outline-none focus:ring-1 focus:ring-blue-500 font-semibold"
                                                                     />
                                                                 ) : (
-                                                                    <>{book.price} درهم</>
+                                                                    <span className="font-semibold">{book.price} درهم</span>
+                                                                )}
+                                                            </td>
+                                                            <td className="px-4 py-4 whitespace-nowrap text-sm">
+                                                                {editingId === book.id ? (
+                                                                    <div className="flex items-center gap-1.5">
+                                                                        <div className="relative">
+                                                                            <input
+                                                                                type="number"
+                                                                                min="0"
+                                                                                max="99"
+                                                                                step="1"
+                                                                                aria-label="Pourcentage de promotion"
+                                                                                placeholder="%"
+                                                                                value={editData.promoPercent}
+                                                                                onChange={e => handleQuickPromoPercentChange(e.target.value)}
+                                                                                onKeyDown={e => {
+                                                                                    if (e.key === 'Enter') { e.preventDefault(); saveQuickEdit() }
+                                                                                    if (e.key === 'Escape') setEditingId(null)
+                                                                                }}
+                                                                                className="w-16 pl-2 pr-5 py-1 border border-blue-300 rounded text-xs font-bold text-[#1976D2] focus:outline-none focus:ring-1 focus:ring-[#1976D2]"
+                                                                            />
+                                                                            <span className="absolute right-1.5 top-1/2 -translate-y-1/2 text-[10px] text-gray-400 pointer-events-none">%</span>
+                                                                        </div>
+                                                                        <input
+                                                                            type="number"
+                                                                            min="0"
+                                                                            step="0.01"
+                                                                            aria-label="Prix barré"
+                                                                            placeholder="Barré"
+                                                                            value={editData.originalPrice}
+                                                                            onChange={e => handleQuickOriginalPriceChange(e.target.value)}
+                                                                            onKeyDown={e => {
+                                                                                if (e.key === 'Enter') { e.preventDefault(); saveQuickEdit() }
+                                                                                if (e.key === 'Escape') setEditingId(null)
+                                                                            }}
+                                                                            className="w-20 px-2 py-1 border border-gray-300 rounded text-xs text-gray-600 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                                                                        />
+                                                                    </div>
+                                                                ) : book.originalPrice && book.originalPrice > book.price ? (
+                                                                    <button
+                                                                        type="button"
+                                                                        disabled={book.productType === 'PACK' || book.productType === 'EXTRA'}
+                                                                        onClick={() => handleQuickEdit(book)}
+                                                                        title={book.productType === 'BOOK' ? 'Cliquer pour modifier la promotion rapidement' : undefined}
+                                                                        className="inline-flex flex-col items-start gap-0.5 text-left group/promo disabled:cursor-default"
+                                                                    >
+                                                                        <span className="inline-flex items-center rounded-full bg-[#75C300] px-2 py-0.5 text-[11px] font-black text-[#1A1C1F] group-hover/promo:ring-2 group-hover/promo:ring-[#75C300]/40 transition">
+                                                                            -{Math.max(1, Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100))}%
+                                                                        </span>
+                                                                        <span className="text-xs text-gray-400 line-through">
+                                                                            {book.originalPrice} درهم
+                                                                        </span>
+                                                                    </button>
+                                                                ) : book.productType !== 'PACK' && book.productType !== 'EXTRA' ? (
+                                                                    <button
+                                                                        type="button"
+                                                                        onClick={() => handleQuickEdit(book)}
+                                                                        title="Ajouter une promotion rapide"
+                                                                        className="rounded-full border border-dashed border-gray-300 px-2.5 py-0.5 text-[11px] font-semibold text-gray-500 hover:border-[#1976D2] hover:text-[#1976D2] hover:bg-blue-50 transition-colors"
+                                                                    >
+                                                                        + Promo
+                                                                    </button>
+                                                                ) : (
+                                                                    <span className="text-xs text-gray-400">-</span>
                                                                 )}
                                                             </td>
                                                             <td className="px-4 py-4">
@@ -1885,7 +2042,7 @@ Do not add explanatory text outside the JSON array or code block.`
                                         </button>
                                     </div>
                                     <div
-                                        className="aspect-[3/4] w-full overflow-hidden rounded-xl bg-gray-100 cursor-pointer group/thumb hover:ring-2 hover:ring-indigo-500/60 transition-all"
+                                        className="relative aspect-[3/4] w-full overflow-hidden rounded-xl bg-gray-100 cursor-pointer group/thumb hover:ring-2 hover:ring-indigo-500/60 transition-all"
                                         onMouseEnter={(e) => {
                                             const rect = e.currentTarget.getBoundingClientRect()
                                             setHoveredImage({
@@ -1896,6 +2053,11 @@ Do not add explanatory text outside the JSON array or code block.`
                                         }}
                                         onMouseLeave={() => setHoveredImage(null)}
                                     >
+                                        {book.originalPrice && book.originalPrice > book.price && (
+                                            <span className="absolute top-2 left-2 z-10 rounded-full bg-[#75C300] px-2 py-0.5 text-[10px] font-black text-[#1A1C1F] shadow-xs">
+                                                -{Math.max(1, Math.round(((book.originalPrice - book.price) / book.originalPrice) * 100))}%
+                                            </span>
+                                        )}
                                         <img src={normalizeImage(book.image)} alt={displayTitle} className="w-full h-full object-cover" onError={(e) => { (e.target as HTMLImageElement).src = '/book-placeholder.png' }} />
                                     </div>
                                     <div className="flex-1 flex flex-col">
@@ -1941,8 +2103,13 @@ Do not add explanatory text outside the JSON array or code block.`
                                                 </a>
                                             )}
                                         </p>
-                                        <div className="mt-auto pt-3 flex items-center justify-between">
-                                            <span className="font-black text-sm text-gray-900">{book.price} <span className="text-[10px] text-gray-500">درهم</span></span>
+                                        <div className="mt-auto pt-3 flex items-center justify-between gap-2">
+                                            <div className="flex flex-col">
+                                                <span className="font-black text-sm text-gray-900">{book.price} <span className="text-[10px] text-gray-500">درهم</span></span>
+                                                {book.originalPrice && book.originalPrice > book.price && (
+                                                    <span className="text-[10px] text-gray-400 line-through">{book.originalPrice} درهم</span>
+                                                )}
+                                            </div>
                                             <span className={`text-[10px] font-bold px-2 py-1 rounded-lg ${book.stock > 10 ? 'bg-green-100 text-green-700' : book.stock > 0 ? 'bg-orange-100 text-orange-700' : 'bg-red-100 text-red-700'}`}>
                                                 {book.stock} en stock
                                             </span>

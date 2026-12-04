@@ -4,11 +4,12 @@ import HeaderWithUser from '@/components/HeaderWithUser'
 import Footer from '@/components/Footer'
 import ProductPurchase from '@/components/pets/ProductPurchase'
 import ProductCard from '@/components/pets/ProductCard'
-import ImageWithFallback from '@/components/ImageWithFallback'
+import ProductGallery from '@/components/pets/ProductGallery'
 import { prisma } from '@/lib/prisma'
 import { getPetCopy, productTitle } from '@/lib/pets'
 import { Link } from '@/i18n/routing'
 import { getBaseUrl, getOgImageUrl } from '@/lib/utils'
+import { parseImages } from '@/lib/utils/image'
 import type { Metadata } from 'next'
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
@@ -20,14 +21,15 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const description = (locale === 'fr' ? p.descriptionFr : locale === 'en' ? p.descriptionEn : p.description) || p.descriptionFr || p.description || ''
   const cleanDesc = description.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 160)
 
-  let rawImg = p.image
-  try {
-    const v = JSON.parse(rawImg)
-    if (Array.isArray(v)) rawImg = v[0] || ''
-  } catch {}
-
+  const parsedImages = parseImages(p.image)
   const baseUrl = getBaseUrl()
-  const imgUrl = getOgImageUrl(rawImg, baseUrl, `${baseUrl}/og-image.jpg`)
+  const ogImages = (parsedImages.length > 0 ? parsedImages : ['']).map((rawImg) => ({
+    url: getOgImageUrl(rawImg, baseUrl, `${baseUrl}/og-image.jpg`),
+    width: 800,
+    height: 800,
+    alt: title,
+  }))
+  const imgUrl = ogImages[0].url
   const productUrl = `${baseUrl}/${locale}/products/${id}`
   const ogLocale = locale === 'ar' ? 'ar_MA' : locale === 'en' ? 'en_MA' : 'fr_MA'
 
@@ -44,14 +46,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
       siteName: 'Tekno Store',
       locale: ogLocale,
       type: 'website',
-      images: [
-        {
-          url: imgUrl,
-          width: 800,
-          height: 800,
-          alt: title,
-        }
-      ],
+      images: ogImages,
     },
     twitter: {
       card: 'summary_large_image',
@@ -94,6 +89,7 @@ export default async function Product({ params }: { params: Promise<{ locale: st
         titleEn: true,
         author: true,
         price: true,
+        originalPrice: true,
         image: true,
         stock: true,
         category: true,
@@ -105,11 +101,12 @@ export default async function Product({ params }: { params: Promise<{ locale: st
 
   const title = productTitle(p, locale)
   const description = (locale === 'fr' ? p.descriptionFr : locale === 'en' ? p.descriptionEn : p.description) || p.descriptionFr || p.description
-  let image = p.image
-  try {
-    const v = JSON.parse(image)
-    if (Array.isArray(v)) image = v[0] || ''
-  } catch {}
+  const images = parseImages(p.image)
+  const image = images[0] || ''
+  const hasPromo = Boolean(p.originalPrice && p.originalPrice > p.price)
+  const discountPercent = hasPromo && p.originalPrice
+    ? Math.round(((p.originalPrice - p.price) / p.originalPrice) * 100)
+    : 0
 
   return (
     <>
@@ -120,9 +117,7 @@ export default async function Product({ params }: { params: Promise<{ locale: st
             ← {c.back}
           </Link>
           <div className="mt-8 grid items-start gap-10 md:grid-cols-2">
-            <div className="relative aspect-square rounded-3xl border border-gray-200 bg-white">
-              <ImageWithFallback src={image} alt={title} fallback="/logo.png" className="h-full w-full object-contain p-8" priority />
-            </div>
+            <ProductGallery images={images} title={title} locale={locale} />
             <div>
               <p className="text-sm font-semibold text-[#1976D2]">
                 {p.category ? (
@@ -151,9 +146,23 @@ export default async function Product({ params }: { params: Promise<{ locale: st
                   <span>{p.author}</span>
                 </Link>
               </p>
-              <p className="mt-7 text-3xl font-bold">
-                {p.price.toFixed(2)} <span className="text-sm font-normal">MAD</span>
-              </p>
+              <div className="mt-7 flex flex-wrap items-baseline gap-3">
+                <p className="text-3xl font-bold text-[#1A1C1F]">
+                  {p.price.toFixed(2)} <span className="text-sm font-normal">MAD</span>
+                </p>
+                {hasPromo && p.originalPrice && (
+                  <>
+                    <p className="text-lg font-semibold text-gray-400 line-through">
+                      {p.originalPrice.toFixed(2)} <span className="text-xs font-normal">MAD</span>
+                    </p>
+                    {discountPercent > 0 && (
+                      <span className="inline-flex items-center rounded-full bg-[#75C300] px-2.5 py-0.5 text-xs font-black text-[#1A1C1F] shadow-xs">
+                        -{discountPercent}%
+                      </span>
+                    )}
+                  </>
+                )}
+              </div>
               <p className="my-5 text-sm text-gray-500">{p.stock > 0 ? c.stock : c.out}</p>
               <ProductPurchase product={{ id: p.id, title, price: p.price, image, stock: p.stock }} locale={locale} />
               <div className="mt-8 rounded-2xl border border-gray-200 bg-white p-6 shadow-xs">

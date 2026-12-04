@@ -35,6 +35,7 @@ const BookSchemaBase = z.object({
     longDescriptionEn: z.string().optional(),
     isbn: z.string().optional(),
     price: z.number().min(0),
+    originalPrice: z.number().min(0).nullable().optional(),
     costPrice: z.number().min(0, 'Le coût ne peut pas être négatif').default(0),
     stock: z.number().int().min(0, 'Le stock ne peut pas être négatif'),
     image: z.string().min(1, 'L\'image est requise'),
@@ -52,6 +53,10 @@ const BookSchemaBase = z.object({
     jumiaProductSid: z.string().optional(),
     jumiaPackageContent: z.string().optional(),
     jumiaHighlights: z.string().optional(),
+    jumiaBrandCode: z.number().int().nullable().optional(),
+    jumiaBrandName: z.string().nullable().optional(),
+    jumiaCategoryCode: z.number().int().nullable().optional(),
+    jumiaCategoryName: z.string().nullable().optional(),
     isAffiliate: z.boolean().optional(),
     affiliateLink: z.string().nullable().optional(),
     seoKeywords: z.string().nullable().optional(),
@@ -144,9 +149,14 @@ export async function createBook(input: BookInput): Promise<BookResult> {
 
         const classification = { category: validatedData.category || 'Accessoires', subCategory: validatedData.subCategory || null }
 
+        const cleanOriginalPrice = validatedData.originalPrice && validatedData.originalPrice > validatedData.price
+            ? validatedData.originalPrice
+            : null
+
         const book = await prisma.book.create({
             data: {
                 ...validatedData,
+                originalPrice: cleanOriginalPrice,
                 category: classification.category,
                 subCategory: classification.subCategory,
                 isbn: cleanIsbn,
@@ -259,11 +269,11 @@ export async function getBookById(id: string) {
             }
         }
 
-        // Normaliser l'image Base64 brute (ex: import depuis Odoo)
+        // Normaliser l'image Base64 brute (ex: import depuis Odoo) sans casser les tableaux JSON multi-images
         // Note: /9j/ = en-tête JPEG base64, PAS un chemin local
         let image = book.image?.trim() || ''
-        if (!image || image.startsWith('data:') || image.startsWith('http')) {
-            // déjà valide
+        if (!image || image.startsWith('data:') || image.startsWith('http') || image.startsWith('[')) {
+            // déjà valide ou tableau JSON
         } else if (image.startsWith('/9j/')) {
             image = 'data:image/jpeg;base64,' + image
         } else if (image.startsWith('iVBOR')) {
@@ -346,10 +356,15 @@ export async function updateBook(
             }
         }
 
+        const cleanOriginalPrice = validatedData.originalPrice && validatedData.originalPrice > validatedData.price
+            ? validatedData.originalPrice
+            : null
+
         await prisma.book.update({
             where: { id },
             data: {
                 ...validatedData,
+                originalPrice: cleanOriginalPrice,
                 isbn: cleanIsbn,
                 longDescription: validatedData.longDescription || null,
             },
@@ -447,7 +462,7 @@ export async function updateBook(
  */
 export async function updateBookQuick(
     id: string,
-    data: { price: number; stock: number; active: boolean }
+    data: { price: number; originalPrice?: number | null; stock: number; active: boolean }
 ): Promise<BookResult> {
     try {
         await verifyAdmin()
@@ -463,10 +478,17 @@ export async function updateBookQuick(
         if (role === 'SELLER' && existingBook.sellerId !== userId) {
             throw new Error('Non autorisé - Ce produit ne vous appartient pas')
         }
+
+        const numericPrice = Number(data.price)
+        const nextOriginalPrice = data.originalPrice === undefined
+            ? existingBook.originalPrice
+            : (data.originalPrice && Number(data.originalPrice) > numericPrice ? Number(data.originalPrice) : null)
+
         const updated = await prisma.book.update({
             where: { id },
             data: {
-                price: Number(data.price),
+                price: numericPrice,
+                originalPrice: nextOriginalPrice,
                 stock: Number(data.stock),
                 active: data.active
             },
@@ -490,6 +512,8 @@ export async function updateBookQuick(
         }
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -530,6 +554,8 @@ export async function deleteBook(id: string): Promise<BookResult> {
         })
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -566,6 +592,8 @@ export async function toggleBookStatus(
         })
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -607,6 +635,8 @@ export async function approveBook(id: string): Promise<BookResult> {
 
         revalidatePath('/admin/products/pending')
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         return { success: true, bookId: id }
@@ -684,6 +714,8 @@ export async function bulkDeleteBooks(ids: string[]) {
         })
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -766,6 +798,8 @@ export async function deleteAllBooks(): Promise<BookResult> {
         await prisma.book.deleteMany({})
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -800,6 +834,8 @@ export async function updateBookOrder(orderedIds: string[], pageOffset: number =
         )
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         return { success: true }
@@ -825,6 +861,8 @@ export async function bulkUpdateBookPrices(ids: string[], newPrice: number) {
         }).catch(() => null)
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -870,6 +908,8 @@ export async function bulkUpdateBookLanguages(ids: string[], language: string) {
         })
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -969,6 +1009,8 @@ export async function bulkUpdateBookStock(ids: string[], newStock: number, wareh
         } catch {}
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({
@@ -1076,6 +1118,8 @@ export async function bulkUpdateBooksFromAi(booksData: AiBookUpdateData[]) {
         }
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
         revalidatePath('/books')
 
@@ -1219,6 +1263,8 @@ export async function bulkGenerateSkus(ids?: string[]): Promise<{
         }
 
         revalidatePath('/admin/products')
+        revalidatePath('/[locale]/products', 'page')
+        revalidatePath('/[locale]/products/[id]', 'page')
         revalidatePath('/')
 
         await createAuditLog({

@@ -7,10 +7,25 @@ export const metadata = {
 }
 
 export default async function JumiaConfigPage() {
-    const jumiaEnabled = await getSetting('jumia_enabled', 'false')
-    const jumiaEmail = await getSetting('jumia_email', '')
-    const jumiaApiKey = await getSetting('jumia_api_key', '')
-    const jumiaEnvironment = await getSetting('jumia_environment', 'sandbox')
+    const [
+        jumiaEnabled,
+        jumiaEmail,
+        jumiaApiKey,
+        jumiaEnvironment,
+        defaultBrandCode,
+        defaultBrandName,
+        defaultCategoryCode,
+        defaultCategoryName,
+    ] = await Promise.all([
+        getSetting('jumia_enabled', 'false'),
+        getSetting('jumia_email', ''),
+        getSetting('jumia_api_key', ''),
+        getSetting('jumia_environment', 'sandbox'),
+        getSetting('jumia_default_brand_code', ''),
+        getSetting('jumia_default_brand_name', ''),
+        getSetting('jumia_default_category_code', ''),
+        getSetting('jumia_default_category_name', ''),
+    ])
 
     return (
         <div className="max-w-4xl mx-auto space-y-12">
@@ -21,7 +36,7 @@ export default async function JumiaConfigPage() {
                     </div>
                     Configuration Jumia
                 </h1>
-                <p className="text-gray-500 font-medium">Gérez l'intégration de l'API Vendeur Jumia pour synchroniser vos commandes et produits.</p>
+                <p className="text-gray-500 font-medium">Gérez l'intégration de l'API Vendeur Jumia pour synchroniser vos commandes et produits High-Tech.</p>
             </div>
 
             <div className="bg-white rounded-[3rem] p-10 shadow-xl shadow-black/5 border border-gray-100">
@@ -30,6 +45,10 @@ export default async function JumiaConfigPage() {
                     initialEmail={jumiaEmail || ''}
                     initialApiKey={jumiaApiKey || ''}
                     initialEnvironment={jumiaEnvironment || 'sandbox'}
+                    initialBrandCode={defaultBrandCode ? Number(defaultBrandCode) : null}
+                    initialBrandName={defaultBrandName || ''}
+                    initialCategoryCode={defaultCategoryCode ? Number(defaultCategoryCode) : null}
+                    initialCategoryName={defaultCategoryName || ''}
                 />
             </div>
         </div>

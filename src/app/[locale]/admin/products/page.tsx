@@ -87,6 +87,9 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
         ...(statusParam.split(',').includes('inactive') && {
             active: false
         }),
+        ...(statusParam.split(',').includes('promo') && {
+            originalPrice: { not: null, gt: prisma.book.fields.price }
+        }),
         ...(langParam && {
             language: { in: langParam.split(',') }
         }),
@@ -142,6 +145,7 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
                 titleEn: true,
                 author: true,
                 price: true,
+                originalPrice: true,
                 costPrice: true,
                 stock: true,
                 image: true,
@@ -241,6 +245,7 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
                 titleEn: p.nameEn,
                 author: 'Pack',
                 price: p.price,
+                originalPrice: p.originalPrice || null,
                 costPrice: p.costPrice || 0,
                 stock: packStock,
                 warehouseStocks,
@@ -260,6 +265,7 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
         }).filter(p => {
             if (statusParam.split(',').includes('out-of-stock') && p.stock > 0) return false;
             if (statusParam.split(',').includes('in-stock') && p.stock <= 0) return false;
+            if (statusParam.split(',').includes('promo') && !(p.originalPrice && p.originalPrice > p.price)) return false;
             return true;
         })
 
@@ -307,6 +313,7 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
             titleEn: null,
             author: 'Accessoire High-Tech',
             price: e.price,
+            originalPrice: (e as any).originalPrice || null,
             costPrice: e.costPrice || 0,
             stock: e.stock,
             warehouseStocks: mapWarehouseStocks(e.inventories),
@@ -322,7 +329,10 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
             isSyncedWithJumia: e.isSyncedWithJumia,
             jumiaStock: e.jumiaStock,
             createdAt: e.createdAt
-        })))
+        })).filter(e => {
+            if (statusParam.split(',').includes('promo') && !(e.originalPrice && e.originalPrice > e.price)) return false;
+            return true;
+        }))
     }
 
     // NEW = produit neuf. GOOD et USED sont regroupés comme produits d’occasion.
@@ -352,6 +362,10 @@ export default async function BooksPage({ searchParams }: { searchParams: Promis
     else if (sortParam === 'created-desc') allProducts.sort((a, b) => new Date(b.createdAt || 0).getTime() - new Date(a.createdAt || 0).getTime())
     else if (sortParam === 'price-asc') allProducts.sort((a, b) => a.price - b.price)
     else if (sortParam === 'price-desc') allProducts.sort((a, b) => b.price - a.price)
+    else if (sortParam === 'promo-desc' || sortParam === 'promo-asc') {
+        const promoPct = (p: any) => (p.originalPrice && p.originalPrice > p.price) ? ((p.originalPrice - p.price) / p.originalPrice) * 100 : 0
+        allProducts.sort((a, b) => sortParam === 'promo-desc' ? promoPct(b) - promoPct(a) : promoPct(a) - promoPct(b))
+    }
     else if (sortParam === 'stock-asc') allProducts.sort((a, b) => a.stock - b.stock)
     else if (sortParam === 'stock-desc') allProducts.sort((a, b) => b.stock - a.stock)
     else if (sortParam === 'title-asc' || sortParam === 'a-z') {

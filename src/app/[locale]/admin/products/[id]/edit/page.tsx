@@ -6,9 +6,12 @@ import { ArrowLeft, Save, Loader2, Languages, Warehouse, Bot, ClipboardPaste, Sh
 import { getBookById, updateBook, fetchAllAuthors, type BookInput } from '@/lib/actions/books'
 import { getPurchaseLots } from '@/lib/actions/finance'
 import { publishBooksToJumia, checkJumiaLinkBySkuExact, syncBooksQuantityToJumia } from '@/lib/actions/jumia'
-import ImageInput from '@/components/admin/ImageInput'
+import ProductImagesManager from '@/components/admin/ProductImagesManager'
+import ProductPromoPricing from '@/components/admin/ProductPromoPricing'
+import JumiaCatalogSelects from '@/components/admin/JumiaCatalogSelects'
 import MediaLibraryModal from '@/components/admin/MediaLibraryModal'
-import { ImageIcon, Link2, ExternalLink } from 'lucide-react'
+import { Link2, ExternalLink } from 'lucide-react'
+import { parseImages, serializeImages } from '@/lib/utils/image'
 import { getCategoryTree } from '@/lib/actions/category-tree'
 import type { CategoryTree } from '@/lib/constants/categories'
 import BookSeoScore from '@/components/admin/BookSeoScore'
@@ -234,33 +237,12 @@ export default function EditBookPage({ params, searchParams }: { params: Promise
 
         const formData = new FormData(e.currentTarget)
 
-        // Gérer l'image (URL ou fichier uploadé)
-        let imageUrl = formData.get('image') as string
-        const imageFile = formData.get('imageFile') as File
-
-        // Si un fichier est uploadé, le sauvegarder
-        if (imageFile && imageFile.size > 0) {
-            try {
-                const uploadFormData = new FormData()
-                uploadFormData.append('file', imageFile)
-
-                const uploadResponse = await fetch('/api/upload', {
-                    method: 'POST',
-                    body: uploadFormData
-                })
-
-                if (!uploadResponse.ok) {
-                    const errData = await uploadResponse.json().catch(() => ({}));
-                    throw new Error(errData.error || 'Erreur lors de l\'upload de l\'image')
-                }
-
-                const uploadResult = await uploadResponse.json()
-                imageUrl = uploadResult.url
-            } catch (err) {
-                setError('Erreur lors de l\'upload de l\'image')
-                setLoading(false)
-                return
-            }
+        // Images sérialisées par ProductImagesManager (URL unique ou tableau JSON)
+        const imageUrl = ((formData.get('image') as string) || bookImage || '').trim()
+        if (!imageUrl || parseImages(imageUrl).length === 0) {
+            setError('Veuillez ajouter au moins une image pour le produit.')
+            setLoading(false)
+            return
         }
 
         // Mettre à jour le stock par entrepôt
@@ -295,6 +277,11 @@ export default function EditBookPage({ params, searchParams }: { params: Promise
             longDescriptionEn: longDescriptionEn || undefined,
             isbn: formData.get('isbn') as string || undefined,
             price: parseFloat(formData.get('price') as string),
+            originalPrice: (() => {
+                const rawOrig = parseFloat(formData.get('originalPrice') as string)
+                const rawSale = parseFloat(formData.get('price') as string)
+                return !Number.isNaN(rawOrig) && rawOrig > rawSale ? rawOrig : null
+            })(),
             costPrice: parseFloat(formData.get('costPrice') as string) || 0,
             stock: computedStock,
             image: imageUrl || bookImage,
@@ -312,6 +299,16 @@ export default function EditBookPage({ params, searchParams }: { params: Promise
             jumiaHighlights: formData.get('jumiaHighlights') as string || undefined,
             jumiaPackageContent: formData.get('jumiaPackageContent') as string || undefined,
             jumiaProductSid: formData.get('jumiaProductSid') as string || undefined,
+            jumiaBrandCode: (() => {
+                const v = Number(formData.get('jumiaBrandCode'))
+                return !Number.isNaN(v) && v > 0 ? v : null
+            })(),
+            jumiaBrandName: (formData.get('jumiaBrandName') as string)?.trim() || null,
+            jumiaCategoryCode: (() => {
+                const v = Number(formData.get('jumiaCategoryCode'))
+                return !Number.isNaN(v) && v > 0 ? v : null
+            })(),
+            jumiaCategoryName: (formData.get('jumiaCategoryName') as string)?.trim() || null,
             isAffiliate: formData.get('isAffiliate') === 'true',
             affiliateLink: formData.get('affiliateLink') as string || undefined,
             seoKeywords: formData.get('seoKeywords') as string || undefined,
@@ -1090,23 +1087,11 @@ Ensure the descriptions are catchy, SEO-friendly, and professional. Use natural 
                         )}
                     </div>
 
-                    {/* Prix */}
-                    <div>
-                        <label htmlFor="price" className="block text-sm font-medium text-gray-700 mb-2">
-                            Prix de Vente (درهم) <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                            type="number"
-                            id="price"
-                            name="price"
-                            required
-                            min="0"
-                            step="0.01"
-                            defaultValue={book.price}
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                            placeholder="150"
-                        />
-                    </div>
+                    {/* Prix & Promotion */}
+                    <ProductPromoPricing
+                        initialPrice={book.price}
+                        initialOriginalPrice={book.originalPrice}
+                    />
 
                     {/* Pourcentage Jumia */}
                     <div>
@@ -1375,6 +1360,16 @@ Ensure the descriptions are catchy, SEO-friendly, and professional. Use natural 
                         </div>
                     </div>
 
+                    {/* Jumia Brand & Category Selects */}
+                    <div className="md:col-span-2">
+                        <JumiaCatalogSelects
+                            initialBrandCode={book.jumiaBrandCode}
+                            initialBrandName={book.jumiaBrandName}
+                            initialCategoryCode={book.jumiaCategoryCode}
+                            initialCategoryName={book.jumiaCategoryName}
+                        />
+                    </div>
+
                     {/* Jumia Highlights */}
                     <div className="md:col-span-2">
                         <div className="flex items-center justify-between mb-2">
@@ -1421,29 +1416,17 @@ Ensure the descriptions are catchy, SEO-friendly, and professional. Use natural 
                         </p>
                     </div>
 
-                    {/* Image URL ou Upload */}
+                    {/* Images produit (Galerie multi-images) */}
                     <div className="md:col-span-2">
-                        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
-                            <label className="block text-sm font-medium text-gray-700">
-                                Image <span className="text-red-500">*</span>
-                            </label>
-                            <div className="flex flex-wrap gap-2">
-                                <button
-                                    type="button"
-                                    onClick={() => setIsMediaModalOpen(true)}
-                                    className="inline-flex items-center px-3 py-1.5 text-xs font-medium bg-purple-50 text-purple-700 rounded-lg border border-purple-200 hover:bg-purple-100 transition-colors"
-                                >
-                                    <ImageIcon className="w-3.5 h-3.5 mr-1.5" />
-                                    Parcourir la Médiathèque
-                                </button>
-                            </div>
-                        </div>
-                        <ImageInput defaultValue={bookImage} bookTitle={book.title} />
-                        {bookImage && (
-                            <div className="mt-4 flex justify-center">
-                                <img src={bookImage} alt={book.title} className="w-full max-w-sm rounded-lg shadow-sm border border-gray-100 object-cover" />
-                            </div>
-                        )}
+                        <label className="block text-sm font-medium text-gray-700 mb-2">
+                            Images du produit <span className="text-red-500">*</span>
+                        </label>
+                        <ProductImagesManager
+                            value={bookImage}
+                            onChange={setBookImage}
+                            productTitle={book.title}
+                            onOpenMediaLibrary={() => setIsMediaModalOpen(true)}
+                        />
                     </div>
 
                     {/* Description courte */}
@@ -1649,7 +1632,10 @@ Ensure the descriptions are catchy, SEO-friendly, and professional. Use natural 
                 isOpen={isMediaModalOpen}
                 onClose={() => setIsMediaModalOpen(false)}
                 onSelect={(url) => {
-                    setBookImage(url)
+                    const current = parseImages(bookImage)
+                    if (!current.includes(url)) {
+                        setBookImage(serializeImages([...current, url]))
+                    }
                     setIsMediaModalOpen(false)
                 }}
             />

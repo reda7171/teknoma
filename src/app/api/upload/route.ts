@@ -37,9 +37,9 @@ export async function POST(request: NextRequest) {
             )
         }
 
-        // OWASP A04: Rate Limiting
+        // OWASP A04: Rate Limiting (autorise l'upload multiple de photos produit)
         const ip = await getIpIdentifier()
-        const limiter = await rateLimit(`upload_${ip}`, { limit: 10, windowMs: 60000 })
+        const limiter = await rateLimit(`upload_${ip}`, { limit: 30, windowMs: 60000 })
 
         if (!limiter.success) {
             return NextResponse.json(

@@ -9,7 +9,10 @@ import { getPurchaseLots } from '@/lib/actions/finance'
 import { getCategoryTree } from '@/lib/actions/category-tree'
 import { publishBooksToJumia } from '@/lib/actions/jumia'
 import type { CategoryTree } from '@/lib/constants/categories'
-import ImageInput from '@/components/admin/ImageInput'
+import ProductImagesManager from '@/components/admin/ProductImagesManager'
+import ProductPromoPricing from '@/components/admin/ProductPromoPricing'
+import JumiaCatalogSelects from '@/components/admin/JumiaCatalogSelects'
+import { parseImages } from '@/lib/utils/image'
 
 interface WarehouseStock {
     warehouseId: string
@@ -55,6 +58,8 @@ function BookFormContent() {
     const [categoryTree, setCategoryTree] = useState<CategoryTree>({})
     const [warehouseStocks, setWarehouseStocks] = useState<WarehouseStock[]>([])
     const [sellerSkuValue, setSellerSkuValue] = useState<string>('')
+    const [bookImage, setBookImage] = useState<string>(() => searchParams.get('cover') || '')
+    const [pastedPrice, setPastedPrice] = useState<number | undefined>(undefined)
     const [hasSkuParasiteChars, setHasSkuParasiteChars] = useState<boolean>(false)
     const [toast, setToast] = useState<{ message: string; type: 'success' | 'info' | 'error' } | null>(null)
 
@@ -100,33 +105,11 @@ function BookFormContent() {
 
         const formData = new FormData(e.currentTarget)
 
-        // Gérer l'image (URL ou fichier uploadé)
-        let imageUrl = formData.get('image') as string
-        const imageFile = formData.get('imageFile') as File
-
-        // Si un fichier est uploadé, le sauvegarder
-        if (imageFile && imageFile.size > 0) {
-            try {
-                const uploadFormData = new FormData()
-                uploadFormData.append('file', imageFile)
-
-                const uploadResponse = await fetch('/api/upload', {
-                    method: 'POST',
-                    body: uploadFormData
-                })
-
-                if (!uploadResponse.ok) {
-                    const errData = await uploadResponse.json().catch(() => ({}));
-                    throw new Error(errData.error || 'Erreur lors de l\'upload de l\'image')
-                }
-
-                const uploadResult = await uploadResponse.json()
-                imageUrl = uploadResult.url
-            } catch (err) {
-                setError('Erreur lors de l\'upload de l\'image')
-                setLoading(false)
-                return
-            }
+        const imageUrl = ((formData.get('image') as string) || bookImage || '').trim()
+        if (!imageUrl || parseImages(imageUrl).length === 0) {
+            setError('Veuillez ajouter au moins une image pour le produit.')
+            setLoading(false)
+            return
         }
 
         const input: BookInput = {
@@ -143,8 +126,23 @@ function BookFormContent() {
             seoKeywords: formData.get('seoKeywords') as string || undefined,
             jumiaHighlights: formData.get('jumiaHighlights') as string || undefined,
             jumiaPackageContent: formData.get('jumiaPackageContent') as string || undefined,
+            jumiaBrandCode: (() => {
+                const v = Number(formData.get('jumiaBrandCode'))
+                return !Number.isNaN(v) && v > 0 ? v : null
+            })(),
+            jumiaBrandName: (formData.get('jumiaBrandName') as string)?.trim() || null,
+            jumiaCategoryCode: (() => {
+                const v = Number(formData.get('jumiaCategoryCode'))
+                return !Number.isNaN(v) && v > 0 ? v : null
+            })(),
+            jumiaCategoryName: (formData.get('jumiaCategoryName') as string)?.trim() || null,
             isbn: formData.get('isbn') as string || undefined,
             price: parseFloat(formData.get('price') as string),
+            originalPrice: (() => {
+                const rawOrig = parseFloat(formData.get('originalPrice') as string)
+                const rawSale = parseFloat(formData.get('price') as string)
+                return !Number.isNaN(rawOrig) && rawOrig > rawSale ? rawOrig : null
+            })(),
             costPrice: parseFloat(formData.get('costPrice') as string) || 0,
             stock: parseInt(formData.get('stock') as string),
             image: imageUrl,
@@ -354,6 +352,7 @@ Réponds UNIQUEMENT avec un JSON valide, sans balises superflues, suivant ce for
             }
 
             if (data.price && !isNaN(Number(data.price))) {
+                setPastedPrice(Number(data.price))
                 setInput('price', String(data.price))
             }
 
@@ -629,22 +628,8 @@ Réponds UNIQUEMENT avec un JSON valide, sans balises superflues, suivant ce for
                         )}
                     </div>
 
-                    {/* Prix */}
-                    <div>
-                        <label htmlFor="price" className="block text-sm font-medium text-gray-700 mb-2">
-                            Prix de Vente (درهم) <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                            type="number"
-                            id="price"
-                            name="price"
-                            required
-                            min="0"
-                            step="0.01"
-                            className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
-                            placeholder="150"
-                        />
-                    </div>
+                    {/* Prix & Promotion */}
+                    <ProductPromoPricing initialPrice={pastedPrice} />
 
                     {/* Pourcentage Jumia */}
                     <div>
@@ -844,12 +829,15 @@ Réponds UNIQUEMENT avec un JSON valide, sans balises superflues, suivant ce for
                         </div>
                     </div>
 
-                    {/* Image */}
+                    {/* Images produit (Galerie multi-images) */}
                     <div className="md:col-span-2">
                         <label className="block text-sm font-medium text-gray-700 mb-2">
-                            Image <span className="text-red-500">*</span>
+                            Images du produit <span className="text-red-500">*</span>
                         </label>
-                        <ImageInput defaultValue={searchParams.get('cover') || undefined} />
+                        <ProductImagesManager
+                            value={bookImage}
+                            onChange={setBookImage}
+                        />
                     </div>
 
                     {/* Description */}
@@ -939,6 +927,11 @@ Réponds UNIQUEMENT avec un JSON valide, sans balises superflues, suivant ce for
                         className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
                         placeholder="Ex: smartphone maroc, iphone 16 pro maroc, 256go, oled 120hz, tekno store, prix maroc..."
                     />
+                </div>
+
+                {/* Marque & Catégorie Jumia */}
+                <div className="mt-6">
+                    <JumiaCatalogSelects />
                 </div>
 
                 {/* Jumia Highlights */}

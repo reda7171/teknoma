@@ -5,7 +5,7 @@ import ProductCard from '@/components/pets/ProductCard'
 import { getPetCopy, PET_CATEGORIES } from '@/lib/pets'
 import { prisma } from '@/lib/prisma'
 import { Link } from '@/i18n/routing'
-import { Cpu, Search, X } from 'lucide-react'
+import { Cpu, Search, Tag, X } from 'lucide-react'
 import type { Prisma } from '@prisma/client'
 import type { Metadata } from 'next'
 
@@ -25,7 +25,7 @@ export default async function Products({
   searchParams
 }: {
   params: Promise<{ locale: string }>
-  searchParams: Promise<{ category?: string; brand?: string; search?: string; page?: string }>
+  searchParams: Promise<{ category?: string; brand?: string; search?: string; page?: string; promo?: string }>
 }) {
   const { locale } = await params
   const c = getPetCopy(locale)
@@ -33,6 +33,7 @@ export default async function Products({
   const category = Object.hasOwn(PET_CATEGORIES, q.category || '') ? q.category : undefined
   const brand = q.brand?.trim()
   const search = q.search?.trim().slice(0, 150)
+  const promoOnly = q.promo === '1' || q.promo === 'true'
 
   const filters: Prisma.BookWhereInput[] = []
 
@@ -69,9 +70,24 @@ export default async function Products({
     })
   }
 
+  if (promoOnly) {
+    filters.push({
+      originalPrice: { not: null, gt: prisma.book.fields.price }
+    })
+  }
+
   const where: Prisma.BookWhereInput = { active: true, status: 'APPROVED', AND: filters }
   const requested = Math.max(1, Math.floor(Number(q.page) || 1))
-  const count = await prisma.book.count({ where })
+  const [count, promoCount] = await Promise.all([
+    prisma.book.count({ where }),
+    prisma.book.count({
+      where: {
+        active: true,
+        status: 'APPROVED',
+        originalPrice: { not: null, gt: prisma.book.fields.price }
+      }
+    })
+  ])
   const pages = Math.max(1, Math.ceil(count / 24))
   const page = Math.min(requested, pages)
   const products = await prisma.book.findMany({
@@ -83,14 +99,16 @@ export default async function Products({
 
   const labels = [c.cats, c.dogs, c.food, c.accessories, c.care, c.small]
 
-  const buildUrl = (opts: { page?: number; category?: string; brand?: string }) => {
+  const buildUrl = (opts: { page?: number; category?: string; brand?: string; promo?: boolean }) => {
     const p = new URLSearchParams()
     const targetCat = opts.category !== undefined ? opts.category : category
     const targetBrand = opts.brand !== undefined ? opts.brand : brand
+    const targetPromo = opts.promo !== undefined ? opts.promo : promoOnly
     const pageNum = opts.page !== undefined ? opts.page : 1
 
     if (targetCat) p.set('category', targetCat)
     if (targetBrand) p.set('brand', targetBrand)
+    if (targetPromo) p.set('promo', '1')
     if (search) p.set('search', search)
     if (pageNum > 1) p.set('page', String(pageNum))
 
@@ -98,11 +116,13 @@ export default async function Products({
     return '/products' + (qs ? '?' + qs : '')
   }
 
-  const pageTitle = brand
-    ? `${brand} — ${category ? labels[Object.keys(PET_CATEGORIES).indexOf(category)] : c.catalog}`
-    : category
-      ? labels[Object.keys(PET_CATEGORIES).indexOf(category)]
-      : c.catalog
+  const pageTitle = promoOnly && !brand && !category
+    ? c.promoActive
+    : brand
+      ? `${brand} — ${category ? labels[Object.keys(PET_CATEGORIES).indexOf(category)] : c.catalog}`
+      : category
+        ? labels[Object.keys(PET_CATEGORIES).indexOf(category)]
+        : c.catalog
 
   return (
     <>
@@ -117,6 +137,7 @@ export default async function Products({
           <form className="mt-7 flex max-w-xl gap-2" action={'/' + locale + '/products'}>
             {category && <input type="hidden" name="category" value={category} />}
             {brand && <input type="hidden" name="brand" value={brand} />}
+            {promoOnly && <input type="hidden" name="promo" value="1" />}
             <label className="flex flex-1 items-center gap-2 rounded-xl border border-gray-200 bg-white px-4">
               <Search className="h-5 w-5 shrink-0 text-[#1976D2]" />
               <input
@@ -171,8 +192,31 @@ export default async function Products({
             </div>
           </div>
 
-          {/* Category Tabs */}
-          <div className="my-5 flex flex-wrap gap-2">
+          {/* Category Tabs & Promo Quick Filter */}
+          <div className="my-5 flex flex-wrap items-center gap-2">
+            <Link
+              href={buildUrl({ promo: !promoOnly, page: 1 })}
+              aria-pressed={promoOnly}
+              className={
+                'inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-bold transition ' +
+                (promoOnly
+                  ? 'bg-[#75C300] text-[#1A1C1F] shadow-sm ring-2 ring-[#75C300]/30'
+                  : 'border border-[#75C300]/60 bg-white text-[#1A1C1F] hover:bg-[#75C300]/15')
+              }
+            >
+              <Tag className="h-3.5 w-3.5" />
+              <span>{c.promoFilter}</span>
+              <span
+                className={
+                  'rounded-full px-1.5 py-0.5 text-[10px] font-black tabular-nums ' +
+                  (promoOnly ? 'bg-[#1A1C1F] text-white' : 'bg-[#75C300]/25 text-[#3c6300]')
+                }
+              >
+                {promoCount}
+              </span>
+              {promoOnly && <X className="w-3 h-3 ms-0.5" />}
+            </Link>
+
             <Link
               href={buildUrl({ category: undefined, page: 1 })}
               className={
@@ -207,12 +251,13 @@ export default async function Products({
           <div className="mb-5 flex items-center justify-between">
             <p className="text-xs text-gray-500">
               {count} {c.results}
-              {brand && <span className="ms-2 font-semibold text-[#1A1C1F]">· Marque: {brand}</span>}
-              {category && <span className="ms-2 font-semibold text-[#1A1C1F]">· Catégorie: {category}</span>}
+              {promoOnly && <span className="ms-2 font-semibold text-[#4e8200]">· {c.promoFilter}</span>}
+              {brand && <span className="ms-2 font-semibold text-[#1A1C1F]">· {c.brand}: {brand}</span>}
+              {category && <span className="ms-2 font-semibold text-[#1A1C1F]">· {category}</span>}
             </p>
-            {(brand || category || search) && (
+            {(brand || category || search || promoOnly) && (
               <Link href="/products" className="text-xs font-bold text-red-600 hover:underline">
-                Réinitialiser les filtres
+                {c.resetFilters}
               </Link>
             )}
           </div>

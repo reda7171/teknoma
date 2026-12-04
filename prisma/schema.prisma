@@ -203,6 +203,10 @@ model Book {
   jumiaPackageContent String?           @db.VarChar(500)
   jumiaProductSid     String?           @db.VarChar(100)
   jumiaQcStatus       String?           @db.VarChar(50)
+  jumiaBrandCode      Int?
+  jumiaBrandName      String?           @db.VarChar(255)
+  jumiaCategoryCode   Int?
+  jumiaCategoryName   String?           @db.VarChar(255)
   views               Int               @default(0)
   cartAdditions       Int               @default(0)
   isAffiliate         Boolean           @default(false)

@@ -632,17 +632,17 @@ export default function JumiaOrdersClient() {
                                 </div>
                             </div>
 
-                            {/* Filtre Titre du Livre / Produit */}
+                            {/* Filtre Nom du Produit */}
                             <div className="space-y-3">
                                 <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-slate-500">
                                     <BookOpen className="w-3 h-3" />
-                                    Titre du livre / produit
+                                    Nom du produit
                                 </label>
                                 <div className="relative">
                                     <input
                                         type="text"
                                         list="jumia-product-titles-list"
-                                        placeholder="Ex: Emotional Intelligence, Pack..."
+                                        placeholder="Ex: iPhone 16, AirPods, Pack..."
                                         value={productTitleFilter}
                                         onChange={(e) => setProductTitleFilter(e.target.value)}
                                         className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl focus:bg-white focus:ring-2 focus:ring-orange-500 focus:border-transparent outline-none transition-all font-bold text-sm pr-9"

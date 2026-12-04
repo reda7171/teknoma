@@ -47,8 +47,10 @@ export class JumiaAPI {
         })
 
         if (!response.ok) {
-            console.error('Jumia Auth Error:', await response.text())
-            throw new Error('Impossible de générer le jeton Jumia (Refresh Token invalide ou expiré)')
+            const errText = await response.text()
+            // Utiliser warn au lieu de error pour éviter le blocage du dashboard Next.js si Jumia est mal configuré
+            console.warn('Jumia Auth Warning:', errText)
+            throw new Error(`Impossible de générer le jeton Jumia (${response.status})`)
         }
 
         const data = await response.json()
@@ -286,9 +288,10 @@ export class JumiaAPI {
         return this.request(`/catalog/brands?page=${page}`)
     }
 
-    async getCategories(page = 1, attributeSetName?: string) {
+    async getCategories(page = 1, attributeSetName?: string, size?: number) {
         const query = new URLSearchParams()
         if (page) query.append('page', page.toString())
+        if (size) query.append('size', size.toString())
         if (attributeSetName) query.append('attributeSetName', attributeSetName)
         const queryString = query.toString()
         return this.request(`/catalog/categories${queryString ? `?${queryString}` : ''}`)

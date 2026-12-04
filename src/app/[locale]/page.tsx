@@ -72,6 +72,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         titleEn: true,
         author: true,
         price: true,
+        originalPrice: true,
         image: true,
         stock: true,
         category: true,

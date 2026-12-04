@@ -170,6 +170,7 @@ export default function BookFilters({
                                 {[
                                     { id: 'active', label: 'Actifs' },
                                     { id: 'inactive', label: 'Inactifs' },
+                                    { id: 'promo', label: 'En promo' },
                                     { id: 'no-image', label: 'Sans Image' }
                                 ].map((f) => {
                                     const currentStatus = activeFilters.status ? activeFilters.status.split(',') : []
