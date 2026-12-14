@@ -2,6 +2,8 @@
 
 import { useState, useEffect, useCallback, useRef } from 'react'
 import { Link } from '@/i18n/routing'
+import Image, { getImageProps } from 'next/image'
+import { normalizeImage } from '@/lib/utils'
 import ImageWithFallback from '@/components/ImageWithFallback'
 import type { HomeSlideConfig } from '@/lib/actions/home-slides'
 import {
@@ -212,6 +214,66 @@ const SLIDE_ICONS = {
   audio: Headphones,
 }
 
+function SlideBannerMedia({
+  desktopSrc,
+  mobileSrc,
+  alt,
+  priority,
+}: {
+  desktopSrc: string
+  mobileSrc?: string
+  alt: string
+  priority: boolean
+}) {
+  const safeDesktop = normalizeImage(desktopSrc) || desktopSrc
+  const safeMobile = mobileSrc ? normalizeImage(mobileSrc) || mobileSrc : ''
+  const commonSizes = '(max-width: 640px) 100vw, 1280px'
+
+  if (safeMobile) {
+    // Art-direction : une seule image optimisée téléchargée selon l'écran
+    const {
+      props: { srcSet: mobileSrcSet },
+    } = getImageProps({
+      alt,
+      fill: true,
+      sizes: commonSizes,
+      quality: 75,
+      src: safeMobile,
+    })
+    const {
+      props: { srcSet: desktopSrcSet, ...rest },
+    } = getImageProps({
+      alt,
+      fill: true,
+      sizes: commonSizes,
+      quality: 75,
+      priority,
+      src: safeDesktop,
+    })
+
+    return (
+      <picture>
+        <source media="(max-width: 639px)" srcSet={mobileSrcSet} sizes={commonSizes} />
+        <source media="(min-width: 640px)" srcSet={desktopSrcSet} sizes={commonSizes} />
+        {/* eslint-disable-next-line jsx-a11y/alt-text */}
+        <img {...rest} className="h-full w-full object-cover" />
+      </picture>
+    )
+  }
+
+  return (
+    <Image
+      src={safeDesktop}
+      alt={alt}
+      fill
+      sizes={commonSizes}
+      quality={75}
+      priority={priority}
+      className="h-full w-full object-cover"
+    />
+  )
+}
+
 export default function PetHomeSlider({
   locale,
   featuredProducts = [],
@@ -267,29 +329,12 @@ export default function PetHomeSlider({
     const hasTextOverlay = Boolean(cur.title || cur.badge || cur.subtitle || cur.ctaLabel)
     const bannerContent = (
       <div className="relative h-[220px] w-full overflow-hidden bg-[#1A1C1F] sm:h-[340px] lg:h-[430px]">
-        {cur.mobileImage ? (
-          <>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={cur.mobileImage}
-              alt={cur.title || 'Tekno Store'}
-              className="h-full w-full object-cover sm:hidden"
-            />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={cur.image}
-              alt={cur.title || 'Tekno Store'}
-              className="hidden h-full w-full object-cover sm:block"
-            />
-          </>
-        ) : (
-          /* eslint-disable-next-line @next/next/no-img-element */
-          <img
-            src={cur.image}
-            alt={cur.title || 'Tekno Store'}
-            className="h-full w-full object-cover"
-          />
-        )}
+        <SlideBannerMedia
+          desktopSrc={cur.image}
+          mobileSrc={cur.mobileImage}
+          alt={cur.title || 'Tekno Store'}
+          priority={safeIndex === 0}
+        />
 
         {hasTextOverlay ? (
           <div
@@ -492,6 +537,7 @@ export default function PetHomeSlider({
                       src={current.product.image}
                       alt={current.product.title}
                       fallback="/book-placeholder.png"
+                      sizes="(max-width: 640px) 85vw, 290px"
                       className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
                       priority={active === 0}
                     />

@@ -7,10 +7,11 @@ import PetBrandStrip from '@/components/pets/PetBrandStrip'
 import PetHomeSlider from '@/components/pets/PetHomeSlider'
 import PetTestimonials from '@/components/pets/PetTestimonials'
 import { Link } from '@/i18n/routing'
-import { getPetCopy } from '@/lib/pets'
+import { getPetCopy, productTitle } from '@/lib/pets'
 import { prisma } from '@/lib/prisma'
-import { getSetting } from '@/lib/actions/site-settings'
 import { getHomeSlides } from '@/lib/actions/home-slides'
+import { getCached } from '@/lib/cache'
+import { setRequestLocale } from 'next-intl/server'
 import {
   ArrowUpRight,
   Smartphone,
@@ -30,6 +31,8 @@ import {
   Cpu
 } from 'lucide-react'
 import type { Metadata } from 'next'
+
+export const revalidate = 120
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
@@ -59,43 +62,57 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Home({ params }: { params: Promise<{ locale: string }> }) {
   const { locale } = await params
+  setRequestLocale(locale)
   const c = getPetCopy(locale)
 
-  const [products, pinnedSettingId, customSlides] = await Promise.all([
-    prisma.book.findMany({
-      where: { active: true, status: 'APPROVED' },
-      orderBy: { createdAt: 'desc' },
-      select: {
-        id: true,
-        title: true,
-        titleFr: true,
-        titleEn: true,
-        author: true,
-        price: true,
-        originalPrice: true,
-        image: true,
-        stock: true,
-        category: true,
-      },
-      take: 120
-    }),
-    getSetting('hero_pinned_book_id'),
-    getHomeSlides()
-  ])
+  // Cache Data Cache 120s : zéro requête SQL répétée sur la page d'accueil
+  const { products, customSlides } = await getCached(
+    `homepage:payload:${locale}`,
+    async () => {
+      const [rawProducts, slides] = await Promise.all([
+        prisma.book.findMany({
+          where: { active: true, status: 'APPROVED' },
+          orderBy: { createdAt: 'desc' },
+          select: {
+            id: true,
+            title: true,
+            titleFr: true,
+            titleEn: true,
+            author: true,
+            price: true,
+            originalPrice: true,
+            image: true,
+            stock: true,
+            category: true,
+          },
+          take: 48
+        }).catch(() => []),
+        getHomeSlides()
+      ])
 
-  let pinnedProduct = null
-  if (pinnedSettingId) {
-    pinnedProduct = await prisma.book.findUnique({
-      where: { id: pinnedSettingId, active: true },
-      select: {
-        id: true,
-        title: true,
-        author: true,
-        image: true,
-        price: true,
-      }
-    })
-  }
+      // Alléger le payload RSC envoyé aux composants clients (titre résolu + image principale uniquement)
+      const mapped = rawProducts.map((p) => {
+        let img = p.image
+        try {
+          const parsed = JSON.parse(img)
+          if (Array.isArray(parsed)) img = parsed[0] || ''
+        } catch {}
+        return {
+          id: p.id,
+          title: productTitle(p, locale),
+          author: p.author,
+          price: p.price,
+          originalPrice: p.originalPrice,
+          image: img,
+          stock: p.stock,
+          category: p.category,
+        }
+      })
+
+      return { products: mapped, customSlides: slides }
+    },
+    120
+  )
 
   const categories = [
     { key: 'Smartphones', label: c.smartphones, icon: Smartphone, color: 'bg-white border border-gray-200 text-[#1A1C1F]', count: 'iPhone, Galaxy & Xiaomi' },
@@ -138,21 +155,14 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         <PetHomeSlider
           locale={locale}
           customSlides={customSlides}
-          featuredProducts={products.slice(0, 6).map((p) => {
-            let img = p.image
-            try {
-              const parsed = JSON.parse(img)
-              if (Array.isArray(parsed)) img = parsed[0] || ''
-            } catch {}
-            return {
-              id: p.id,
-              title: p.title,
-              author: p.author,
-              price: p.price,
-              image: img,
-              category: p.category,
-            }
-          })}
+          featuredProducts={products.slice(0, 6).map((p) => ({
+            id: p.id,
+            title: p.title,
+            author: p.author,
+            price: p.price,
+            image: p.image,
+            category: p.category,
+          }))}
         />
 
         {/* PRODUCTS WITH CLIENT TABS (Catalogue Officiel juste après le slider) */}

@@ -1,9 +1,9 @@
 import {PET_CONTACT_EMAIL} from '@/lib/pet-content'
 import type { Metadata } from "next";
-import localFont from "next/font/local";
+import { Outfit, Tajawal, Cairo } from 'next/font/google';
 import "../globals.css";
 import { NextIntlClientProvider } from 'next-intl';
-import { getMessages, getTranslations } from 'next-intl/server';
+import { getMessages, getTranslations, setRequestLocale } from 'next-intl/server';
 import { notFound } from 'next/navigation';
 import { routing } from '@/i18n/routing';
 import { isFeatureEnabled, getSetting } from '@/lib/actions/site-settings';
@@ -19,39 +19,78 @@ const CartPromoLeadPopup = dynamic(() => import('@/components/cart/CartPromoLead
 import UtmTracker from '@/components/UtmTracker'
 import DeferredMarketingScripts from '@/components/DeferredMarketingScripts'
 import AuthModalLoader from '@/components/auth/AuthModalLoader'
-import FacebookSDK from '@/components/FacebookSDK'
 import { resolveActiveWhatsAppAgent } from '@/lib/whatsapp-presence'
 import { SiteLogoProvider } from '@/components/SiteLogoProvider'
 
 
-const outfit = localFont({
-  src: "../../fonts/Outfit-VariableFont_wght.ttf",
+const outfit = Outfit({
+  subsets: ['latin'],
   variable: "--font-outfit",
   display: 'swap',
-  preload: true,
 });
 
-const tajawal = localFont({
-  src: [
-    { path: "../../fonts/Tajawal-ExtraLight.ttf", weight: "200" },
-    { path: "../../fonts/Tajawal-Light.ttf", weight: "300" },
-    { path: "../../fonts/Tajawal-Regular.ttf", weight: "400" },
-    { path: "../../fonts/Tajawal-Medium.ttf", weight: "500" },
-    { path: "../../fonts/Tajawal-Bold.ttf", weight: "700" },
-  ],
+const tajawal = Tajawal({
+  subsets: ['arabic'],
+  weight: ['200', '300', '400', '500', '700'],
   variable: "--font-tajawal",
   display: 'swap',
   preload: false, // Chargé uniquement pour RTL — pas besoin de précharger
 });
 
-import { Cairo } from 'next/font/google';
-
 const cairo = Cairo({
   subsets: ['arabic', 'latin'],
   variable: "--font-cairo",
   display: 'swap',
+  preload: false,
   adjustFontFallback: false,
 });
+
+// Conserver uniquement les espaces de traduction utilisés par les composants clients
+const CLIENT_MESSAGE_NAMESPACES = [
+  'AccessoryDetail',
+  'AuthModal',
+  'AuthorsPage',
+  'BlogArticle',
+  'BooksPage',
+  'BoostSeo',
+  'Cart',
+  'CartPage',
+  'CartPromoPopup',
+  'Categories',
+  'Checkout',
+  'Common',
+  'Community',
+  'CTA',
+  'DigitalBooks',
+  'Footer',
+  'HomePage',
+  'JoinUs',
+  'JumiaPush',
+  'Navigation',
+  'Orders',
+  'PackDetail',
+  'Packs',
+  'PacksPage',
+  'PredictiveSearch',
+  'PWAInstallPrompt',
+  'Review',
+  'ReviewList',
+  'Seller',
+  'SeoAlert',
+  'Tracking',
+  'UsbPage',
+  'Wishlist',
+] as const;
+
+function pickClientMessages(allMessages: Record<string, unknown>) {
+  const picked: Record<string, unknown> = {};
+  for (const ns of CLIENT_MESSAGE_NAMESPACES) {
+    if (ns in allMessages) {
+      picked[ns] = allMessages[ns];
+    }
+  }
+  return picked;
+}
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params;
@@ -235,6 +274,7 @@ export default async function LocaleLayout({
   if (!routing.locales.includes(locale as any)) {
     notFound();
   }
+  setRequestLocale(locale);
 
   const [
     messages,
@@ -321,7 +361,7 @@ export default async function LocaleLayout({
         {/* End Google Tag Manager (noscript) */}
         <UtmTracker />
         <script type="application/ld+json" dangerouslySetInnerHTML={{__html: JSON.stringify({'@context':'https://schema.org','@type':'ElectronicsStore',name:'Tekno Store',url:siteUrl,description:'Boutique high-tech au Maroc : smartphones neufs, PC portables, Mac et accessoires avec paiement à la livraison COD.',logo:siteLogoAbsolute,email:PET_CONTACT_EMAIL}).replace(/</g,'\\u003c')}} />
-        <NextIntlClientProvider locale={locale} messages={messages}>
+        <NextIntlClientProvider locale={locale} messages={pickClientMessages(messages as Record<string, unknown>)}>
           <SiteLogoProvider logo={siteLogo}>
             <div id="site-shell">
               {children}
@@ -342,7 +382,6 @@ export default async function LocaleLayout({
             delay={popupDelay} days={popupDays} title={popupTitle}
             subtitle={popupSubtitle} button={popupButton}
           />}
-          <FacebookSDK />
           <DeferredMarketingScripts
             adsenseId={adsenseId || ''}
             adsenseEnabled={adsenseEnabled === 'true'}

@@ -10,7 +10,10 @@ import { getPetCopy, productTitle } from '@/lib/pets'
 import { Link } from '@/i18n/routing'
 import { getBaseUrl, getOgImageUrl } from '@/lib/utils'
 import { parseImages } from '@/lib/utils/image'
+import { setRequestLocale } from 'next-intl/server'
 import type { Metadata } from 'next'
+
+export const revalidate = 120
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params
@@ -59,6 +62,7 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function Product({ params }: { params: Promise<{ locale: string; id: string }> }) {
   const { locale, id } = await params
+  setRequestLocale(locale)
   const c = getPetCopy(locale)
   const p = await prisma.book.findFirst({ where: { id, active: true, status: 'APPROVED' } })
   if (!p) notFound()

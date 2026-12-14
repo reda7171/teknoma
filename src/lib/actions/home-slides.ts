@@ -2,7 +2,7 @@
 
 import { getSetting, updateSetting } from '@/lib/actions/site-settings'
 import { verifyAdmin } from '@/lib/actions/auth'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 export interface HomeSlideConfig {
   id: string
@@ -65,6 +65,7 @@ export async function saveHomeSlidesAction(slides: HomeSlideConfig[]) {
       return { success: false, error: res.error || 'Erreur lors de la sauvegarde.' }
     }
 
+    revalidateTag('homepage', { expire: 0 })
     revalidatePath('/', 'layout')
     revalidatePath('/admin/sliders')
     return { success: true, slides: sanitized }

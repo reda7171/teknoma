@@ -8,7 +8,11 @@ import { getCached } from '@/lib/cache'
 function invalidateSettingsCache(keys: string[]) {
     revalidateTag('setting', { expire: 0 })
     revalidateTag('settings', { expire: 0 })
+    revalidateTag('homepage', { expire: 0 })
     revalidateTag('homepage-public-data', { expire: 0 })
+    if (keys.some((k) => k.startsWith('whatsapp') || k === 'contact_whatsapp')) {
+        revalidateTag('whatsapp', { expire: 0 })
+    }
     for (const key of keys) {
         revalidateTag(`setting:${key}`, { expire: 0 })
     }

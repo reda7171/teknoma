@@ -29,7 +29,9 @@ async function getLocationFromIp(ip: string): Promise<string> {
         return 'Localisation inconnue'
     }
     try {
-        const res = await fetch(`http://ip-api.com/json/${ip}?fields=status,country,city`)
+        const res = await fetch(`http://ip-api.com/json/${ip}?fields=status,country,city`, {
+            signal: AbortSignal.timeout(1500),
+        })
         const data = await res.json()
         if (data.status === 'success') {
             return `${data.country}, ${data.city}`
@@ -253,6 +255,7 @@ export async function sendOrderNotification(order: TelegramOrderNotification) {
         fetch(`${TELEGRAM_API}${botToken}/sendMessage`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(4000),
             body: JSON.stringify({
                 chat_id: id,
                 text,
@@ -520,6 +523,7 @@ export async function sendUserRegistrationNotification(user: {
         fetch(`${TELEGRAM_API}${botToken}/sendMessage`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(4000),
             body: JSON.stringify({
                 chat_id: id,
                 text,
@@ -551,13 +555,14 @@ export async function sendTelegramMessage(text: string, forceChatId?: string, fo
         fetch(`${TELEGRAM_API}${token}/sendMessage`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(4000),
             body: JSON.stringify({
                 chat_id: id,
                 text: textWithIp,
                 parse_mode: 'HTML',
                 reply_markup: replyMarkup
             })
-        }).then(res => res.json())
+        }).then(res => res.json()).catch(() => null)
     )
 
     const results = await Promise.all(promises)
@@ -660,6 +665,7 @@ export async function sendTelegramAlert(text: string) {
         fetch(`${TELEGRAM_API}${token}/sendMessage`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
+            signal: AbortSignal.timeout(4000),
             body: JSON.stringify({
                 chat_id: cid,
                 text,

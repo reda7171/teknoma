@@ -1,6 +1,7 @@
 import 'server-only'
 
 import { prisma } from '@/lib/prisma'
+import { getCached } from '@/lib/cache'
 
 export interface WhatsAppAgentConfig {
     id: string
@@ -46,41 +47,53 @@ export function parseWhatsAppAgents(value: string | null | undefined): WhatsAppA
 }
 
 export async function getWhatsAppAgents(): Promise<WhatsAppAgentConfig[]> {
-    const setting = await prisma.siteSettings.findUnique({ where: { key: 'whatsapp_agents' } })
-    return parseWhatsAppAgents(setting?.value)
+    return getCached(
+        'whatsapp:agents',
+        async () => {
+            const setting = await prisma.siteSettings.findUnique({ where: { key: 'whatsapp_agents' } })
+            return parseWhatsAppAgents(setting?.value)
+        },
+        60
+    )
 }
 
 export async function resolveActiveWhatsAppAgent() {
-    const agents = (await getWhatsAppAgents())
-        .filter(agent => agent.enabled)
-        .sort((a, b) => a.priority - b.priority)
-    if (agents.length === 0) return null
+    return getCached(
+        'whatsapp:active-agent',
+        async () => {
+            const agents = (await getWhatsAppAgents())
+                .filter(agent => agent.enabled)
+                .sort((a, b) => a.priority - b.priority)
+            if (agents.length === 0) return null
 
-    const defaultSetting = await prisma.siteSettings.findUnique({ where: { key: 'contact_whatsapp' } })
-    const fallbackPhone = defaultSetting?.value || '212769686055'
+            const defaultSetting = await prisma.siteSettings.findUnique({ where: { key: 'contact_whatsapp' } })
+            const fallbackPhone = defaultSetting?.value || '212769686055'
 
-    const presenceSettings = await prisma.siteSettings.findMany({
-        where: { key: { in: agents.map(agent => `whatsapp_presence_${agent.id}`) } },
-    })
-    const presenceByKey = new Map(presenceSettings.map(setting => [setting.key, setting.value]))
-    const now = Date.now()
+            const presenceSettings = await prisma.siteSettings.findMany({
+                where: { key: { in: agents.map(agent => `whatsapp_presence_${agent.id}`) } },
+            })
+            const presenceByKey = new Map(presenceSettings.map(setting => [setting.key, setting.value]))
+            const now = Date.now()
 
-    for (const agent of agents) {
-        const rawPresence = presenceByKey.get(`whatsapp_presence_${agent.id}`)
-        if (!rawPresence) continue
-        try {
-            const presence = JSON.parse(rawPresence) as WhatsAppPresence
-            const isFresh = now - new Date(presence.lastSeen).getTime() <= PRESENCE_TTL_MS
-            if (presence.online && isFresh) {
-                return {
-                    ...agent,
-                    phone: agent.phone || fallbackPhone
+            for (const agent of agents) {
+                const rawPresence = presenceByKey.get(`whatsapp_presence_${agent.id}`)
+                if (!rawPresence) continue
+                try {
+                    const presence = JSON.parse(rawPresence) as WhatsAppPresence
+                    const isFresh = now - new Date(presence.lastSeen).getTime() <= PRESENCE_TTL_MS
+                    if (presence.online && isFresh) {
+                        return {
+                            ...agent,
+                            phone: agent.phone || fallbackPhone
+                        }
+                    }
+                } catch {
+                    // Ignore malformed presence
                 }
             }
-        } catch {
-            // Ignore malformed presence
-        }
-    }
 
-    return null
+            return null
+        },
+        60
+    )
 }

@@ -8,9 +8,7 @@ export const routing = defineRouting({
     // Used when no locale matches
     defaultLocale: 'fr',
     localeDetection: false,
-    localeCookie: {
-        secure: process.env.NODE_ENV === 'production'
-    }
+    localeCookie: false
 });
 
 // Lightweight wrappers around Next.js' navigation APIs

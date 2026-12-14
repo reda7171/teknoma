@@ -44,6 +44,7 @@ export default function ProductCard({ product, locale }: { product: Product; loc
             src={image}
             alt={title}
             fallback="/logo.png"
+            sizes="(max-width: 640px) 46vw, (max-width: 1024px) 30vw, 280px"
             className="h-full w-full object-contain p-3 transition-transform duration-300 group-hover:scale-105"
           />
         ) : (

@@ -3,7 +3,7 @@
 import { prisma } from '@/lib/prisma'
 import { getAdminUser, isAuthenticated } from '@/lib/actions/auth'
 import { getWhatsAppAgents, resolveActiveWhatsAppAgent, WhatsAppAgentConfig } from '@/lib/whatsapp-presence'
-import { revalidatePath } from 'next/cache'
+import { revalidatePath, revalidateTag } from 'next/cache'
 
 export interface AgentPresenceItem extends WhatsAppAgentConfig {
     online: boolean
@@ -115,6 +115,7 @@ export async function setWhatsAppAvailability(agentId: string, online: boolean) 
         }
 
         try {
+            revalidateTag('whatsapp', { expire: 0 })
             revalidatePath('/', 'layout')
             revalidatePath('/[locale]', 'layout')
             revalidatePath('/fr')

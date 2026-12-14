@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect, useRef } from 'react'
-import { FacebookLoginStatusResponse } from './FacebookSDK'
+import FacebookSDK, { FacebookLoginStatusResponse } from './FacebookSDK'
 
 interface FacebookLoginButtonProps {
     scope?: string
@@ -42,7 +42,9 @@ export default function FacebookLoginButton({
     }, [onStatusChange])
 
     return (
-        <div ref={containerRef} className={`inline-block ${className}`}>
+        <>
+            <FacebookSDK />
+            <div ref={containerRef} className={`inline-block ${className}`}>
             <div
                 className="fb-login-button"
                 data-scope={scope}
@@ -52,6 +54,7 @@ export default function FacebookLoginButton({
                 data-auto-logout-link={autoLogoutLink}
                 data-onlogin="checkLoginState();"
             />
-        </div>
+            </div>
+        </>
     )
 }

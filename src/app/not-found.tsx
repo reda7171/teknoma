@@ -4,11 +4,12 @@ import { NextIntlClientProvider } from 'next-intl'
 import { getMessages } from 'next-intl/server'
 import HeaderWithUser from '@/components/HeaderWithUser'
 import FooterWithFeatures from '@/components/FooterWithFeatures'
-import localFont from 'next/font/local'
+import { Outfit } from 'next/font/google'
 
-const outfit = localFont({
-  src: "../fonts/Outfit-VariableFont_wght.ttf",
+const outfit = Outfit({
+  subsets: ['latin'],
   variable: "--font-outfit",
+  display: 'swap',
 });
 
 export default async function NotFound() {

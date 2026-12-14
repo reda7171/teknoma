@@ -93,6 +93,18 @@ export default async function Products({
   const products = await prisma.book.findMany({
     where,
     orderBy: { createdAt: 'desc' },
+    select: {
+      id: true,
+      title: true,
+      titleFr: true,
+      titleEn: true,
+      author: true,
+      price: true,
+      originalPrice: true,
+      image: true,
+      stock: true,
+      category: true,
+    },
     take: 24,
     skip: (page - 1) * 24
   })

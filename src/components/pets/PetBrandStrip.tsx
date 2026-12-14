@@ -1,6 +1,7 @@
 import { Cpu, Award, ShieldCheck } from 'lucide-react'
 import { Link } from '@/i18n/routing'
 import { prisma } from '@/lib/prisma'
+import { getCached } from '@/lib/cache'
 
 const FALLBACK_BRANDS = [
   { name: 'Apple', description: 'iPhone, Mac & iPad', logo: '/uploads/brands/apple.svg' },
@@ -16,12 +17,17 @@ const FALLBACK_BRANDS = [
 export default async function PetBrandStrip({ title }: { title: string }) {
   let brands: { name: string; description: string | null; logo: string | null }[] = []
   try {
-    brands = await prisma.brand.findMany({
-      where: { active: true },
-      select: { name: true, description: true, logo: true },
-      orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
-      take: 16,
-    })
+    brands = await getCached(
+      'brands:active-strip',
+      () =>
+        prisma.brand.findMany({
+          where: { active: true },
+          select: { name: true, description: true, logo: true },
+          orderBy: [{ displayOrder: 'asc' }, { name: 'asc' }],
+          take: 16,
+        }),
+      300
+    )
   } catch {}
 
   const list = brands.length > 0 ? brands : FALLBACK_BRANDS
@@ -51,8 +57,11 @@ export default async function PetBrandStrip({ title }: { title: string }) {
                 <img
                   src={brand.logo}
                   alt={brand.name}
+                  width={28}
+                  height={28}
                   className="mb-2 h-7 w-7 object-contain"
                   loading="lazy"
+                  decoding="async"
                 />
               ) : (
                 <Cpu className="mb-1.5 h-5 w-5 text-[#1976D2]" />
