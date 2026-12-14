@@ -3,11 +3,11 @@ import { Mail, Phone, MapPin, Send } from 'lucide-react'
 
 export const metadata: Metadata = {
     title: 'Partenariats B2B | Tekno Store',
-    description: 'Collaborez avec Tekno Store pour promouvoir vos produits et services auprès de milliers de lecteurs au Maroc.',
-    keywords: ['partenariat', 'b2b', 'publicité', 'collaboration', 'marketing', 'livres', 'maroc'],
+    description: 'Collaborez avec Tekno Store pour promouvoir vos produits et services auprès de clients au Maroc.',
+    keywords: ['partenariat', 'b2b', 'publicité', 'collaboration', 'marketing', 'high-tech', 'maroc'],
     openGraph: {
         title: 'Partenariats B2B | Tekno Store',
-        description: 'Collaborez avec Tekno Store pour promouvoir vos produits et services auprès de milliers de lecteurs au Maroc.',
+        description: 'Collaborez avec Tekno Store pour promouvoir vos produits et services auprès de clients au Maroc.',
         images: ['/og-image.jpg'],
     }
 }
@@ -23,7 +23,7 @@ export default function B2BPage() {
                             Partenariats<span className="text-pixio-yellow">.</span>
                         </h1>
                         <p className="text-2xl text-gray-300 leading-relaxed">
-                            Collaborez avec Tekno Store et touchez des milliers de lecteurs passionnés au Maroc
+                            Collaborez avec Tekno Store et touchez des milliers de passionnés de technologie au Maroc
                         </p>
                     </div>
                 </div>
@@ -64,7 +64,7 @@ export default function B2BPage() {
                             </div>
                             <h3 className="text-2xl font-black text-black mb-4">Espaces publicitaires</h3>
                             <p className="text-gray-600 leading-relaxed mb-6">
-                                Affichez vos bannières sur notre site web et touchez une audience qualifiée de lecteurs passionnés.
+                                Affichez vos bannières sur notre site web et touchez une audience qualifiée de passionnés de technologie.
                             </p>
                             <ul className="space-y-3 text-gray-600">
                                 <li className="flex items-start gap-2">
@@ -73,7 +73,7 @@ export default function B2BPage() {
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <span className="text-pixio-yellow font-bold">✓</span>
-                                    <span>Ciblage par catégorie de livres</span>
+                                    <span>Ciblage par catégorie de produits</span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <span className="text-pixio-yellow font-bold">✓</span>
@@ -89,7 +89,7 @@ export default function B2BPage() {
                             </div>
                             <h3 className="text-2xl font-black text-black mb-4">Partenariat produits</h3>
                             <p className="text-gray-600 leading-relaxed mb-6">
-                                Proposez vos produits complémentaires (papeterie, accessoires de lecture, etc.) à notre communauté.
+                                Proposez vos produits complémentaires (chargeurs, câbles, supports) à notre communauté.
                             </p>
                             <ul className="space-y-3 text-gray-600">
                                 <li className="flex items-start gap-2">
@@ -98,7 +98,7 @@ export default function B2BPage() {
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <span className="text-emerald-600 font-bold">✓</span>
-                                    <span>Cross-promotion avec nos livres</span>
+                                    <span>Cross-promotion avec nos produits</span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <span className="text-emerald-600 font-bold">✓</span>
@@ -114,12 +114,12 @@ export default function B2BPage() {
                             </div>
                             <h3 className="text-2xl font-black text-black mb-4">Événements & Sponsoring</h3>
                             <p className="text-gray-600 leading-relaxed mb-6">
-                                Sponsorisez nos événements littéraires et clubs de lecture pour augmenter votre visibilité.
+                                Sponsorisez nos événements high-tech pour augmenter votre visibilité.
                             </p>
                             <ul className="space-y-3 text-gray-600">
                                 <li className="flex items-start gap-2">
                                     <span className="text-rose-600 font-bold">✓</span>
-                                    <span>Clubs de lecture mensuels</span>
+                                    <span>Rencontres autour des nouvelles technologies</span>
                                 </li>
                                 <li className="flex items-start gap-2">
                                     <span className="text-rose-600 font-bold">✓</span>

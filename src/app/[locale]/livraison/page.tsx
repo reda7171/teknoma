@@ -27,16 +27,16 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     const isEn = locale === 'en'
 
     const title = isAr
-        ? 'سياسة ومناطق التوصيل في المغرب | مكتبة Tekno Store'
+        ? 'سياسة ومناطق التوصيل في المغرب | متجر Tekno Store'
         : isEn
-            ? 'Delivery Policy & Cities in Morocco | Tekno Store Bookstore'
-            : 'Livraison de Livres au Maroc · Délais & Villes | Librairie Tekno Store'
+            ? 'Delivery Policy & Cities in Morocco | Tekno Store'
+            : 'Livraison de produits high-tech au Maroc · Délais & Villes | Tekno Store'
 
     const description = isAr
-        ? 'توصيل سريع لجميع كتب وروايات مكتبة Tekno Store إلى كافة مدن المغرب (الدار البيضاء، الرباط، مراكش، طنجة...). الدفع عند الاستلام والتوصيل مجاني للطلبات المؤهلة.'
+        ? 'توصيل سريع لجميع منتجات متجر Tekno Store إلى كافة مدن المغرب (الدار البيضاء، الرباط، مراكش، طنجة...). الدفع عند الاستلام والتوصيل مجاني للطلبات المؤهلة.'
         : isEn
-            ? 'Fast book delivery across Morocco with Tekno Store (Casablanca, Rabat, Marrakech, Tangier...). Cash on delivery and free shipping available.'
-            : 'Livraison express de vos livres partout au Maroc avec Tekno Store. Casablanca, Rabat, Marrakech, Tanger... Paiement à la livraison et livraison offerte dès 300 MAD.'
+            ? 'Fast delivery across Morocco with Tekno Store (Casablanca, Rabat, Marrakech, Tangier...). Cash on delivery and free shipping available.'
+            : 'Livraison express de vos produits partout au Maroc avec Tekno Store. Casablanca, Rabat, Marrakech, Tanger... Paiement à la livraison et livraison offerte dès 300 MAD.'
 
     const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tekno.ma'
 
@@ -119,10 +119,10 @@ export default async function DeliveryPage({ params }: { params: Promise<{ local
                     </h1>
                     <p className="text-gray-600 max-w-2xl mx-auto text-base md:text-lg">
                         {isAr
-                            ? 'نضمن لك استلام كتبك في أفضل الظروف وخلال 24-48 ساعة، مع إمكانية الدفع عند الاستلام.'
+                            ? 'نضمن لك استلام طلبك في أفضل الظروف وخلال 24-48 ساعة، مع إمكانية الدفع عند الاستلام.'
                             : isEn
-                                ? 'Get your books delivered to your doorstep within 24-48h, with Cash on Delivery anywhere in Morocco.'
-                                : 'Recevez vos livres préférés chez vous sous 24 à 48h, avec paiement sécurisé à la livraison.'}
+                                ? 'Get your order delivered to your doorstep within 24-48h, with Cash on Delivery anywhere in Morocco.'
+                                : 'Recevez vos produits préférés chez vous sous 24 à 48h, avec paiement sécurisé à la livraison.'}
                     </p>
                 </div>
             </section>

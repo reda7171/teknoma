@@ -13,7 +13,7 @@ export default function EmptyLibraryButton() {
         const confirm1 = window.confirm('ATTENTION : Voulez-vous vraiment vider toute la bibliothèque ? Cette action est irréversible.')
         if (!confirm1) return
 
-        const confirm2 = window.prompt('Pour confirmer la suppression de TOUS les livres, tapez "SUPPRIMER" en majuscules :')
+        const confirm2 = window.prompt('Pour confirmer la suppression de TOUS les produits, tapez "SUPPRIMER" en majuscules :')
         if (confirm2 !== 'SUPPRIMER') {
             alert('Suppression annulée.')
             return

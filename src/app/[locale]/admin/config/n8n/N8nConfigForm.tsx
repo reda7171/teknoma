@@ -685,7 +685,7 @@ export default function N8nConfigForm({ initialWebhookUrl, initialInstagramWebho
                                             rel="noreferrer"
                                             className="underline text-[11px] font-bold text-gray-700"
                                         >
-                                            Lien livre
+                                            Lien produit
                                         </a>
                                     )}
                                 </div>

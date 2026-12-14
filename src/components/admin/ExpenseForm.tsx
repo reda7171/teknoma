@@ -9,7 +9,7 @@ const EXPENSE_CATEGORIES = [
     { value: 'TRANSPORT', label: 'Transport' },
     { value: 'ADS', label: 'Publicité (Ads)' },
     { value: 'MARKETING', label: 'Marketing' },
-    { value: 'BOOKS_PURCHASE', label: 'Achat Livres' },
+    { value: 'BOOKS_PURCHASE', label: 'Achat Produits' },
     { value: 'PACKAGING', label: 'Emballage' },
     { value: 'SALARIES', label: 'Salaires' },
     { value: 'OFFICE', label: 'Bureau & Fournitures' },
@@ -186,7 +186,7 @@ export default function ExpenseForm({ expense }: { expense?: any }) {
 
         if (type === 'EXPENSE' && selectedCategory === 'BOOKS_PURCHASE' && isLot && bookCount && booksCost) {
             finalAmount = totalLotCost
-            const lotDetails = `Lot de ${bookCount} livres. Prix moyen de revient: ${averagePrice.toFixed(2)} درهم/livre. (Livres: ${booksCost || 0} درهم, Transport: ${transportCost || 0} درهم).`
+            const lotDetails = `Lot de ${bookCount} produits. Prix moyen de revient: ${averagePrice.toFixed(2)} درهم/produit. (Produits: ${booksCost || 0} درهم, Transport: ${transportCost || 0} درهم).`
             finalDescription = description ? `${lotDetails} | ${description}` : lotDetails
             finalDescription = description ? `${lotDetails} | ${description}` : lotDetails
         }
@@ -357,7 +357,7 @@ export default function ExpenseForm({ expense }: { expense?: any }) {
                             {isLot && (
                                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
                                     <div>
-                                        <label className="block text-xs font-bold text-blue-800 mb-1">Quantité (Nb de livres)</label>
+                                        <label className="block text-xs font-bold text-blue-800 mb-1">Quantité (Nb de produits)</label>
                                         <input 
                                             type="number" 
                                             value={bookCount}
@@ -369,7 +369,7 @@ export default function ExpenseForm({ expense }: { expense?: any }) {
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-bold text-blue-800 mb-1">Prix global des livres (درهم)</label>
+                                        <label className="block text-xs font-bold text-blue-800 mb-1">Prix global des produits (درهم)</label>
                                         <input 
                                             type="number" 
                                             step="0.01"
@@ -402,7 +402,7 @@ export default function ExpenseForm({ expense }: { expense?: any }) {
                                         </div>
                                         <div className="text-right">
                                             <span className="text-xs text-gray-500 uppercase tracking-wider font-bold">Prix de revient unitaire</span>
-                                            <p className="text-lg font-black text-green-600">{averagePrice.toFixed(2)} درهم <span className="text-xs text-green-500 font-medium tracking-normal">/ livre</span></p>
+                                            <p className="text-lg font-black text-green-600">{averagePrice.toFixed(2)} درهم <span className="text-xs text-green-500 font-medium tracking-normal">/ produit</span></p>
                                         </div>
                                     </div>
                                 </div>

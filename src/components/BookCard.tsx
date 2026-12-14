@@ -73,7 +73,7 @@ export default function BookCard({
                 <div className={`relative bg-white overflow-hidden ${isCompact ? 'aspect-[3/4]' : isFeatured ? 'aspect-[3/4]' : 'aspect-[3/4]'}`}>
                     <ImageWithFallback
                         src={image}
-                        alt={`${displayTitle} - Livre par ${author}`}
+                        alt={`${displayTitle} - ${author}`}
                         className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-700"
                         priority={priority}
                     />

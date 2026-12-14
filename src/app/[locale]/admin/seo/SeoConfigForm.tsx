@@ -28,9 +28,9 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
     const d = initialData
     const [form, setForm] = useState({
         // Identité
-        seo_default_title: d['seo_default_title'] || 'Tekno Store - Votre librairie en ligne au Maroc | Romans et Livres',
-        seo_default_description: d['seo_default_description'] || 'Découvrez Tekno Store, la meilleure librairie en ligne au Maroc. Achetez vos livres, romans, et ouvrages de développement personnel avec livraison rapide partout au Maroc et paiement à la livraison (COD).',
-        seo_default_keywords: d['seo_default_keywords'] || 'librairie en ligne maroc, acheter livre maroc, romans maroc, livres de poche, développement personnel, tekno, livres pas cher',
+        seo_default_title: d['seo_default_title'] || 'Tekno Store | Smartphones, informatique et high-tech au Maroc',
+        seo_default_description: d['seo_default_description'] || 'Découvrez les smartphones, ordinateurs, accessoires et produits audio de Tekno Store. Livraison partout au Maroc et paiement à la livraison.',
+        seo_default_keywords: d['seo_default_keywords'] || 'Tekno Store, high-tech Maroc, smartphones Maroc, ordinateurs portables, accessoires mobiles, audio, montres connectées',
         seo_canonical_url: d['seo_canonical_url'] || 'https://tekno.ma',
         seo_site_name: d['seo_site_name'] || 'Tekno Store',
         seo_author: d['seo_author'] || 'Tekno Store Team',
@@ -39,7 +39,7 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
         seo_og_image: d['seo_og_image'] || 'https://tekno.ma/og-image.jpg',
         seo_og_image_width: d['seo_og_image_width'] || '1200',
         seo_og_image_height: d['seo_og_image_height'] || '630',
-        seo_og_image_alt: d['seo_og_image_alt'] || 'Tekno Store - Librairie en ligne au Maroc',
+        seo_og_image_alt: d['seo_og_image_alt'] || 'Tekno Store - Électronique et high-tech au Maroc',
         seo_og_type: d['seo_og_type'] || 'website',
         seo_og_locale: d['seo_og_locale'] || 'fr_MA',
         seo_twitter_handle: d['seo_twitter_handle'] || '@tekno_ma',
@@ -155,17 +155,17 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
         if (fieldToGen === 'title') {
             setGenerating = lang === 'fr' ? setIsGeneratingTitleFR : setIsGeneratingTitleAR;
             prompt = lang === 'fr'
-                ? "Propose un Meta Title SEO très accrocheur (max 60 caractères) pour la page d'accueil d'une librairie en ligne au Maroc nommée Tekno Store. Ne donne que le titre sans guillemets."
+                ? "Propose un Meta Title SEO très accrocheur (max 60 caractères) pour la page d'accueil d'une boutique high-tech au Maroc nommée Tekno Store. Ne donne que le titre sans guillemets."
                 : "اقترح عنوان Meta Title جذاب جدا (بحد أقصى 60 حرفًا) للصفحة الرئيسية لمكتبة إلكترونية في المغرب تسمى Tekno Store. أعطني العنوان فقط بدون علامات تنصيص.";
         } else if (fieldToGen === 'description') {
             setGenerating = lang === 'fr' ? setIsGeneratingDescFR : setIsGeneratingDescAR;
             prompt = lang === 'fr'
-                ? "Rédige une Meta Description SEO persuasive (max 160 caractères) pour la page d'accueil d'une librairie en ligne au Maroc nommée Tekno Store. Ne donne que la description sans guillemets."
+                ? "Rédige une Meta Description SEO persuasive (max 160 caractères) pour la page d'accueil d'une boutique high-tech au Maroc nommée Tekno Store. Ne donne que la description sans guillemets."
                 : "اكتب وصف Meta Description مقنع (بحد أقصى 160 حرفًا) للصفحة الرئيسية لمكتبة إلكترونية في المغرب تسمى Tekno Store. أعطني الوصف فقط بدون علامات تنصيص.";
         } else if (fieldToGen === 'keywords') {
             setGenerating = lang === 'fr' ? setIsGeneratingKeywordsFR : setIsGeneratingKeywordsAR;
             prompt = lang === 'fr'
-                ? "Génère 10 à 15 mots-clés SEO pertinents (séparés par des virgules) pour une librairie en ligne au Maroc nommée Tekno Store. Ne donne que les mots-clés."
+                ? "Génère 10 à 15 mots-clés SEO pertinents (séparés par des virgules) pour une boutique high-tech au Maroc nommée Tekno Store. Ne donne que les mots-clés."
                 : "قم بتوليد 10 إلى 15 كلمة مفتاحية SEO ذات صلة (مفصولة بفواصل) لمكتبة إلكترونية في المغرب تسمى Tekno Store. أعطني الكلمات المفتاحية فقط.";
         }
 
@@ -307,7 +307,7 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
                                             <span className={`text-xs font-bold ml-2 ${titleLen > 60 ? 'text-red-500' : titleLen > 50 ? 'text-orange-500' : 'text-green-600'}`}>{titleLen}/60</span>
                                         </div>
                                     </div>
-                                    {input('seo_default_title', 'Tekno Store - Librairie en ligne au Maroc')}
+                                    {input('seo_default_title', 'Tekno Store - Électronique et high-tech au Maroc')}
                                 </div>
                                 <div className="sm:col-span-2">
                                     <div className="flex justify-between items-center mb-1.5">
@@ -337,7 +337,7 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
                                         value={form.seo_default_description}
                                         onChange={e => update('seo_default_description', e.target.value)}
                                         className="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm resize-none bg-white"
-                                        placeholder="Découvrez Tekno Store, la librairie en ligne n°1 au Maroc..."
+                                        placeholder="Découvrez Tekno Store, boutique high-tech au Maroc..."
                                     />
                                 </div>
                                 <div className="sm:col-span-2">
@@ -362,7 +362,7 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
                                             </button>
                                         </div>
                                     </div>
-                                    {input('seo_default_keywords', 'livres, maroc, librairie, achat')}
+                                    {input('seo_default_keywords', 'smartphones, Maroc, high-tech')}
                                     <p className="text-xs text-gray-400 mt-1">Séparés par des virgules</p>
                                 </div>
                                 {field('URL Canonique', 'seo_canonical_url', 'https://tekno.ma', 'url')}
@@ -452,7 +452,7 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
                                                 IndexNow (Bing, Yandex, Seznam, Naver)
                                             </p>
                                             <p className="text-[11px] text-gray-400 mt-0.5">
-                                                Soumission automatique active à chaque création/modification de livre ou pack.
+                                                Soumission automatique active à chaque création/modification de produit ou pack.
                                             </p>
                                         </div>
                                         <a
@@ -585,7 +585,7 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
                                         )}
                                     </div>
                                 </div>
-                                {field('Alt Image OG', 'seo_og_image_alt', 'Tekno Store - Librairie en ligne au Maroc')}
+                                {field('Alt Image OG', 'seo_og_image_alt', 'Tekno Store - Électronique et high-tech au Maroc')}
                                 {field('Image Twitter', 'seo_twitter_image', 'https://tekno.ma/twitter-image.jpg', 'url')}
                                 {field('OG Type', 'seo_og_type', 'website', 'text', 'website, book, article...')}
                                 {field('OG Locale', 'seo_og_locale', 'fr_MA')}
@@ -659,7 +659,7 @@ export default function SeoConfigForm({ initialData }: SeoExpertFormProps) {
                                         className="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm bg-white"
                                     >
                                         <option value="OnlineStore">OnlineStore</option>
-                                        <option value="BookStore">BookStore</option>
+                                        <option value="ElectronicsStore">ElectronicsStore</option>
                                         <option value="Organization">Organization</option>
                                         <option value="LocalBusiness">LocalBusiness</option>
                                     </select>

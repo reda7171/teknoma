@@ -53,26 +53,26 @@ export async function generateMetadata({
     const keywords = [
         displayName,
         `pack ${displayName}`,
-        'pack de livres maroc',
-        'packs livres',
-        'livres en promotion maroc',
+        'pack high-tech maroc',
+        'packs high-tech',
+        'produits en promotion maroc',
         ...(hasDiscount ? [`économiser ${savingsPercent}%`] : []),
         ...pack.books.map(pb => getLocalizedTitle(pb.book, locale)),
         ...pack.books.map(pb => pb.book.author),
-        'librairie en ligne maroc',
+        'boutique high-tech maroc',
     ]
 
     const ogTitle = locale === 'ar'
-        ? `باقة "${displayName}" — ${displayPrice} درهم ${hasDiscount ? `(وفر ${savingsPercent}%)` : ''} | مكتبة Tekno Store`
+        ? `باقة "${displayName}" — ${displayPrice} درهم ${hasDiscount ? `(وفر ${savingsPercent}%)` : ''} | متجر Tekno Store`
         : locale === 'en'
             ? `Pack "${displayName}" — ${displayPrice} MAD ${hasDiscount ? `(Save ${savingsPercent}%)` : ''} | Tekno Store`
             : `Pack "${displayName}" — ${displayPrice} DH ${hasDiscount ? `(Économisez ${savingsPercent}%)` : ''} | Tekno Store`
 
     const ogDescription = displayDescription || (locale === 'ar'
-        ? `⚡ السعر: ${displayPrice} درهم مغربي ${hasDiscount ? `عوض ${totalOriginalPrice} درهم` : ''}. باقة من ${pack.books.length} كتب مختارة مع الدفع عند الاستلام والتوصيل السريع بالمغرب.`
+        ? `⚡ السعر: ${displayPrice} درهم مغربي ${hasDiscount ? `عوض ${totalOriginalPrice} درهم` : ''}. باقة من ${pack.books.length} منتجات مختارة مع الدفع عند الاستلام والتوصيل السريع بالمغرب.`
         : locale === 'en'
-            ? `⚡ Price: ${displayPrice} MAD ${hasDiscount ? `instead of ${totalOriginalPrice} MAD` : ''}. Bundle of ${pack.books.length} books with Cash on Delivery across Morocco.`
-            : `⚡ Prix: ${displayPrice} DH ${hasDiscount ? `au lieu de ${totalOriginalPrice} DH` : ''}. Pack de ${pack.books.length} livres avec Paiement à la livraison (COD) partout au Maroc.`)
+            ? `⚡ Price: ${displayPrice} MAD ${hasDiscount ? `instead of ${totalOriginalPrice} MAD` : ''}. Bundle of ${pack.books.length} products with Cash on Delivery across Morocco.`
+            : `⚡ Prix: ${displayPrice} DH ${hasDiscount ? `au lieu de ${totalOriginalPrice} DH` : ''}. Pack de ${pack.books.length} produits avec Paiement à la livraison (COD) partout au Maroc.`)
 
     const dynamicOgImageUrl = `${baseUrl}/${locale}/packs/${pack.id}/opengraph-image`
     const facebookAppId = await getSetting('facebook_app_id')
@@ -80,10 +80,10 @@ export async function generateMetadata({
         || process.env.FACEBOOK_CLIENT_ID
 
     return {
-        title: `${displayName} - Pack de ${pack.books.length} Livres | Tekno Store`,
+        title: `${displayName} - Pack de ${pack.books.length} produits | Tekno Store`,
         description: displayDescription || (locale === 'ar'
-            ? `اشتري باقة "${displayName}" على Tekno Store. ${pack.books.length} كتب مختارة : ${bookTitles.slice(0, 100)}... ${hasDiscount ? `وفر ${savingsPercent}%. ` : ''}السعر: ${displayPrice} درهم. توصيل سريع بالمغرب.`
-            : `Achetez le pack "${displayName}" sur Tekno Store. ${pack.books.length} livres sélectionnés : ${bookTitles.slice(0, 100)}... ${hasDiscount ? `Économisez ${savingsPercent}% (${savings} DH). ` : ''}Prix: ${displayPrice} DH. Livraison rapide au Maroc.`),
+            ? `اشتري باقة "${displayName}" على Tekno Store. ${pack.books.length} منتجات مختارة : ${bookTitles.slice(0, 100)}... ${hasDiscount ? `وفر ${savingsPercent}%. ` : ''}السعر: ${displayPrice} درهم. توصيل سريع بالمغرب.`
+            : `Achetez le pack "${displayName}" sur Tekno Store. ${pack.books.length} produits sélectionnés : ${bookTitles.slice(0, 100)}... ${hasDiscount ? `Économisez ${savingsPercent}% (${savings} DH). ` : ''}Prix: ${displayPrice} DH. Livraison rapide au Maroc.`),
         keywords,
         openGraph: {
             title: ogTitle,
@@ -175,7 +175,7 @@ export default async function PackDetailPage({
             '@type': 'Product',
             name: displayName,
             sku: pack.id,
-            description: displayDescription || `Pack de ${pack.books.length} livres sélectionné par Tekno Store.`,
+            description: displayDescription || `Pack de ${pack.books.length} produits sélectionné par Tekno Store.`,
             image: packImageUrl,
             brand: {
                 '@type': 'Brand',
@@ -343,10 +343,10 @@ export default async function PackDetailPage({
             {
                 '@type': 'Question',
                 name: locale === 'ar'
-                    ? `ما هي الكتب المتضمنة في باقة ${displayName}؟`
+                    ? `ما هي المنتجات المتضمنة في باقة ${displayName}؟`
                     : locale === 'en'
-                        ? `What books are included in the ${displayName} pack?`
-                        : `Quels livres sont inclus dans le pack ${displayName} ?`,
+                        ? `What products are included in the ${displayName} pack?`
+                        : `Quels produits sont inclus dans le pack ${displayName} ?`,
                 acceptedAnswer: {
                     '@type': 'Answer',
                     text: pack.books.map(pb => `${getLocalizedTitle(pb.book, locale)} (${pb.book.author})`).join(', ')

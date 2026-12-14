@@ -11,10 +11,15 @@ import Confetti from 'react-confetti'
 const POPUP_DISMISS_KEY = 'tekno_promo_popup_dismissed_until'
 const POPUP_SUBSCRIBED_KEY = 'tekno_promo_subscribed'
 const POPUP_SAVED_PHONE_KEY = 'tekno_user_phone'
-const DELAY_AFTER_ADD_MS = 3000 // 3 secondes après l'ajout au panier
-const DISMISS_DAYS = 7 // Ne pas réafficher avant 7 jours si fermé sans soumission
+type PopupProps = Record<'delay' | 'days' | 'title' | 'subtitle' | 'button', string | null>
 
-export default function CartPromoLeadPopup() {
+function duration(value: string | null, fallback: number, max: number) {
+    const n = Number(value)
+    return value?.trim() && Number.isInteger(n) && n >= 0 && n <= max ? n : fallback
+}
+
+export default function CartPromoLeadPopup({ delay, days, title, subtitle, button }: PopupProps) {
+    const delayMs = duration(delay, 3, 300) * 1000
     const pathname = usePathname()
     const isExcludedRoute = Boolean(
         pathname?.includes('/admin') ||
@@ -86,16 +91,16 @@ export default function CartPromoLeadPopup() {
                 // Ignore storage errors
             }
             setIsOpen(true)
-        }, DELAY_AFTER_ADD_MS)
+        }, delayMs)
 
         return () => {
             if (timerRef.current) clearTimeout(timerRef.current)
         }
-    }, [items])
+    }, [items, delayMs, isExcludedRoute])
 
     const handleDismiss = () => {
         try {
-            const expireTimestamp = Date.now() + DISMISS_DAYS * 24 * 60 * 60 * 1000
+            const expireTimestamp = Date.now() + duration(days, 7, 365) * 86400000
             localStorage.setItem(POPUP_DISMISS_KEY, expireTimestamp.toString())
         } catch {
             // Ignore
@@ -200,11 +205,11 @@ export default function CartPromoLeadPopup() {
                     </div>
 
                     <h3 className="text-2xl sm:text-3xl font-black tracking-tight leading-tight mb-2">
-                        {successData ? t('SuccessTitle') : t('Title')}
+                        {successData ? t('SuccessTitle') : title?.trim() || t('Title')}
                     </h3>
 
                     <p className="text-emerald-100 text-xs sm:text-sm font-medium max-w-sm mx-auto leading-relaxed">
-                        {successData ? t('SuccessSubtitle') : t('Subtitle')}
+                        {successData ? t('SuccessSubtitle') : subtitle?.trim() || t('Subtitle')}
                     </p>
                 </div>
 
@@ -264,7 +269,7 @@ export default function CartPromoLeadPopup() {
                                 className="w-full mt-2 inline-flex items-center justify-center gap-2 py-4 px-6 bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] text-white font-black text-sm sm:text-base rounded-2xl shadow-lg shadow-emerald-600/25 transition-all cursor-pointer disabled:opacity-70"
                             >
                                 <Percent className="w-5 h-5" />
-                                <span>{isLoading ? t('Submitting') : t('SubmitButton')}</span>
+                                <span>{isLoading ? t('Submitting') : button?.trim() || t('SubmitButton')}</span>
                             </button>
 
                             {/* Note de réassurance */}

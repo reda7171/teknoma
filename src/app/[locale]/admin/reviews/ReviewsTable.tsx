@@ -119,7 +119,7 @@ export default function ReviewsTable({ reviews }: { reviews: Review[] }) {
                                     />
                                 </th>
                                 <th className="px-6 py-6">Lecteur & Note</th>
-                                <th className="px-10 py-6">Livre Concerné</th>
+                                <th className="px-10 py-6">Produit Concerné</th>
                                 <th className="px-10 py-6">Commentaire</th>
                                 <th className="px-10 py-6">État</th>
                                 <th className="px-10 py-6 text-right">Actions</th>
@@ -164,7 +164,7 @@ export default function ReviewsTable({ reviews }: { reviews: Review[] }) {
                                                 <div className="relative w-12 h-16 bg-gray-100 rounded-lg overflow-hidden border border-gray-100 flex-shrink-0 shadow-sm transition-transform group-hover:scale-105">
                                                     <ImageWithFallback
                                                         src={review.book?.image}
-                                                        alt={review.book?.title || 'Livre'}
+                                                        alt={review.book?.title || 'Produit'}
                                                         className="object-cover w-full h-full"
                                                     />
                                                 </div>

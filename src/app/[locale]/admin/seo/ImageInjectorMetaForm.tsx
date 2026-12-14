@@ -46,7 +46,7 @@ export default function ImageInjectorMetaForm({ books }: ImageInjectorMetaFormPr
         Object.fromEntries(books.map(b => [b.id, {
             alt: b.altText || `${b.title} - ${b.author} | Tekno Store`,
             title: b.imageTitle || `Acheter ${b.title} de ${b.author} sur Tekno Store`,
-            keywords: b.imageKeywords || `${b.title}, ${b.author}, livre, tekno, acheter livre maroc${b.category ? `, ${b.category}` : ''}`
+            keywords: b.imageKeywords || `${b.title}, ${b.author}, Tekno Store, high-tech Maroc${b.category ? `, ${b.category}` : ''}`
         }]))
     )
     const [message, setMessage] = useState('')
@@ -185,7 +185,7 @@ export default function ImageInjectorMetaForm({ books }: ImageInjectorMetaFormPr
                     errorCount++
                     const errorData = await res.json().catch(() => null)
                     const errorMsg = errorData ? (errorData.error || JSON.stringify(errorData)) : res.statusText;
-                    console.error(`Erreur pour le livre ${book.id} (${book.title}):`, errorMsg)
+                    console.error(`Erreur pour le produit ${book.id} (${book.title}):`, errorMsg)
                 }
                 setProgress({ current: i + 1, total: filtered.length, label: 'Renommage des images...' })
             }
@@ -363,14 +363,14 @@ export default function ImageInjectorMetaForm({ books }: ImageInjectorMetaFormPr
     function autoGenerateAll() {
         const updated: Record<string, { alt: string; title: string; keywords: string }> = {}
 
-        // Mots-clés FR — longue traîne géolocalisée pour battre Mylibrairie / LivreMoi / DSM
-        const frKeywords = "librairie en ligne maroc, librairie livraison maroc, acheter livre maroc, acheter livres en ligne maroc, livres en ligne maroc, commander livre en ligne maroc, livraison livres maroc, livraison livre à domicile maroc, livraison rapide livre maroc, livres pas cher maroc, livres moins cher maroc, meilleur prix livre maroc, librairie en ligne rabat, librairie en ligne casablanca, librairie en ligne tanger, librairie en ligne marrakech, librairie en ligne agadir, librairie en ligne fes, livres livraison casablanca, livres livraison rabat, livres livraison tanger, acheter roman maroc, roman pas cher maroc, roman en ligne maroc, romans français maroc, romans arabes maroc, romans policiers maroc, romans historiques maroc, romans d'amour maroc, best-sellers maroc, nouveautés livres maroc, livres développement personnel maroc, livres motivation maroc, livres psychologie maroc, livres business maroc, livres entrepreneuriat maroc, livres confiance en soi, livres bien-être maroc, livres enfants maroc, livres scolaires maroc, livres jeunesse maroc, livres manga maroc, pack livres maroc, pack romans maroc, coffret livres maroc, tekno librairie maroc, tekno livres, librairie tekno, acheter livre paiement à la livraison maroc, livre cod maroc, livre cash on delivery maroc, vente livre en ligne maroc, boutique livre maroc, site livre maroc";
+        // Mots-clés FR — produits high-tech au Maroc
+        const frKeywords = "Tekno Store, high-tech Maroc, électronique, livraison au Maroc";
 
         // Mots-clés AR — géolocalisés Maroc
-        const arKeywords = "مكتبة إلكترونية المغرب, شراء الكتب أونلاين المغرب, شراء كتب عبر الإنترنت المغرب, توصيل الكتب المغرب, توصيل كتب للمنزل المغرب, كتب بأرخص الأسعار المغرب, أفضل مكتبة إلكترونية مغربية, شراء روايات المغرب, روايات عربية للبيع المغرب, روايات عالمية للبيع المغرب, كتب التنمية الذاتية المغرب, كتب تطوير الذات, كتب علم النفس, كتب الأعمال والريادة, كتب التحفيز والإنتاجية, كتب للأطفال المغرب, كتب مدرسية المغرب, مكتبة Tekno Store المغرب, شراء كتب بالدفع عند التسليم, كتب كاش أون ديليفري المغرب, أفضل الكتب المغرب, كتب للبيع بالمغرب, توصيل سريع للكتب المغرب, طلب كتب أونلاين المغرب, موقع بيع الكتب المغرب";
+        const arKeywords = "Tekno Store, إلكترونيات المغرب, أجهزة تقنية, توصيل في المغرب";
 
-        // Mots-clés EN — Morocco English book buyers
-        const enKeywords = "online bookstore Morocco, buy books online Morocco, book delivery Morocco, books delivered to your door Morocco, cheap books Morocco, best price books Morocco, fast book delivery Morocco, online library Morocco, bookshop Morocco, buy novels Morocco, fiction books Morocco, self help books Morocco, personal development books Morocco, business books Morocco, children books Morocco, school books Morocco, English books Morocco, French books Morocco, Arabic books Morocco, book store Casablanca, book store Rabat, book store Tangier, best books Morocco, new releases books Morocco, tekno bookstore, tekno books Morocco, book cash on delivery Morocco, COD books Morocco, order books online Morocco";
+        // Mots-clés EN — electronics in Morocco
+        const enKeywords = "Tekno Store, electronics Morocco, technology, delivery in Morocco";
 
         books.forEach(b => {
             let baseKeywords = "";
@@ -379,9 +379,9 @@ export default function ImageInjectorMetaForm({ books }: ImageInjectorMetaFormPr
             else baseKeywords = frKeywords;
 
             updated[b.id] = {
-                alt: `${b.title} - ${b.author}${b.category ? ` | ${b.category}` : ''} | Librairie Tekno Store Maroc`,
+                alt: `${b.title} - ${b.author}${b.category ? ` | ${b.category}` : ''} | Tekno Store Maroc`,
                 title: `Acheter "${b.title}" de ${b.author} - Livraison rapide au Maroc | Tekno Store`,
-                keywords: `${b.title}, ${b.author}, livre, tekno${b.category ? `, ${b.category}` : ''}, ${baseKeywords}`
+                keywords: `${b.title}, ${b.author}, Tekno Store${b.category ? `, ${b.category}` : ''}, ${baseKeywords}`
             }
         })
         setEdits(updated)
@@ -438,7 +438,7 @@ export default function ImageInjectorMetaForm({ books }: ImageInjectorMetaFormPr
                         type="text"
                         value={search}
                         onChange={e => setSearch(e.target.value)}
-                        placeholder="Rechercher un livre..."
+                        placeholder="Rechercher un produit..."
                         className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none text-sm"
                     />
                 </div>
@@ -500,7 +500,7 @@ export default function ImageInjectorMetaForm({ books }: ImageInjectorMetaFormPr
             {/* Liste des livres */}
             <div className="grid grid-cols-1 lg:grid-cols-2 2xl:grid-cols-3 gap-4">
                 {filtered.length === 0 && (
-                    <p className="text-center text-gray-400 text-sm py-8 col-span-full">Aucun livre trouvé.</p>
+                    <p className="text-center text-gray-400 text-sm py-8 col-span-full">Aucun produit trouvé.</p>
                 )}
                 {filtered.map(book => (
                     <div key={book.id} className="border border-gray-200 rounded-xl p-4 bg-gray-50 hover:bg-white transition-colors flex flex-col h-full">
@@ -557,7 +557,7 @@ export default function ImageInjectorMetaForm({ books }: ImageInjectorMetaFormPr
                                         value={edits[book.id]?.keywords || ''}
                                         onChange={e => setEdits(prev => ({ ...prev, [book.id]: { ...prev[book.id], keywords: e.target.value } }))}
                                         className="w-full px-3 py-2 text-sm rounded-lg border border-gray-300 focus:ring-2 focus:ring-blue-500 outline-none bg-white"
-                                        placeholder={`Livre, Tekno Store, ...`}
+                                        placeholder={`Produit, Tekno Store, ...`}
                                     />
                                 </div>
                             </div>

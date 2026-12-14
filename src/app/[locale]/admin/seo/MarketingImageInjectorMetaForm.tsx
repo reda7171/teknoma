@@ -40,7 +40,7 @@ export default function MarketingImageInjectorMetaForm({ assets }: MarketingImag
         Object.fromEntries(assets.map(a => [a.id, {
             alt: a.altText || `${a.name} | Tekno Store Promotion`,
             title: a.imageTitle || `Offre spéciale ${a.name} sur Tekno Store`,
-            keywords: `${a.name}, marketing, promotion, offre, tekno, livre`
+            keywords: `${a.name}, marketing, promotion, offre, tekno, produit`
         }]))
     )
     const [message, setMessage] = useState('')
@@ -334,13 +334,13 @@ export default function MarketingImageInjectorMetaForm({ assets }: MarketingImag
     function autoGenerateAll() {
         const updated: Record<string, { alt: string; title: string; keywords: string }> = {}
 
-        const frKeywords = "marketing, offre spéciale, promotion livres, tekno promo, remise livre, livraison gratuite maroc";
+        const frKeywords = "marketing, offre spéciale, promotion produits, tekno promo, remise produit, livraison gratuite maroc";
 
         assets.forEach(a => {
             updated[a.id] = {
                 alt: `${a.name} - ${a.type} | Promotion Tekno Store Maroc`,
                 title: `Offre spéciale ${a.name} sur Tekno Store`,
-                keywords: `${a.name}, marketing, promotion, offre, tekno, livre, ${frKeywords}`
+                keywords: `${a.name}, marketing, promotion, offre, tekno, produit, ${frKeywords}`
             }
         })
         setEdits(updated)

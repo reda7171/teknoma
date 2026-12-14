@@ -49,7 +49,7 @@ export default async function AdminReviewsPage({
                         className={`px-6 py-2.5 rounded-[1.5rem] text-[10px] font-black uppercase tracking-widest transition-all flex items-center gap-2 ${tab === 'text' ? 'bg-white text-black shadow-md' : 'text-gray-500 hover:text-black'}`}
                     >
                         <MessageSquareText className="w-4 h-4" />
-                        Livres
+                        Produits
                     </Link>
                     <Link
                         href={`/${locale}/admin/reviews?tab=image`}

@@ -9,7 +9,7 @@ import NotificationCenterButton from '@/components/admin/NotificationCenterButto
 function formatCartItems(cartDataStr: string) {
     try {
         const items = JSON.parse(cartDataStr)
-        return items.map((i: any) => `${i.quantity}x ${i.title || 'Livre'}`).join(', ')
+        return items.map((i: any) => `${i.quantity}x ${i.title || 'Produit'}`).join(', ')
     } catch {
         return 'Erreur de lecture'
     }

@@ -3,9 +3,9 @@ import type { Locale } from '@/lib/i18n'
 import { locales } from '@/lib/i18n'
 
 const labels = {
-  fr: { line: 'Des livres choisis pour durer.', shop: 'Librairie', home: 'Accueil', all: 'Tous les livres', edit: 'La sélection', journal: 'Journal', house: 'La maison', service: 'Nos engagements', delivery: 'Livraison partout au Maroc', payment: 'Paiement à la réception', returns: 'Retour des produits défectueux', languages: 'Langues', rights: 'Tous droits réservés', country: 'Librairie indépendante · Maroc' },
-  ar: { line: 'كتب نختارها لتبقى.', shop: 'المكتبة', home: 'الرئيسية', all: 'كل الكتب', edit: 'مختاراتنا', journal: 'المجلة', house: 'دار Tekno Store', service: 'التزاماتنا', delivery: 'توصيل إلى جميع مدن المغرب', payment: 'الدفع عند الاستلام', returns: 'إرجاع المنتجات المعيبة', languages: 'اللغات', rights: 'جميع الحقوق محفوظة', country: 'مكتبة مستقلة · المغرب' },
-  en: { line: 'Books selected to last.', shop: 'Bookshop', home: 'Home', all: 'All books', edit: 'The edit', journal: 'Journal', house: 'Our house', service: 'Our promises', delivery: 'Delivery across Morocco', payment: 'Cash on delivery', returns: 'Defective item returns', languages: 'Languages', rights: 'All rights reserved', country: 'Independent bookshop · Morocco' },
+  fr: { line: 'La technologie au quotidien.', shop: 'Boutique', home: 'Accueil', all: 'Tous les produits', edit: 'La sélection', journal: 'Journal', house: 'La maison', service: 'Nos engagements', delivery: 'Livraison partout au Maroc', payment: 'Paiement à la réception', returns: 'Retour des produits défectueux', languages: 'Langues', rights: 'Tous droits réservés', country: 'Électronique et high-tech · Maroc' },
+  ar: { line: 'التكنولوجيا في حياتك اليومية.', shop: 'المتجر', home: 'الرئيسية', all: 'كل المنتجات', edit: 'مختاراتنا', journal: 'المجلة', house: 'دار Tekno Store', service: 'التزاماتنا', delivery: 'توصيل إلى جميع مدن المغرب', payment: 'الدفع عند الاستلام', returns: 'إرجاع المنتجات المعيبة', languages: 'اللغات', rights: 'جميع الحقوق محفوظة', country: 'إلكترونيات · المغرب' },
+  en: { line: 'Tech for everyday use.', shop: 'Shop', home: 'Home', all: 'All products', edit: 'The edit', journal: 'Journal', house: 'Our house', service: 'Our promises', delivery: 'Delivery across Morocco', payment: 'Cash on delivery', returns: 'Defective item returns', languages: 'Languages', rights: 'All rights reserved', country: 'Electronics · Morocco' },
 } as const
 
 export function SiteFooter({ locale }: { locale: Locale }) {

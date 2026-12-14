@@ -1,3 +1,4 @@
+import { cleanTelegramTemplate } from '@/lib/telegram-template'
 // Lib Telegram Bot - Envoi de messages et notifications
 import { prisma } from '@/lib/prisma'
 import { headers } from 'next/headers'
@@ -188,7 +189,7 @@ export async function sendOrderNotification(order: TelegramOrderNotification) {
     const { itemsList, hasMissing, missingCount } = formatOrderItemsList(order.items)
 
     const templateSetting = await prisma.siteSettings.findUnique({ where: { key: 'telegram_template_order' } })
-    let text = templateSetting?.value || `🛒 <b>Nouvelle Commande #{{shortId}}</b>\n\n🏪 <b>Canal:</b> {{channel}}\n👤 <b>Client:</b> {{fullName}}\n📱 <b>Source:</b> {{source}}\n📞 <b>Téléphone:</b> {{phone}}\n📍 <b>Ville (Saisie):</b> {{city}}\n🌍 <b>Pays/Ville (IP):</b> {{location}}\n💰 <b>Total:</b> {{total}} MAD\n{{comment}}\n{{itemsList}}\n🌐 <b>IP:</b> {{ip}}\n\n🔗 <a href="{{orderUrl}}">Voir la commande</a>`
+    let text = cleanTelegramTemplate(templateSetting?.value) || `🛒 <b>Nouvelle Commande #{{shortId}}</b>\n\n🏪 <b>Canal:</b> {{channel}}\n👤 <b>Client:</b> {{fullName}}\n📱 <b>Source:</b> {{source}}\n📞 <b>Téléphone:</b> {{phone}}\n📍 <b>Ville (Saisie):</b> {{city}}\n🌍 <b>Pays/Ville (IP):</b> {{location}}\n💰 <b>Total:</b> {{total}} MAD\n{{comment}}\n{{itemsList}}\n🌐 <b>IP:</b> {{ip}}\n\n🔗 <a href="{{orderUrl}}">Voir la commande</a>`
     const templateHasChannel = text.includes('{{channel}}')
 
     text = text.replace(/\{\{shortId\}\}/g, escapeHtml(shortId))
@@ -230,7 +231,7 @@ export async function sendOrderNotification(order: TelegramOrderNotification) {
     }
 
     const whatsappTemplateSetting = await prisma.siteSettings.findUnique({ where: { key: 'whatsapp_template_order' } })
-    let whatsappText = whatsappTemplateSetting?.value || `Bonjour {{fullName}},\n\nVotre commande #{{shortId}} sur Tekno Store a bien été reçue. Nous préparons votre colis pour une livraison rapide à {{city}}.\n\nMerci de votre confiance ! 📱✨`
+    let whatsappText = cleanTelegramTemplate(whatsappTemplateSetting?.value) || `Bonjour {{fullName}},\n\nVotre commande #{{shortId}} sur Tekno Store a bien été reçue. Nous préparons votre colis pour une livraison rapide à {{city}}.\n\nMerci de votre confiance ! 📱✨`
     whatsappText = whatsappText.replace(/\{\{fullName\}\}/g, order.fullName)
                                .replace(/\{\{shortId\}\}/g, shortId)
                                .replace(/\{\{city\}\}/g, order.city)
@@ -501,7 +502,7 @@ export async function sendUserRegistrationNotification(user: {
     const headersList = await headers()
     const session = headersList.get('user-agent') || 'Inconnu'
 
-    let text = templateSetting?.value || `👤 <b>Nouveau Compte Créé</b>\n\n📛 <b>Nom:</b> {{fullName}}\n📧 <b>Email:</b> {{email}}\n{{phone}}📍 <b>Ville:</b> {{city}}\n🌍 <b>Pays/Ville (IP):</b> {{location}}\n🔑 <b>Rôle:</b> {{role}}\n🌐 <b>IP:</b> {{ip}}\n💻 <b>Session:</b> {{session}}\n📅 <b>Date:</b> {{date}}`
+    let text = cleanTelegramTemplate(templateSetting?.value) || `👤 <b>Nouveau Compte Créé</b>\n\n📛 <b>Nom:</b> {{fullName}}\n📧 <b>Email:</b> {{email}}\n{{phone}}📍 <b>Ville:</b> {{city}}\n🌍 <b>Pays/Ville (IP):</b> {{location}}\n🔑 <b>Rôle:</b> {{role}}\n🌐 <b>IP:</b> {{ip}}\n💻 <b>Session:</b> {{session}}\n📅 <b>Date:</b> {{date}}`
 
     text = text.replace(/\{\{fullName\}\}/g, user.fullName)
                .replace(/\{\{email\}\}/g, user.email)
@@ -571,7 +572,7 @@ export async function sendReviewNotification(review: { id: string, fullName: str
     if (shouldNotify?.value === 'false') return
 
     const templateSetting = await prisma.siteSettings.findUnique({ where: { key: 'telegram_template_review' } })
-    let text = templateSetting?.value || `⭐ <b>Nouvel Avis Client</b>\n\n👤 <b>Client:</b> {{fullName}}\n⭐ <b>Note:</b> {{rating}}/5\n💬 <b>Message:</b> <i>{{comment}}</i>\n\n📥 <i>Action requise :</i>`
+    let text = cleanTelegramTemplate(templateSetting?.value) || `⭐ <b>Nouvel Avis Client</b>\n\n👤 <b>Client:</b> {{fullName}}\n⭐ <b>Note:</b> {{rating}}/5\n💬 <b>Message:</b> <i>{{comment}}</i>\n\n📥 <i>Action requise :</i>`
 
     text = text.replace(/\{\{fullName\}\}/g, review.fullName)
                .replace(/\{\{rating\}\}/g, review.rating.toString())
@@ -601,7 +602,7 @@ export async function sendLowStockNotification(book: { id: string, title: string
     if (shouldNotify?.value === 'false') return
 
     const templateSetting = await prisma.siteSettings.findUnique({ where: { key: 'telegram_template_low_stock' } })
-    let text = templateSetting?.value || `⚠️ <b>Alerte Stock Faible</b>\n\n📱 <b>Produit:</b> {{title}}\n📦 <b>Stock restant:</b> <b>{{stock}}</b>\n\n<i>Action rapide disponible :</i>`
+    let text = cleanTelegramTemplate(templateSetting?.value) || `⚠️ <b>Alerte Stock Faible</b>\n\n📱 <b>Produit:</b> {{title}}\n📦 <b>Stock restant:</b> <b>{{stock}}</b>\n\n<i>Action rapide disponible :</i>`
 
     text = text.replace(/\{\{title\}\}/g, book.title)
                .replace(/\{\{stock\}\}/g, book.stock.toString())

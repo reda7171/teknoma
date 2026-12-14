@@ -171,7 +171,7 @@ export default function PacksTable({ packs }: { packs: Pack[] }) {
                     >
                         <option value="ALL">Tous les packs</option>
                         <option value="IN_STOCK">Complet</option>
-                        <option value="OUT_OF_STOCK">Incomplet (livres manquants)</option>
+                        <option value="OUT_OF_STOCK">Incomplet (produits manquants)</option>
                     </select>
                     <select aria-label="Champ de sélection" 
                         className="border border-gray-300 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500"
@@ -201,7 +201,7 @@ export default function PacksTable({ packs }: { packs: Pack[] }) {
                             Pack
                         </th>
                         <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
-                            Livres Inclus
+                            Produits Inclus
                         </th>
                         <th className="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">
                             Prix Normal
@@ -254,7 +254,7 @@ export default function PacksTable({ packs }: { packs: Pack[] }) {
                                             {pack.name}
                                         </Link>
                                         <div className="text-sm text-gray-500 flex items-center gap-2">
-                                            <span>{pack.books.length} livre{pack.books.length > 1 ? 's' : ''}</span>
+                                            <span>{pack.books.length} produit{pack.books.length > 1 ? 's' : ''}</span>
                                             {pack.language && (
                                                 <span className="px-1.5 py-0.5 rounded text-[10px] font-bold uppercase bg-gray-100 text-gray-600 border border-gray-200">
                                                     {pack.language}
@@ -343,7 +343,7 @@ export default function PacksTable({ packs }: { packs: Pack[] }) {
                                 {pack.books.some(pb => (pb.book.stock || 0) <= 0) ? (
                                     <span className="inline-flex items-center px-2 py-1 rounded-md bg-red-100 text-[10px] font-bold text-red-700 uppercase tracking-tighter border border-red-200">
                                         <AlertTriangle className="w-3 h-3 mr-1" />
-                                        Incomplet (Livre en rupture)
+                                        Incomplet (Produit en rupture)
                                     </span>
                                 ) : (
                                     <span className="inline-flex items-center px-2 py-1 rounded-md bg-green-100 text-[10px] font-bold text-green-700 uppercase tracking-tighter border border-green-200">
@@ -355,7 +355,7 @@ export default function PacksTable({ packs }: { packs: Pack[] }) {
                                 <div className="flex items-center justify-end gap-2">
                                     {/* Boutons n8n */}
                                     <button
-                                        onClick={() => { setN8nFormat('post'); setN8nPack({ ...pack, title: pack.name, description: pack.description || `Pack de ${pack.books.length} livres` }); }}
+                                        onClick={() => { setN8nFormat('post'); setN8nPack({ ...pack, title: pack.name, description: pack.description || `Pack de ${pack.books.length} produits` }); }}
                                         className="text-green-600 hover:text-green-900 p-2 hover:bg-green-50 rounded-xl transition-all"
                                         title="Publier / Programmer via n8n (FB/Insta)"
                                     >

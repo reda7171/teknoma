@@ -15,8 +15,8 @@ interface Reader {
     rank: number;
 }
 
-const PAGES_PER_BOOK = 280
-const PAGES_PER_HOUR = 30
+
+
 
 const rankConfig = [
     { medal: '🥇', ring: 'ring-2 ring-yellow-300', cardBg: 'bg-gradient-to-br from-yellow-50 to-amber-50/40 border-yellow-200', avatarRing: 'ring-4 ring-yellow-200', rankBg: 'text-6xl sm:text-7xl drop-shadow-lg', w: 'w-16 h-16 sm:w-20 sm:h-20' },
@@ -56,8 +56,8 @@ export default async function HomeLeaderboard({ topReaders }: { topReaders: Read
                         <div className="flex flex-col gap-3">
                             {top3.map((reader, idx) => {
                                 const books  = reader.booksRead ?? 0
-                                const pages  = books * PAGES_PER_BOOK
-                                const hours  = Math.round(pages / PAGES_PER_HOUR)
+
+
                                 const cfg    = rankConfig[idx] ?? rankConfig[3]
                                 const isFirst = idx === 0
 
@@ -112,9 +112,9 @@ export default async function HomeLeaderboard({ topReaders }: { topReaders: Read
 
                                         {/* Stats */}
                                         <div className="flex items-center justify-between sm:justify-start gap-2 w-full sm:w-auto mt-2 sm:mt-0 pt-3 sm:pt-0 border-t sm:border-t-0 border-slate-100/80">
-                                            <Stat value={books} label={t('Books')} color="emerald" tooltip="Total des livres lus" />
-                                            <Stat value={pages.toLocaleString()} label={t('Pages')} color="blue" tooltip="Pages estimées (280/livre)" />
-                                            <Stat value={`${hours}${t('Hours')}`} label="est." color="amber" tooltip="Temps de lecture estimé" />
+                                            <Stat value={books} label={t('Books')} color="emerald" tooltip="Produits suivis" />
+
+
                                         </div>
                                     </div>
                                 )

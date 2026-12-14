@@ -95,7 +95,7 @@ export default function MediaLibraryModal({ isOpen, onClose, onSelect, initialTa
                         }`}
                     >
                         <Book className="w-4 h-4 mr-2" />
-                        Images de livres
+                        Images de produits
                     </button>
                     <button
                         onClick={() => setActiveTab('marketing')}

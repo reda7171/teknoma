@@ -38,7 +38,7 @@ export default function AdsenseConfigForm({ initialSettings }: { initialSettings
             await updateSetting('adsense_slot_article_top', settings.slotArticleTop, 'config', 'Slot Haut Article')
             await updateSetting('adsense_slot_article_bottom', settings.slotArticleBottom, 'config', 'Slot Bas Article')
             await updateSetting('adsense_slot_sidebar', settings.slotSidebar, 'config', 'Slot Sidebar')
-            await updateSetting('adsense_slot_between_books', settings.slotBetweenBooks, 'config', 'Slot Entre les livres')
+            await updateSetting('adsense_slot_between_books', settings.slotBetweenBooks, 'config', 'Slot Entre les produits')
             await updateSetting('adsense_slot_header', settings.slotHeader, 'config', 'Slot Header')
             await updateSetting('adsense_slot_footer', settings.slotFooter, 'config', 'Slot Footer')
             await updateSetting('adsense_slot_in_feed', settings.slotInFeed, 'config', 'Slot In-Feed')
@@ -192,7 +192,7 @@ export default function AdsenseConfigForm({ initialSettings }: { initialSettings
                                 </div>
                                 <div>
                                     <label className="block text-sm font-bold text-slate-700 mb-2">
-                                        Entre les livres (Catalogue)
+                                        Entre les produits (Catalogue)
                                     </label>
                                     <input
                                         type="text"

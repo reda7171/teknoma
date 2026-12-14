@@ -7,9 +7,9 @@ import { locales } from '@/lib/i18n'
 import { CartLink } from './cart-controls'
 
 const labels = {
-  fr: { books: 'Livres', edit: 'La sélection', journal: 'Journal', promise: 'Notre maison', menu: 'Menu', close: 'Fermer' },
-  ar: { books: 'الكتب', edit: 'مختاراتنا', journal: 'المجلة', promise: 'دار Tekno Store', menu: 'القائمة', close: 'إغلاق' },
-  en: { books: 'Books', edit: 'The edit', journal: 'Journal', promise: 'Our house', menu: 'Menu', close: 'Close' },
+  fr: { books: 'Produits', edit: 'La sélection', journal: 'Journal', promise: 'Notre maison', menu: 'Menu', close: 'Fermer' },
+  ar: { books: 'المنتجات', edit: 'مختاراتنا', journal: 'المجلة', promise: 'دار Tekno Store', menu: 'القائمة', close: 'إغلاق' },
+  en: { books: 'Products', edit: 'The edit', journal: 'Journal', promise: 'Our house', menu: 'Menu', close: 'Close' },
 } as const
 
 export function SiteHeader({ locale, path = '' }: { locale: Locale; path?: string }) {

@@ -88,7 +88,7 @@ export default function PlanningClient({ initialPosts, availableBooks = [] }: { 
         } else if (lang === 'en') {
             return `📚 Discover "${book.title}" ${book.type === 'pack' ? '' : `by ${book.author}`} !\n\nAvailable now.\n\n🔗 ${link}\n\n#book #reading #tekno`;
         } else {
-            return `📚 Découvrez "${book.title}" ${book.type === 'pack' ? '' : `par ${book.author}`} !\n\nDisponible dès maintenant.\n\n🔗 ${link}\n\n#livre #lecture #tekno`;
+            return `Découvrez "${book.title}" ${book.type === 'pack' ? '' : `par ${book.author}`} !\n\nDisponible dès maintenant.\n\n🔗 ${link}\n\n#electronique #hightech #tekno`;
         }
     }
 

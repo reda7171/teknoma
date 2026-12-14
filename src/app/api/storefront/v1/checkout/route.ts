@@ -3,13 +3,18 @@ import { SalesChannel } from '@prisma/client'
 import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { createOrder } from '@/lib/actions/orders'
+import { getCheckoutFields } from '@/lib/get-checkout-fields'
+
+export async function GET() {
+    return NextResponse.json(await getCheckoutFields(), { headers: { 'Cache-Control': 'no-store' } })
+}
 
 const CheckoutSchema = z.object({
-    fullName: z.string().min(2).max(100),
-    email: z.string().email().optional().or(z.literal('')),
-    phone: z.string().min(8).max(20),
-    address: z.string().min(5).max(500),
-    city: z.string().min(2).max(100),
+    fullName: z.string().trim().min(2).max(100).or(z.literal('')).default(''),
+    email: z.string().email().or(z.literal('')).default(''),
+    phone: z.string().max(20).default(''),
+    address: z.string().max(500).default(''),
+    city: z.string().trim().min(2).max(100).or(z.literal('')).default(''),
     comment: z.string().max(1000).optional(),
     items: z.array(z.object({ productId: z.string().uuid(), quantity: z.number().int().min(1).max(20) })).min(1).max(30),
 })

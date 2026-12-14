@@ -23,20 +23,7 @@ export async function migrateSeoPagesToDb() {
           'from-[#0284C7] to-[#0369A1]'  // Sky Blue
         ]
 
-        // Only show on home if it's one of the new 8 categories
-        const newCategoriesSlugs = [
-          'romans-arabes', 'romans-romantiques', 'romans-thriller-suspense',
-          'livres-developpement-personnel', 'livres-business-investissement',
-          'romans-marocains', 'idees-cadeaux-livres', 'livres-pas-chers',
-          'teknot-arabia', 'teknot-romansiya', 'teknot-tachwiq',
-          'kotob-tatwir-adat', 'kotob-mal-istithmar', 'teknot-maghribia',
-          'kotob-hadaya', 'kotob-arabia-mounasiba',
-          'arabic-novels', 'romantic-novels', 'thriller-suspense-novels',
-          'self-help-books', 'business-investing-books', 'moroccan-novels',
-          'book-gift-ideas', 'cheap-books'
-        ]
-
-        const showOnHome = newCategoriesSlugs.includes(slug)
+        const showOnHome = order < gradients.length
         const color = showOnHome ? gradients[order % gradients.length] : null
 
         await prisma.seoCategory.upsert({

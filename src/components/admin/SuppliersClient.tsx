@@ -45,7 +45,7 @@ function formatWhatsAppUrl(rawPhone: string, contactName?: string, company?: str
     const greeting = contactName ? `Bonjour ${contactName}` : 'Bonjour'
     const companyText = company ? ` (${company})` : ''
     const text = encodeURIComponent(
-        `${greeting}${companyText}, je vous contacte de la part de la librairie Tekno Store concernant nos commandes et collaborations.`
+        `${greeting}${companyText}, je vous contacte de la part de Tekno Store concernant nos commandes et collaborations.`
     )
     return `https://wa.me/${clean}?text=${text}`
 }

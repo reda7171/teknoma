@@ -271,7 +271,7 @@ export default function ExchangeCreativeModal({ isOpen, onClose, exchange }: Exc
                             <Draggable>
                                 <div className={`${currentTheme.cardBg} px-4 py-1.5 rounded-full border border-white/20`}>
                                     <p className={`text-[10px] font-black tracking-[0.2em] uppercase ${currentTheme.text}`}>
-                                        {exchange.type === 'DIRECT' ? 'Échange de Livres' : 'Échange via Crédits'}
+                                        {exchange.type === 'DIRECT' ? 'Échange de Produits' : 'Échange via Crédits'}
                                     </p>
                                 </div>
                             </Draggable>

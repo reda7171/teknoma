@@ -121,13 +121,13 @@ export default function OrderFilters({
                         <div className="space-y-3">
                             <label className="flex items-center gap-2 text-[10px] font-black uppercase tracking-widest text-gray-500">
                                 <BookOpen className="w-3 h-3" />
-                                Titre du livre / produit
+                                Nom du produit
                             </label>
                             <div className="relative">
                                 <input
                                     type="text"
                                     list="order-product-titles-list"
-                                    placeholder="Titre du livre, pack..."
+                                    placeholder="Titre du produit, pack..."
                                     value={productTitleFilter}
                                     onChange={(e) => onProductTitleFilterChange && onProductTitleFilterChange(e.target.value)}
                                     className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-2xl focus:bg-white focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all font-bold text-sm pr-9"
@@ -167,7 +167,7 @@ export default function OrderFilters({
                                         : 'bg-white border-gray-100 text-gray-600 hover:bg-gray-50'
                                     }`}
                                 >
-                                    <BookOpen className="w-3.5 h-3.5" /> Livres
+                                    <BookOpen className="w-3.5 h-3.5" /> Produits
                                 </Link>
                                 <Link
                                     href={`/${locale}/admin/orders/usb`}

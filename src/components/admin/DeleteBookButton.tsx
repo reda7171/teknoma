@@ -10,7 +10,7 @@ export default function DeleteBookButton({ bookId }: { bookId: string }) {
     const router = useRouter()
 
     async function handleDelete() {
-        if (!confirm('Êtes-vous sûr de vouloir supprimer ce livre ?')) return
+        if (!confirm('Êtes-vous sûr de vouloir supprimer ce produit ?')) return
 
         setLoading(true)
         const result = await deleteBook(bookId)

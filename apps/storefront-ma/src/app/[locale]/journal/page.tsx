@@ -9,7 +9,7 @@ import { isLocale } from '@/lib/i18n'
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale } = await params
   if (!isLocale(locale)) return {}
-  const description = locale === 'ar' ? 'قراءات وأفكار واختيارات مستقلة من Tekno Store المغرب.' : locale === 'en' ? 'Independent reading notes, ideas and book selections from Tekno Store Morocco.' : 'Conseils de lecture, sélections et culture du livre par Tekno Store Maroc.'
+  const description = locale === 'ar' ? 'أخبار التكنولوجيا ونصائح الشراء مع Tekno Store.' : locale === 'en' ? 'Technology guides and product selections from Tekno Store Morocco.' : 'Guides d’achat et conseils high-tech par Tekno Store Maroc.'
   return { title: locale === 'ar' ? 'مجلة Tekno Store' : locale === 'en' ? 'The Tekno Store Journal' : 'Le Journal Tekno Store', description, alternates: { canonical: `/${locale}/journal`, languages: { fr: '/fr/journal', ar: '/ar/journal', en: '/en/journal', 'x-default': '/fr/journal' } } }
 }
 
@@ -22,10 +22,10 @@ export default async function JournalPage({ params }: { params: Promise<{ locale
   const remaining = articles.slice(1)
   const categories = [...new Set(articles.map((article) => article.category))]
   const copy = locale === 'ar'
-    ? { title: 'مجلة Tekno Store', intro: 'قراءات وأفكار واختيارات مستقلة من المغرب، من أجل علاقة أعمق مع الكتب.', latest: 'المقال المختار', explore: 'اكتشف المواضيع', read: 'اقرأ المقال ←' }
+    ? { title: 'مجلة Tekno Store', intro: 'نصائح لاختيار أجهزتك والاستفادة منها.', latest: 'المقال المختار', explore: 'اكتشف المواضيع', read: 'اقرأ المقال ←' }
     : locale === 'en'
-      ? { title: 'The Tekno Store Journal', intro: 'Independent reading notes, ideas and considered selections from Morocco.', latest: 'Featured story', explore: 'Explore the journal', read: 'Read the story →' }
-      : { title: 'Le Journal Tekno Store', intro: 'Lectures, idées et sélections indépendantes depuis le Maroc, pour vivre plus profondément avec les livres.', latest: 'À la une', explore: 'Explorer le journal', read: 'Lire l’article →' }
+      ? { title: 'The Tekno Store Journal', intro: 'Tips for choosing and using your devices.', latest: 'Featured story', explore: 'Explore the journal', read: 'Read the story →' }
+      : { title: 'Le Journal Tekno Store', intro: 'Des conseils pour choisir vos appareils et profiter de leurs fonctionnalités.', latest: 'À la une', explore: 'Explorer le journal', read: 'Lire l’article →' }
 
   return (
     <div dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>

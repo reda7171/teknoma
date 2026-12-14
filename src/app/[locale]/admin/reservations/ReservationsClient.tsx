@@ -41,7 +41,7 @@ function buildReservationMessage(reservation: Reservation, language: WhatsAppLan
     if (language === 'darija') {
         return `سلام، الكتاب «${reservation.book.title}» اللي حجزتي فـ Tekno Store ولى متوفر دابا. تقدر تشوفو وتطلبو من هنا:\n${bookUrl}`
     }
-    return `Bonjour, le livre « ${reservation.book.title} » que vous avez réservé sur Tekno Store est maintenant disponible. Vous pouvez le consulter et le commander ici :\n${bookUrl}`
+    return `Bonjour, le produit « ${reservation.book.title} » que vous avez réservé sur Tekno Store est maintenant disponible. Vous pouvez le consulter et le commander ici :\n${bookUrl}`
 }
 
 export default function ReservationsClient({ initialReservations }: { initialReservations: Reservation[] }) {
@@ -199,7 +199,7 @@ export default function ReservationsClient({ initialReservations }: { initialRes
                 <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
                     <input
                         type="text"
-                        placeholder="Rechercher par livre ou auteur..."
+                        placeholder="Rechercher par produit ou marque..."
                         value={searchTerm}
                         onChange={(e) => setSearchTerm(e.target.value)}
                         className="w-full max-w-md px-4 py-2 text-sm border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all"
@@ -275,7 +275,7 @@ export default function ReservationsClient({ initialReservations }: { initialRes
                                     className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
                                 />
                             </th>
-                            <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-widest">Livre</th>
+                            <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-widest">Produit</th>
                             <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-widest">WhatsApp</th>
                             <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-widest">Date</th>
                             <th className="px-6 py-4 text-xs font-bold text-gray-500 uppercase tracking-widest">Statut</th>

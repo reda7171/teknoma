@@ -278,7 +278,7 @@ export default function CallCenterClient({ initialOrders }: { initialOrders: Ord
                                                     <span className="text-[10px] text-gray-500 line-clamp-1">Jbnalkom koutoub jdad o promos...</span>
                                                 </button>
                                                 <button onClick={() => openWhatsApp(order, 'encourage_read')} className="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50 flex flex-col gap-1">
-                                                    <span className="text-xs font-bold text-gray-900">7. Motivation Lecture</span>
+                                                    <span className="text-xs font-bold text-gray-900">7. Motivation d’achat</span>
                                                     <span className="text-[10px] text-gray-500 line-clamp-1">L'9raya hia l'ghida2 dyal l'39al 🧠...</span>
                                                 </button>
                                                 <button onClick={() => openWhatsApp(order, 'encourage_gift')} className="w-full text-left px-4 py-3 hover:bg-gray-50 transition-colors border-b border-gray-50 flex flex-col gap-1">

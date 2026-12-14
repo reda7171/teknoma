@@ -319,7 +319,7 @@ export default function OrderInvoiceModal({
                                 <img src="${companyLogo}" alt="Tekno Store Logo" style="height: 42px; width: auto; object-fit: contain; display: inline-block; vertical-align: middle;" />
                                 <div>
                                     <div class="brand" style="line-height: 1.1;">${companyName}</div>
-                                    <div class="brand-sub">Librairie & Édition • Maroc</div>
+                                    <div class="brand-sub">Électronique et high-tech • Maroc</div>
                                 </div>
                             </div>
                             <div style="font-size: 11px; color: #64748b; margin-top: 4px;">
@@ -463,7 +463,7 @@ export default function OrderInvoiceModal({
             `✅ *Acompte Payé : ${paidAmount.toFixed(2)} DH*\n` +
             `💵 *RESTE À PAYER À LA LIVRAISON : ${remainingAmount.toFixed(2)} DH*\n\n` +
             `📍 Adresse : ${address}, ${city}\n\n` +
-            `Merci de votre confiance et bonne lecture ! ✨`
+            `Merci de votre confiance ! ✨`
 
         window.open(`https://wa.me/${cleanPhone}?text=${encodeURIComponent(message)}`, '_blank')
     }

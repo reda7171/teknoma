@@ -127,7 +127,7 @@ export default function AdminPostsFilters({
                         onChange={(e) => handleApplyFilters({ bookId: e.target.value })}
                         className="hidden md:block px-4 py-2 bg-gray-50 border border-gray-200 rounded-xl focus:bg-white focus:ring-2 focus:ring-black outline-none transition-all font-bold text-sm w-48 truncate"
                     >
-                        <option value="all">Tous les livres</option>
+                        <option value="all">Tous les produits</option>
                         {books.map(book => (
                             <option key={book.id} value={book.id}>{book.title}</option>
                         ))}

@@ -28,7 +28,7 @@ export default function LaunchFacebookAdModal({ isOpen, onClose, asset }: Launch
     const [loading, setLoading] = useState(false)
     const [name, setName] = useState('')
     const [dailyBudget, setDailyBudget] = useState(50)
-    const [primaryText, setPrimaryText] = useState('Découvrez notre nouveau livre ! 📚 Livraison à domicile partout au Maroc (Paiement à la livraison).')
+    const [primaryText, setPrimaryText] = useState('Découvrez notre nouveau produit ! 🛍️ Livraison à domicile partout au Maroc (Paiement à la livraison).')
     const [headline, setHeadline] = useState('Commandez maintenant')
     const [selectedCities, setSelectedCities] = useState<string[]>([])
     const [objective, setObjective] = useState('OUTCOME_TRAFFIC')

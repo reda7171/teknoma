@@ -15,7 +15,7 @@ export async function sendOrderConfirmation(order: any) {
 
     const itemsHtml = order.items.map((item: any) => `
         <div style="padding: 10px; border-bottom: 1px solid #eee;">
-            <p><strong>${item.type === 'BOOK' ? (item.book?.title || 'Livre') : (item.pack?.name || 'Pack')}</strong></p>
+            <p><strong>${item.type === 'BOOK' ? (item.book?.title || 'Produit') : (item.pack?.name || 'Pack')}</strong></p>
             <p>Qté: ${item.quantity} x ${item.price} درهم</p>
         </div>
     `).join('')
@@ -43,7 +43,7 @@ export async function sendOrderConfirmation(order: any) {
             <hr style="margin: 40px 0; border: none; border-top: 1px solid #eee;" />
 
             <p style="color: #888; font-size: 12px;">
-                Tekno Store - Librairie en ligne<br/>
+                Tekno Store - Électronique et high-tech<br/>
                 <a href="${process.env.NEXT_PUBLIC_APP_URL}">www.tekno.ma</a>
             </p>
         </div>
@@ -116,16 +116,16 @@ export async function sendSellerBookApproved(book: any) {
 
     const html = `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-            <h1 style="color: #000;">Bonne nouvelle ! Votre livre est en ligne 🎉</h1>
+            <h1 style="color: #000;">Bonne nouvelle ! Votre produit est en ligne 🎉</h1>
             <p>Bonjour ${seller.fullName || seller.email?.split('@')[0] || 'Vendeur'},</p>
-            <p>Nous avons le plaisir de vous informer que votre livre <strong>"${book.title}"</strong> a été examiné et approuvé par notre équipe.</p>
+            <p>Nous avons le plaisir de vous informer que votre produit <strong>"${book.title}"</strong> a été examiné et approuvé par notre équipe.</p>
             <p>Il est désormais visible par tous les acheteurs sur la plateforme Tekno Store.</p>
             <div style="background-color: #f9f9f9; padding: 20px; border-radius: 10px; margin: 20px 0;">
                 <p><strong>Prix de vente :</strong> ${book.price} MAD</p>
             </div>
             <p>Nous vous contacterons dès qu'un acheteur passera commande !</p>
             <hr style="margin: 40px 0; border: none; border-top: 1px solid #eee;" />
-            <p style="color: #888; font-size: 12px;">Tekno Store - Librairie en ligne</p>
+            <p style="color: #888; font-size: 12px;">Tekno Store - Électronique et high-tech</p>
         </div>
     `
 
@@ -133,7 +133,7 @@ export async function sendSellerBookApproved(book: any) {
         await transporter.sendMail({
             from: '"Tekno Store Marketplace" <contact@tekno.ma>',
             to: seller.email,
-            subject: `Votre livre "${book.title}" est maintenant en ligne !`,
+            subject: `Votre produit "${book.title}" est maintenant en ligne !`,
             html,
         })
     } catch (error) {
@@ -147,14 +147,14 @@ export async function sendSellerBookRejected(book: any, reason: string = '') {
 
     const html = `
         <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-            <h1 style="color: #000;">Mise à jour concernant votre livre</h1>
+            <h1 style="color: #000;">Mise à jour concernant votre produit</h1>
             <p>Bonjour ${seller.fullName || seller.email?.split('@')[0] || 'Vendeur'},</p>
-            <p>Nous avons examiné votre proposition pour le livre <strong>"${book.title}"</strong>.</p>
+            <p>Nous avons examiné votre proposition pour le produit <strong>"${book.title}"</strong>.</p>
             <p>Malheureusement, nous ne pouvons pas l'accepter sur notre plateforme pour le moment.</p>
             ${reason ? `<div style="background-color: #fdf2f2; border: 1px solid #f8b4b4; padding: 15px; border-radius: 8px; margin: 20px 0;"><p style="color: #c81e1e; margin:0;"><strong>Motif :</strong> ${reason}</p></div>` : ''}
-            <p>N'hésitez pas à nous soumettre d'autres livres à l'avenir.</p>
+            <p>N'hésitez pas à nous soumettre d'autres produits à l'avenir.</p>
             <hr style="margin: 40px 0; border: none; border-top: 1px solid #eee;" />
-            <p style="color: #888; font-size: 12px;">Tekno Store - Librairie en ligne</p>
+            <p style="color: #888; font-size: 12px;">Tekno Store - Électronique et high-tech</p>
         </div>
     `
 
@@ -162,7 +162,7 @@ export async function sendSellerBookRejected(book: any, reason: string = '') {
         await transporter.sendMail({
             from: '"Tekno Store Marketplace" <contact@tekno.ma>',
             to: seller.email,
-            subject: `Information concernant votre livre "${book.title}"`,
+            subject: `Information concernant votre produit "${book.title}"`,
             html,
         })
     } catch (error) {

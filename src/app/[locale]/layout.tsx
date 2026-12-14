@@ -257,7 +257,7 @@ export default async function LocaleLayout({
     adsenseId,
     adsenseEnabled,
     activeWhatsAppAgent,
-    siteLogoRaw
+    siteLogoRaw, popupEnabled, popupDelay, popupDays, popupTitle, popupSubtitle, popupButton
   ] = await Promise.all([
     getMessages(),
     isFeatureEnabled('feature_chatbot', false),
@@ -279,7 +279,13 @@ export default async function LocaleLayout({
     getSetting('adsense_publisher_id'),
     getSetting('adsense_enabled'),
     resolveActiveWhatsAppAgent(),
-    getSetting('site_logo')
+    getSetting('site_logo'),
+    getSetting('cart_popup_enabled'),
+    getSetting('cart_popup_delay'),
+    getSetting('cart_popup_days'),
+    getSetting(`cart_popup_title_${locale}`),
+    getSetting(`cart_popup_subtitle_${locale}`),
+    getSetting(`cart_popup_button_${locale}`)
   ]);
 
   const siteUrl = siteUrlRaw || 'https://tekno.ma';
@@ -332,7 +338,10 @@ export default async function LocaleLayout({
 
           {isChatBotEnabled && <ChatBot />}
           <AuthModalLoader />
-          <CartPromoLeadPopup />
+          {popupEnabled !== 'false' && <CartPromoLeadPopup
+            delay={popupDelay} days={popupDays} title={popupTitle}
+            subtitle={popupSubtitle} button={popupButton}
+          />}
           <FacebookSDK />
           <DeferredMarketingScripts
             adsenseId={adsenseId || ''}

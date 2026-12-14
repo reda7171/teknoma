@@ -200,7 +200,7 @@ export default function BookCreativeModal({ isOpen, onClose, book, format = 'pos
                     const productUrl = `${window.location.origin}/fr/books/${data.book.id}`
                     const waPhone = whatsappPhone.replace(/[^0-9+]/g, '')
                     const waLink = `https://wa.me/${waPhone.startsWith('+') ? waPhone.slice(1) : waPhone}`
-                    const hashtags = `#tekno #lecture #livre #maroc #culture ${data.book.category ? `#${data.book.category.toLowerCase().replace(/\s+/g, '')}` : ''}`
+                    const hashtags = `#tekno #hightech #electronique #maroc #culture ${data.book.category ? `#${data.book.category.toLowerCase().replace(/\s+/g, '')}` : ''}`
                     setCaption(`${baseDesc}\n\n📖 Lien pour commander : ${productUrl}\n💰 Prix : ${data.book.price} درهم\n🚚 Paiement à la livraison + Livraison rapide !\n\n💬 Commander via WhatsApp : ${waLink}\n\n${hashtags}`)
                 }
             }).catch(console.error)
@@ -214,7 +214,7 @@ export default function BookCreativeModal({ isOpen, onClose, book, format = 'pos
             const productUrl = `${window.location.origin}/fr/books/${fullBookData.id}`
             const waPhone = editableTexts.whatsapp.replace(/[^0-9+]/g, '')
             const waLink = `https://wa.me/${waPhone.startsWith('+') ? waPhone.slice(1) : waPhone}`
-            const hashtags = `#tekno #lecture #livre #maroc #culture ${fullBookData.category ? `#${fullBookData.category.toLowerCase().replace(/\s+/g, '')}` : ''}`
+            const hashtags = `#tekno #hightech #electronique #maroc #culture ${fullBookData.category ? `#${fullBookData.category.toLowerCase().replace(/\s+/g, '')}` : ''}`
             setCaption(`${baseDesc}\n\n📖 Lien pour commander : ${productUrl}\n💰 Prix : ${fullBookData.price} درهم\n🚚 Paiement à la livraison + Livraison rapide !\n\n💬 Commander via WhatsApp : ${waLink}\n\n${hashtags}`)
         }
     }, [useDescription, fullBookData, editableTexts.whatsapp])
@@ -364,7 +364,7 @@ export default function BookCreativeModal({ isOpen, onClose, book, format = 'pos
 
         let finalDataUrl = dataUrl
         try {
-            const keywords = ['Tekno Store', 'Jumia', 'Livre', book.title, book.author, 'Lecture', 'Maroc']
+            const keywords = ['Tekno Store', 'Jumia', 'Produit', book.title, book.author, 'High-tech', 'Maroc']
             finalDataUrl = injectXMPToPNG(dataUrl, book.title, keywords.filter(Boolean))
         } catch (err) {
             console.error("XMP injection failed:", err)
@@ -492,7 +492,7 @@ export default function BookCreativeModal({ isOpen, onClose, book, format = 'pos
                 await navigator.share({
                     files: [file],
                     title: book.title,
-                    text: `Découvrez notre livre : ${book.title} !`
+                    text: `Découvrez notre produit : ${book.title} !`
                 })
                 return
             }
@@ -525,7 +525,7 @@ export default function BookCreativeModal({ isOpen, onClose, book, format = 'pos
     }
 
     const handleQuickPublish = async () => {
-        if (!book?.id || !posterRef.current) return alert('Erreur: ID du livre ou référence poster manquante')
+        if (!book?.id || !posterRef.current) return alert('Erreur: ID du produit ou référence poster manquante')
         setIsPublishing(true)
         try {
             // 1. Capturer l'image créative
@@ -611,7 +611,7 @@ export default function BookCreativeModal({ isOpen, onClose, book, format = 'pos
             const productUrl = `${baseUrl}/fr/books/${book.id}`
             const text = caption || book.title
 
-            const tags = `#tekno #lecture #livre #maroc #culture ${book.category ? `#${book.category.toLowerCase().replace(/\s+/g, '')}` : ''}`
+            const tags = `#tekno #hightech #electronique #maroc #culture ${book.category ? `#${book.category.toLowerCase().replace(/\s+/g, '')}` : ''}`
 
             const newWindow = window.open()
             if (newWindow) {

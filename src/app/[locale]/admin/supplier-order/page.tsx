@@ -295,7 +295,7 @@ export default async function SupplierOrderPage({
           <table className="w-full text-sm text-left whitespace-nowrap md:whitespace-normal min-w-[800px] relative">
             <thead className="bg-white/95 backdrop-blur-sm text-[9px] md:text-[10px] font-black uppercase tracking-[0.2em] text-gray-400 sticky top-0 z-20 shadow-sm">
               <tr>
-                <th className="px-6 py-5">Livre</th>
+                <th className="px-6 py-5">Produit</th>
                 <th className="px-6 py-5 text-center">Stock / Valeur</th>
                 <th className="px-6 py-5 text-center">Ventes 30j</th>
                 <th className="px-6 py-5 text-center">daily_sales</th>

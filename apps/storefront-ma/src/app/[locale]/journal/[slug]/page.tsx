@@ -26,10 +26,10 @@ export default async function JournalArticlePage({ params }: { params: Promise<{
 
   const related = getEditorialArticles(locale).filter((item) => item.slug !== slug).slice(0, 2)
   const copy = locale === 'ar'
-    ? { journal: 'المجلة', recommendation: 'Tekno Store تقترح', continue: 'واصل القراءة مع مختاراتنا', books: 'اكتشف الكتب', more: 'تابع القراءة', read: 'اقرأ المقال ←' }
+    ? { journal: 'المجلة', recommendation: 'Tekno Store تقترح', continue: 'واصل القراءة مع مختاراتنا', books: 'اكتشف المنتجات', more: 'تابع القراءة', read: 'اقرأ المقال ←' }
     : locale === 'en'
-      ? { journal: 'Journal', recommendation: 'TEKNO RECOMMENDS', continue: 'Continue with our book edit', books: 'Discover the books', more: 'Continue reading', read: 'Read the story →' }
-      : { journal: 'Journal', recommendation: 'TEKNO RECOMMANDE', continue: 'Poursuivez avec notre sélection', books: 'Découvrir les livres', more: 'Continuer la lecture', read: 'Lire l’article →' }
+      ? { journal: 'Journal', recommendation: 'TEKNO RECOMMENDS', continue: 'Explore our selection', books: 'Discover the products', more: 'Continue reading', read: 'Read the story →' }
+      : { journal: 'Journal', recommendation: 'TEKNO RECOMMANDE', continue: 'Poursuivez avec notre sélection', books: 'Découvrir les produits', more: 'Continuer la lecture', read: 'Lire l’article →' }
 
   const articleJsonLd = {
     '@context': 'https://schema.org',

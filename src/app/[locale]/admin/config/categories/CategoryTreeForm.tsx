@@ -187,7 +187,7 @@ export default function CategoryTreeForm({
                                                 {catName}
                                                 {counts[catName] !== undefined && (
                                                     <span className="ml-2 text-xs font-medium text-gray-500">
-                                                        ({counts[catName]} livre{counts[catName] > 1 ? 's' : ''})
+                                                        ({counts[catName]} produit{counts[catName] > 1 ? 's' : ''})
                                                     </span>
                                                 )}
                                             </span>
@@ -233,7 +233,7 @@ export default function CategoryTreeForm({
                                                             {subCat}
                                                             {counts[`${catName}::${subCat}`] !== undefined && (
                                                                 <span className="ml-2 text-xs font-medium text-gray-500">
-                                                                    ({counts[`${catName}::${subCat}`]} livre{counts[`${catName}::${subCat}`] > 1 ? 's' : ''})
+                                                                    ({counts[`${catName}::${subCat}`]} produit{counts[`${catName}::${subCat}`] > 1 ? 's' : ''})
                                                                 </span>
                                                             )}
                                                         </span>

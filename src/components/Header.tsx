@@ -348,7 +348,7 @@ export default function Header({ user, notificationDropdown, navigation, megaMen
                                                                     {locale === 'ar' ? 'استكشف مجموعاتنا' : locale === 'en' ? 'Explore our collections' : 'Explorez nos collections'}
                                                                 </h3>
                                                                 <p className="mt-1 text-xs font-medium text-gray-400">
-                                                                    {locale === 'ar' ? 'مختارات موضوعية من Tekno Store' : locale === 'en' ? 'Curated selections from Tekno Store' : 'Sélections thématiques de la librairie Tekno Store'}
+                                                                    {locale === 'ar' ? 'مختارات موضوعية من Tekno Store' : locale === 'en' ? 'Curated selections from Tekno Store' : 'Sélections thématiques de Tekno Store'}
                                                                 </p>
                                                             </div>
                                                             <LayoutGrid className="w-8 h-8 text-gray-200" />
@@ -430,7 +430,7 @@ export default function Header({ user, notificationDropdown, navigation, megaMen
                                                     </div>
                                                     <h3 className="text-lg font-black text-gray-900 mb-2">Explorez nos catégories</h3>
                                                     <p className="text-sm text-gray-400 max-w-sm">
-                                                        Survolez une catégorie pour découvrir toutes nos sous-catégories et trouver votre prochaine lecture.
+                                                        Survolez une catégorie pour découvrir toutes nos sous-catégories et trouver le produit qui vous convient.
                                                     </p>
                                                 </div>
                                                 </>
@@ -471,7 +471,7 @@ export default function Header({ user, notificationDropdown, navigation, megaMen
                                                 <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-48 bg-white shadow-2xl shadow-black/10 rounded-2xl border border-pink-100 opacity-0 invisible group-hover/kids:opacity-100 group-hover/kids:visible group-hover/kids:translate-y-0 translate-y-2 transition-all duration-300 z-50 flex flex-col overflow-hidden">
                                                     <Link href="/mon-enfant" className="px-4 py-3 text-sm font-bold text-gray-700 hover:text-pink-600 hover:bg-pink-50 transition-colors border-b border-pink-50 flex items-center gap-2">
                                                         <Baby className="w-4 h-4" />
-                                                        {locale === 'ar' ? 'كتب' : locale === 'en' ? 'Books' : 'Livres'}
+                                                        {locale === 'ar' ? 'منتجات' : locale === 'en' ? 'Products' : 'Produits'}
                                                     </Link>
                                                     <Link href="/jeux-societe" className="px-4 py-3 text-sm font-bold text-gray-700 hover:text-pink-600 hover:bg-pink-50 transition-colors flex items-center gap-2">
                                                         <Gamepad2 className="w-4 h-4" />
@@ -514,11 +514,11 @@ export default function Header({ user, notificationDropdown, navigation, megaMen
                                             <div className="absolute top-full left-1/2 -translate-x-1/2 mt-4 w-48 bg-white shadow-2xl shadow-black/10 rounded-2xl border border-blue-100 opacity-0 invisible group-hover/books:opacity-100 group-hover/books:visible group-hover/books:translate-y-0 translate-y-2 transition-all duration-300 z-50 flex flex-col overflow-hidden">
                                                 <Link href="/books" className="px-4 py-3 text-sm font-bold text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-colors border-b border-blue-50 flex items-center gap-2">
                                                     <Book className="w-4 h-4" />
-                                                    {locale === 'ar' ? 'جديد' : locale === 'en' ? 'New Books' : 'Livres Neufs'}
+                                                    {locale === 'ar' ? 'جديد' : locale === 'en' ? 'New products' : 'Produits neufs'}
                                                 </Link>
                                                 <Link href="/books?usedOnly=true" className="px-4 py-3 text-sm font-bold text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-colors flex items-center gap-2">
                                                     <Recycle className="w-4 h-4" />
-                                                    {locale === 'ar' ? 'مستعمل' : locale === 'en' ? 'Used Books' : 'Livres Occasion'}
+                                                    {locale === 'ar' ? 'مستعمل' : locale === 'en' ? 'Used products' : 'Produits d’occasion'}
                                                 </Link>
                                             </div>
                                         </div>
@@ -737,7 +737,7 @@ export default function Header({ user, notificationDropdown, navigation, megaMen
                                         <div className="mt-2 pl-4 pr-2 space-y-2">
                                             <Link href="/mon-enfant" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:text-pink-600 hover:bg-pink-50 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                                                 <Baby className="w-4 h-4" />
-                                                {locale === 'ar' ? 'كتب' : locale === 'en' ? 'Books' : 'Livres'}
+                                                {locale === 'ar' ? 'منتجات' : locale === 'en' ? 'Products' : 'Produits'}
                                             </Link>
                                             <Link href="/jeux-societe" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:text-pink-600 hover:bg-pink-50 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                                                 <Gamepad2 className="w-4 h-4" />
@@ -763,11 +763,11 @@ export default function Header({ user, notificationDropdown, navigation, megaMen
                                         <div className="mt-2 pl-4 pr-2 space-y-2">
                                             <Link href="/books" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:text-blue-600 hover:bg-blue-50 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                                                 <Book className="w-4 h-4" />
-                                                {locale === 'ar' ? 'جديد' : locale === 'en' ? 'New Books' : 'Livres Neufs'}
+                                                {locale === 'ar' ? 'جديد' : locale === 'en' ? 'New products' : 'Produits neufs'}
                                             </Link>
                                             <Link href="/books?usedOnly=true" className="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-gray-700 hover:text-green-600 hover:bg-green-50 transition-colors" onClick={() => setMobileMenuOpen(false)}>
                                                 <Recycle className="w-4 h-4" />
-                                                {locale === 'ar' ? 'مستعمل' : locale === 'en' ? 'Used Books' : 'Livres Occasion'}
+                                                {locale === 'ar' ? 'مستعمل' : locale === 'en' ? 'Used products' : 'Produits d’occasion'}
                                             </Link>
                                         </div>
                                     </details>

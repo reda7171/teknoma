@@ -31,7 +31,7 @@ export default function MarketBookCard({ book, isSmartMatch, isBlurred }: { book
 
     if (!book.owner) return null // Should not happen for market books
 
-    const title = isBlurred ? "1 Livre à échanger" : book.title
+    const title = isBlurred ? "1 produit à échanger" : book.title
     const author = isBlurred ? "Dans votre quartier" : book.author
     const ownerName = isBlurred ? "Lecteur local" : book.owner.fullName
     const CardWrapper = isBlurred ? 'div' : Link
@@ -77,7 +77,7 @@ export default function MarketBookCard({ book, isSmartMatch, isBlurred }: { book
                 {book.image ? (
                     <img
                         src={getPrimaryImage(book.image)}
-                        alt={isBlurred ? "Livre d'occasion à échanger au Maroc" : `Livre d'occasion : ${book.title}${book.author ? ` par ${book.author}` : ''} | Troc et échange au Maroc`}
+                        alt={isBlurred ? "Produit d'occasion à échanger au Maroc" : `Produit d'occasion : ${book.title}${book.author ? ` par ${book.author}` : ''} | Troc et échange au Maroc`}
                         className={`w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${isBlurred ? 'blur-xl' : ''}`}
                     />
                 ) : (

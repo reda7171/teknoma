@@ -428,7 +428,7 @@ export default function PostForm({ post, isEditing = false }: PostFormProps) {
                                     type="text"
                                     value={tags}
                                     onChange={(e) => setTags(e.target.value)}
-                                    placeholder="Ex: productivité, lecture, maroc"
+                                    placeholder="Ex: smartphones, high-tech, Maroc"
                                     className="w-full px-4 py-3 bg-white border border-gray-200 rounded-xl focus:ring-2 focus:ring-black focus:border-transparent outline-none transition-all font-medium"
                                 />
                                 <p className="mt-2 text-[10px] text-gray-400 italic">Séparez les mots-clés par des virgules.</p>

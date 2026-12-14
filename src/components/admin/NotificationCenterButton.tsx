@@ -13,7 +13,7 @@ const getNotificationLinks = (order: any, lang: 'fr' | 'ar' | 'en' = 'fr', filte
     if (lang === 'fr') {
         if (isEncouragement) {
             subject = 'Merci pour votre confiance ! Cadeau exclusif 🎁'
-            text = `Bonjour ${order.fullName},\n\nNous espérons que vous avez apprécié votre dernière lecture avec Tekno Store ! 📚\n\nPour vous remercier de votre confiance, nous vous offrons le code promo exclusif : *REVIENS20*\n\nUtilisez-le lors de votre prochaine commande pour profiter d'une réduction spéciale. N'hésitez pas à jeter un œil à nos nouveautés !\n\nL'équipe Tekno Store.`
+            text = `Bonjour ${order.fullName},\n\nNous espérons que votre dernier achat chez Tekno Store vous donne satisfaction.\n\nPour vous remercier de votre confiance, nous vous offrons le code promo exclusif : *REVIENS20*\n\nUtilisez-le lors de votre prochaine commande pour profiter d'une réduction spéciale. N'hésitez pas à jeter un œil à nos nouveautés !\n\nL'équipe Tekno Store.`
         } else {
         switch (order.status) {
             case 'PENDING':
@@ -21,7 +21,7 @@ const getNotificationLinks = (order: any, lang: 'fr' | 'ar' | 'en' = 'fr', filte
                 break
             case 'ABANDONED_CART':
                 subject = `Finalisez votre commande et profitez de -20 DHS offerts ! 🎁`
-                text = `Bonjour ${order.fullName},\n\nNous avons remarqué que vous n'avez pas terminé votre commande sur Tekno Store.\n\nPour vous remercier de votre visite et vous encourager dans votre lecture, nous vous offrons une remise exceptionnelle de -20 DHS sur votre panier !\n\nAvez-vous besoin d'aide avec un livre ou le paiement à la livraison ? N'hésitez pas à nous répondre.\n\nL'équipe Tekno Store.`
+                text = `Bonjour ${order.fullName},\n\nNous avons remarqué que vous n'avez pas terminé votre commande sur Tekno Store.\n\nPour vous remercier de votre visite, nous vous offrons une remise exceptionnelle de -20 DHS sur votre panier !\n\nAvez-vous besoin d'aide avec un produit ou le paiement à la livraison ? N'hésitez pas à nous répondre.\n\nL'équipe Tekno Store.`
                 break
             case 'CONFIRMED':
                 text = `Bonjour ${order.fullName}, votre commande Tekno Store est confirmée et en cours de préparation. Suivi : ${trackingLink}`
@@ -30,7 +30,7 @@ const getNotificationLinks = (order: any, lang: 'fr' | 'ar' | 'en' = 'fr', filte
                 text = `Bonne nouvelle ${order.fullName}, votre commande a été expédiée${order.shippingCompanyName ? ` avec ${order.shippingCompanyName}` : ''}${order.trackingID ? ` (Suivi: ${order.trackingID})` : ''} ! Lien : ${trackingLink}`
                 break
             case 'DELIVERED':
-                text = `Bonjour ${order.fullName}, votre commande a été livrée ! Bonne lecture et n'hésitez pas à nous laisser un avis.`
+                text = `Bonjour ${order.fullName}, votre commande a été livrée ! N'hésitez pas à nous laisser un avis.`
                 break
             case 'RETURNED':
                 text = `Bonjour ${order.fullName}, nous vous informons que votre commande a été marquée comme retournée.`

@@ -77,8 +77,8 @@ export default function OrderNotifications() {
                 body = `La commande de ${order.fullName} a été retournée.`
             }
             if (order.type === 'reservation') {
-                title = '📖 Nouvelle Réservation Livre !'
-                body = `${order.whatsapp || 'Anonyme'} — ${order.bookTitle || 'Livre'}` 
+                title = '📖 Nouvelle Réservation Produit !'
+                body = `${order.whatsapp || 'Anonyme'} — ${order.bookTitle || 'Produit'}`
             }
             
             if (order.type === 'order' || order.type === 'cart') {
@@ -168,7 +168,7 @@ export default function OrderNotifications() {
                             ...r,
                             type: 'reservation',
                             fullName: r.whatsapp || 'Anonyme',
-                            bookTitle: r.book?.title || 'Livre'
+                            bookTitle: r.book?.title || 'Produit'
                         }))
                         setNotifications(prev => {
                             const existingIds = new Set(prev.map(n => n.id))
@@ -395,7 +395,7 @@ export default function OrderNotifications() {
                                             ) : order.type === 'return' ? (
                                                 <p className="text-xs text-gray-500 font-medium truncate">{order.city || '-'} — Retournée</p>
                                             ) : order.type === 'reservation' ? (
-                                                <p className="text-xs text-gray-500 font-medium truncate">📖 {order.bookTitle || 'Livre'}</p>
+                                                <p className="text-xs text-gray-500 font-medium truncate">📖 {order.bookTitle || 'Produit'}</p>
                                             ) : (
                                                 <p className="text-xs text-gray-500 font-medium truncate">{order.city || order.phone || '-'} — <span className={`${order.type === 'cart' ? 'text-red-600' : 'text-orange-600'} font-black`}>{order.total} درهم</span></p>
                                             )}

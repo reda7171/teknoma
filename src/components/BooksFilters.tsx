@@ -274,7 +274,7 @@ export default function BooksFilters({ params, categoryTree, categoryCounts, aut
                             : 'bg-white text-gray-500 border-gray-200 hover:bg-gray-50'
                         }`}
                     >
-                        {tCommon('UsedBook') || "Livre d'occasion"}
+                        {tCommon('UsedBook') || "Produit d'occasion"}
                     </button>
                     
                     <button
@@ -549,7 +549,7 @@ export default function BooksFilters({ params, categoryTree, categoryCounts, aut
                             )}
                             {isUsed && (
                                 <div className="flex-shrink-0 px-3 py-1.5 bg-amber-600 text-white rounded-full text-[9px] rtl:text-xs rtl:tracking-normal font-black uppercase tracking-widest flex items-center gap-2">
-                                    {tCommon('UsedBook') || "Livre d'occasion"}
+                                    {tCommon('UsedBook') || "Produit d'occasion"}
                                     <Link 
                                         href={`/books?${new URLSearchParams({
                                             ...(params.category ? { category: params.category } : {}),

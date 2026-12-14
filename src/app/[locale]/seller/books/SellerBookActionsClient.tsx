@@ -21,7 +21,7 @@ export default function SellerBookActionsClient({ bookId, isActive }: SellerBook
         startTransition(async () => {
             try {
                 await toggleSellerBookStatus(bookId, isActive)
-                toast.success(isActive ? 'Livre désactivé' : 'Livre activé')
+                toast.success(isActive ? 'Produit désactivé' : 'Produit activé')
                 router.refresh()
             } catch (error) {
                 toast.error('Erreur lors du changement de statut')
@@ -30,7 +30,7 @@ export default function SellerBookActionsClient({ bookId, isActive }: SellerBook
     }
 
     const handleDelete = () => {
-        if (!window.confirm('Voulez-vous vraiment supprimer ce livre ? Cette action est irréversible.')) {
+        if (!window.confirm('Voulez-vous vraiment supprimer ce produit ? Cette action est irréversible.')) {
             return
         }
 
@@ -38,7 +38,7 @@ export default function SellerBookActionsClient({ bookId, isActive }: SellerBook
         startTransition(async () => {
             try {
                 await deleteSellerBook(bookId)
-                toast.success('Livre supprimé avec succès')
+                toast.success('Produit supprimé avec succès')
                 router.refresh()
             } catch (error) {
                 toast.error('Erreur lors de la suppression')
@@ -60,7 +60,7 @@ export default function SellerBookActionsClient({ bookId, isActive }: SellerBook
             <Link 
                 href={`/seller/books/${bookId}/edit`} 
                 className="w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-xl text-white"
-                title="Modifier le livre"
+                title="Modifier le produit"
             >
                 <Edit className="w-4 h-4" />
             </Link>
@@ -69,7 +69,7 @@ export default function SellerBookActionsClient({ bookId, isActive }: SellerBook
                 disabled={isPending || isDeleting}
                 onClick={handleToggleStatus}
                 className={`w-10 h-10 rounded-full flex items-center justify-center hover:scale-110 transition-transform shadow-xl ${isActive ? 'bg-amber-500 text-white' : 'bg-green-500 text-white'}`}
-                title={isActive ? 'Désactiver le livre' : 'Activer le livre'}
+                title={isActive ? 'Désactiver le produit' : 'Activer le produit'}
             >
                 {isActive ? <PowerOff className="w-4 h-4" /> : <Power className="w-4 h-4" />}
             </button>

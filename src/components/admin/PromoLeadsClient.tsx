@@ -146,7 +146,7 @@ export function PromoLeadsClient({ initialLeads, initialStats }: Props) {
             clean = '212' + clean
         }
         const text = encodeURIComponent(
-            'Bonjour ! Nous avons remarqué que vous vous intéressez à nos livres sur Tekno Store. Voici votre code promo de -10% : TEKNO10. Avez-vous besoin d\'aide pour finaliser votre commande ?'
+            'Bonjour ! Nous avons remarqué que vous vous intéressez à nos produits sur Tekno Store. Voici votre code promo de -10% : TEKNO10. Avez-vous besoin d\'aide pour finaliser votre commande ?'
         )
         return `https://wa.me/${clean}?text=${text}`
     }

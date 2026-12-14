@@ -16,7 +16,7 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
         const book = await (prisma as any).book.findUnique({ where: { id } })
 
         if (!book || !book.image) {
-            return NextResponse.json({ success: false, error: 'Livre ou image introuvable' }, { status: 404 })
+            return NextResponse.json({ success: false, error: 'Produit ou image introuvable' }, { status: 404 })
         }
 
         const kwArray = keywords ? keywords.split(',').map((k: string) => k.trim()).filter(Boolean) : []
@@ -35,8 +35,8 @@ export async function POST(req: Request, { params }: { params: Promise<{ id: str
             XPAuthor: `${book.author} | Tekno Store`,
             Artist: `${book.author} | Tekno Store`,
             Creator: `${book.author} | Tekno Store`,
-            XPComment: `Acheter ${book.title} de ${book.author} sur la librairie Tekno Store Maroc`,
-            Description: `Acheter ${book.title} de ${book.author} sur la librairie Tekno Store Maroc`,
+            XPComment: `Acheter ${book.title} de ${book.author} sur Tekno Store Maroc`,
+            Description: `Acheter ${book.title} de ${book.author} sur Tekno Store Maroc`,
             Copyright: 'Tekno Store',
             Software: 'Tekno Store',
         }

@@ -98,7 +98,7 @@ export async function GET() {
 
         // Formater les livres
         for (const book of books) {
-            const localizedTitle = getLocalizedTitle(book, 'fr') || book.title || 'Livre Tekno Store'
+            const localizedTitle = getLocalizedTitle(book, 'fr') || book.title || 'Produit Tekno Store'
             const localizedDesc = cleanDescription(getLocalizedDescription(book, 'fr') || book.description)
             const bookUrl = `${baseUrl}/fr${generateBookUrl(book, 'fr')}`
             const normalizedImg = normalizeImage(book.image)
@@ -114,7 +114,7 @@ export async function GET() {
                 guid: `${baseUrl}/books/${book.id}`,
                 pubDate: book.createdAt || new Date(),
                 author: book.author || 'Tekno Store',
-                category: book.category || 'Livres',
+                category: book.category || 'Produits',
                 description: `${localizedDesc}${book.price ? ` — Prix: ${book.price} MAD` : ''}`,
                 imageUrl,
             })
@@ -176,9 +176,9 @@ export async function GET() {
      xmlns:dc="http://purl.org/dc/elements/1.1/"
      xmlns:media="http://search.yahoo.com/mrss/">
   <channel>
-    <title>Tekno Store | Nouveaux Livres et Articles</title>
+    <title>Tekno Store | Nouveautés high-tech et articles</title>
     <link>${baseUrl}</link>
-    <description>Flux officiel de la librairie Tekno Store au Maroc. Nouveaux livres, romans, packs et articles du blog littéraire.</description>
+    <description>Nouveautés, packs et guides high-tech de Tekno Store au Maroc.</description>
     <language>fr</language>
     <lastBuildDate>${latestBuildDate}</lastBuildDate>
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>

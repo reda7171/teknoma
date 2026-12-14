@@ -259,7 +259,7 @@ export default function InventoryPage() {
                     <input
                         value={search}
                         onChange={e => setSearch(e.target.value)}
-                        placeholder="Rechercher un livre ou entrepôt..."
+                        placeholder="Rechercher un produit ou entrepôt..."
                         className="w-full pl-9 pr-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-amber-400 bg-white text-sm"
                     />
                 </div>
@@ -269,7 +269,7 @@ export default function InventoryPage() {
                     className="px-4 py-2.5 border border-slate-200 rounded-xl focus:outline-none focus:border-amber-400 bg-white text-sm font-medium"
                 >
                     <option value="ALL">Tous les produits</option>
-                    {productTypes.map(t => <option key={t} value={t}>{t === 'BOOK' ? 'Livres' : t === 'ACCESSORY' ? 'Accessoires' : t === 'GAME' ? 'Jeux' : t}</option>)}
+                    {productTypes.map(t => <option key={t} value={t}>{t === 'BOOK' ? 'Produits' : t === 'ACCESSORY' ? 'Accessoires' : t === 'GAME' ? 'Jeux' : t}</option>)}
                 </select>
                 <select
                     value={warehouseFilter}

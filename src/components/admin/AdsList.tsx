@@ -31,7 +31,7 @@ const PLACEMENT_LABELS: Record<AdPlacement, string> = {
     HOMEPAGE_BOTTOM: 'Page d\'accueil - Bas',
     SIDEBAR: 'Barre latérale',
     BETWEEN_PRODUCTS: 'Entre les produits',
-    BOOK_PAGE: 'Page livre',
+    BOOK_PAGE: 'Page produit',
     CHECKOUT: 'Checkout',
     FOOTER: 'Footer',
 }

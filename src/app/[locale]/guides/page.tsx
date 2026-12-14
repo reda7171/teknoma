@@ -7,22 +7,22 @@ import { Link } from '@/i18n/routing'
 export default function BuyingGuidesPage() {
     const guides = [
         {
-            title: "Comment choisir son livre de Business ?",
-            desc: "Découvrez les 5 critères essentiels pour choisir une lecture qui boostera réellement votre carrière.",
+            title: "Comment choisir un ordinateur portable ?",
+            desc: "Comparez la mémoire, le stockage, l’écran et l’autonomie selon vos besoins.",
             icon: Star,
             color: "bg-blue-500",
             image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=800&auto=format&fit=crop"
         },
         {
-            title: "Le guide des âges pour enfants",
-            desc: "De 0 à 12 ans, trouvez le livre parfaitement adapté au développement de votre enfant.",
+            title: "Quel casque choisir ?",
+            desc: "Comparez le confort, la connectivité et la qualité du micro pour vos appels.",
             icon: GraduationCap,
             color: "bg-pink-500",
             image: "https://images.unsplash.com/photo-1512820790803-83ca734da794?q=80&w=800&auto=format&fit=crop"
         },
         {
             title: "Échanger ou Acheter neuf ?",
-            desc: "Tout comprendre sur le système d'échange Tekno Store et comment optimiser votre budget lecture.",
+            desc: "Tout comprendre sur le système d'échange Tekno Store et comment optimiser votre budget high-tech.",
             icon: Users,
             color: "bg-pixio-yellow",
             image: "https://images.unsplash.com/photo-1521587760476-6c12a4b040da?q=80&w=800&auto=format&fit=crop"
@@ -91,7 +91,7 @@ export default function BuyingGuidesPage() {
                         </div>
                         <h2 className="text-4xl font-black text-black tracking-tight mb-6">Besoin d'un conseil personnalisé ?</h2>
                         <p className="text-gray-500 text-lg font-medium leading-relaxed mb-10">
-                            Envoyez-nous vos derniers coups de cœur sur WhatsApp, et nous vous concocterons une liste sur-mesure pour votre prochaine lecture.
+                            Indiquez-nous vos besoins et votre budget sur WhatsApp pour recevoir une sélection personnalisée.
                         </p>
                         <a href="/contact" className="inline-flex items-center justify-center px-12 py-6 bg-black text-white font-black text-xs uppercase tracking-[0.2em] rounded-full hover:scale-105 transition-all shadow-xl">
                             Parler à un expert

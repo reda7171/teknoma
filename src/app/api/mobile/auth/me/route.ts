@@ -56,28 +56,28 @@ export async function GET(req: Request) {
     // Logique de gamification
     const booksRead = _count.reading_list;
     let level = 1;
-    let title = '🌱 Lecteur Débutant';
+    let title = '🌱 Nouveau membre';
     let nextLevelThreshold = 3;
     let progress = (booksRead / nextLevelThreshold) * 100;
 
     if (booksRead >= 50) {
       level = 5;
-      title = '👑 Maître des Mots';
+      title = '👑 Membre expert';
       nextLevelThreshold = booksRead; // Max level
       progress = 100;
     } else if (booksRead >= 25) {
       level = 4;
-      title = '🧠 Érudit';
+      title = 'Membre confirmé';
       nextLevelThreshold = 50;
       progress = ((booksRead - 25) / (50 - 25)) * 100;
     } else if (booksRead >= 10) {
       level = 3;
-      title = '❤️ Passionné de Lecture';
+      title = '❤️ Passionné de technologie';
       nextLevelThreshold = 25;
       progress = ((booksRead - 10) / (25 - 10)) * 100;
     } else if (booksRead >= 3) {
       level = 2;
-      title = '🧭 Explorateur Littéraire';
+      title = '🧭 Explorateur high-tech';
       nextLevelThreshold = 10;
       progress = ((booksRead - 3) / (10 - 3)) * 100;
     }

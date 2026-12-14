@@ -8,9 +8,9 @@ import { getCatalog } from '@/lib/catalog'
 import { isLocale, locales } from '@/lib/i18n'
 
 const labels = {
-  fr: { title: 'Tous les livres', intro: 'Le catalogue Tekno Store, choisi et disponible au Maroc.', search: 'Titre ou auteur', category: 'Toutes les catégories', language: 'Toutes les langues', sort: 'Nouveautés', priceAsc: 'Prix croissant', priceDesc: 'Prix décroissant', filter: 'Filtrer', available: 'Disponible', unavailable: 'Indisponible', results: 'livres', previous: 'Précédent', next: 'Suivant' },
-  ar: { title: 'كل الكتب', intro: 'كتالوج Tekno Store المختار والمتوفر في المغرب.', search: 'العنوان أو الكاتب', category: 'كل التصنيفات', language: 'كل اللغات', sort: 'الأحدث', priceAsc: 'السعر تصاعدياً', priceDesc: 'السعر تنازلياً', filter: 'تصفية', available: 'متوفر', unavailable: 'غير متوفر', results: 'كتاب', previous: 'السابق', next: 'التالي' },
-  en: { title: 'All books', intro: 'The Tekno Store catalogue, thoughtfully selected and available in Morocco.', search: 'Title or author', category: 'All categories', language: 'All languages', sort: 'Newest', priceAsc: 'Price: low to high', priceDesc: 'Price: high to low', filter: 'Filter', available: 'Available', unavailable: 'Unavailable', results: 'books', previous: 'Previous', next: 'Next' },
+  fr: { title: 'Tous les produits', intro: 'Le catalogue Tekno Store, choisi et disponible au Maroc.', search: 'Produit ou marque', category: 'Toutes les catégories', language: 'Toutes les langues', sort: 'Nouveautés', priceAsc: 'Prix croissant', priceDesc: 'Prix décroissant', filter: 'Filtrer', available: 'Disponible', unavailable: 'Indisponible', results: 'produits', previous: 'Précédent', next: 'Suivant' },
+  ar: { title: 'كل المنتجات', intro: 'كتالوج Tekno Store المختار والمتوفر في المغرب.', search: 'المنتج أو العلامة التجارية', category: 'كل التصنيفات', language: 'كل اللغات', sort: 'الأحدث', priceAsc: 'السعر تصاعدياً', priceDesc: 'السعر تنازلياً', filter: 'تصفية', available: 'متوفر', unavailable: 'غير متوفر', results: 'منتج', previous: 'السابق', next: 'التالي' },
+  en: { title: 'All products', intro: 'The Tekno Store catalogue, thoughtfully selected and available in Morocco.', search: 'Product or brand', category: 'All categories', language: 'All languages', sort: 'Newest', priceAsc: 'Price: low to high', priceDesc: 'Price: high to low', filter: 'Filter', available: 'Available', unavailable: 'Unavailable', results: 'products', previous: 'Previous', next: 'Next' },
 } as const
 
 export function generateStaticParams() { return locales.map((locale) => ({ locale })) }
@@ -19,10 +19,10 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
   const { locale } = await params
   if (!isLocale(locale)) return {}
   const content = locale === 'ar'
-    ? { title: 'كل الكتب', description: 'اكتشف مجموعة Tekno Store من الكتب العربية والفرنسية والإنجليزية المتوفرة في المغرب.' }
+    ? { title: 'كل المنتجات', description: 'اكتشف مجموعة Tekno Store من الهواتف والحواسيب والإكسسوارات المتوفرة في المغرب.' }
     : locale === 'en'
-      ? { title: 'All books', description: 'Explore Tekno Store’s curated catalogue of Arabic, French and English books available in Morocco.' }
-      : { title: 'Tous les livres', description: 'Découvrez le catalogue Tekno Store de livres français, arabes et anglais disponibles au Maroc.' }
+      ? { title: 'All products', description: 'Explore Tekno Store’s curated catalogue of phones, computers and accessories available in Morocco.' }
+      : { title: 'Tous les produits', description: 'Découvrez le catalogue Tekno Store de produits high-tech disponibles au Maroc.' }
   return { ...content, alternates: { canonical: `/${locale}/books`, languages: { fr: '/fr/books', ar: '/ar/books', en: '/en/books', 'x-default': '/fr/books' } } }
 }
 
@@ -37,8 +37,8 @@ export default async function BooksPage({ params, searchParams }: { params: Prom
   const ui = locale === 'ar'
     ? { refine: 'تصفية المجموعة', clear: 'مسح الفلاتر', active: 'الفلاتر النشطة', noResults: 'لم نجد كتاباً بهذه المعايير.', noResultsText: 'جرّب تغيير البحث أو إزالة أحد الفلاتر.', searchLabel: 'البحث', categoryLabel: 'التصنيف', languageLabel: 'اللغة', sortLabel: 'الترتيب' }
     : locale === 'en'
-      ? { refine: 'Refine the collection', clear: 'Clear filters', active: 'Active filters', noResults: 'No books match these criteria.', noResultsText: 'Try another search or remove one of the filters.', searchLabel: 'Search', categoryLabel: 'Category', languageLabel: 'Language', sortLabel: 'Sort order' }
-      : { refine: 'Affiner la collection', clear: 'Effacer les filtres', active: 'Filtres actifs', noResults: 'Aucun livre ne correspond à ces critères.', noResultsText: 'Essayez une autre recherche ou retirez l’un des filtres.', searchLabel: 'Recherche', categoryLabel: 'Catégorie', languageLabel: 'Langue', sortLabel: 'Ordre de tri' }
+      ? { refine: 'Refine the collection', clear: 'Clear filters', active: 'Active filters', noResults: 'No products match these criteria.', noResultsText: 'Try another search or remove one of the filters.', searchLabel: 'Search', categoryLabel: 'Category', languageLabel: 'Language', sortLabel: 'Sort order' }
+      : { refine: 'Affiner la collection', clear: 'Effacer les filtres', active: 'Filtres actifs', noResults: 'Aucun produit ne correspond à ces critères.', noResultsText: 'Essayez une autre recherche ou retirez l’un des filtres.', searchLabel: 'Recherche', categoryLabel: 'Catégorie', languageLabel: 'Langue', sortLabel: 'Ordre de tri' }
   const activeFilterEntries = Object.entries(filters).filter(([key, value]) => key !== 'page' && Boolean(value)) as Array<[string, string]>
   const pageHref = (page: number) => { const query = new URLSearchParams(); Object.entries(filters).forEach(([key, value]) => { if (value && key !== 'page') query.set(key, value) }); query.set('page', String(page)); return `/${locale}/books?${query}` }
 

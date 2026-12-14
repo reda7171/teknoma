@@ -49,13 +49,13 @@ export default function AddManualBookReadingList() {
             })
 
             if (result.success) {
-                showNotification(result.message || 'Livre ajouté à votre liste !', 'success')
+                showNotification(result.message || 'Produit ajouté à votre liste !', 'success')
                 setIsOpen(false)
                 setFormData({ title: '', author: '', totalPages: 200, status: ReadingStatus.TO_READ, cover: '' })
                 router.refresh()
             } else {
                 if (result.error === 'Vous devez être connecté') {
-                    showNotification("Veuillez vous connecter pour ajouter un livre", 'error')
+                    showNotification("Veuillez vous connecter pour ajouter un produit", 'error')
                 } else {
                     showNotification(result.error || 'Une erreur est survenue', 'error')
                 }
@@ -78,7 +78,7 @@ export default function AddManualBookReadingList() {
                             className="flex items-center justify-center gap-2 bg-[#f39c12]/10 text-[#f39c12] px-6 py-3 rounded-xl font-bold hover:bg-[#f39c12]/20 transition-all active:scale-95 shadow-lg shadow-[#f39c12]/5"
                         >
                             <Search className="w-5 h-5" />
-                            Rechercher un livre
+                            Rechercher un produit
                         </button>
                         <button
                             onClick={() => setIsOpen(true)}

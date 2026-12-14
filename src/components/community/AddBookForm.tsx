@@ -92,7 +92,7 @@ export default function AddBookForm({ isEligible = true }: { isEligible?: boolea
 
             <div className="text-center mb-10">
                 <h1 className="text-3xl font-black text-black tracking-tighter mb-2">{t('FormTitle')}</h1>
-                <p className="text-gray-500 font-medium mb-6">Gagnez du temps en recherchant votre livre :</p>
+                <p className="text-gray-500 font-medium mb-6">Gagnez du temps en recherchant votre produit :</p>
                 
                 <button
                     type="button"

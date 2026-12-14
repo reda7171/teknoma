@@ -59,9 +59,9 @@ export async function GET() {
         let xml = `<?xml version="1.0" encoding="UTF-8"?>\n`
         xml += `<rss xmlns:g="http://base.google.com/ns/1.0" version="2.0">\n`
         xml += `  <channel>\n`
-        xml += `    <title>Tekno Store - Packs de Livres (Google Shopping)</title>\n`
+        xml += `    <title>Tekno Store - Packs high-tech (Google Shopping)</title>\n`
         xml += `    <link>${baseUrl}/packs</link>\n`
-        xml += `    <description>Catalogue officiel des packs et coffrets de livres Tekno Store avec paiement à la livraison partout au Maroc.</description>\n`
+        xml += `    <description>Catalogue officiel des packs et coffrets high-tech Tekno Store avec paiement à la livraison partout au Maroc.</description>\n`
 
         for (const pack of packs) {
             if (!pack.name.trim()) continue
@@ -72,9 +72,9 @@ export async function GET() {
                 .map(pb => `${pb.book.title} (${pb.book.author || 'Tekno Store'})`)
                 .join(', ')
 
-            const title = `Pack ${pack.name} (${pack.books.length} Livres)`
+            const title = `Pack ${pack.name} (${pack.books.length} produits)`
             const rawDescription = pack.description ||
-                `Pack promotionnel exclusif de ${pack.books.length} livres sélectionnés par Tekno Store : ${bookListText}. Paiement Cash on Delivery (COD) et livraison rapide partout au Maroc.`
+                `Pack promotionnel exclusif de ${pack.books.length} produits sélectionnés par Tekno Store : ${bookListText}. Paiement Cash on Delivery (COD) et livraison rapide partout au Maroc.`
 
             const totalOriginalPrice = Math.round(
                 pack.originalPrice || pack.books.reduce((acc, pb) => acc + (pb.book?.price || 0), 0)
@@ -122,12 +122,12 @@ export async function GET() {
             xml += `      <g:brand>Tekno Store</g:brand>\n`
             xml += `      <g:identifier_exists>no</g:identifier_exists>\n`
             xml += `      <g:is_bundle>yes</g:is_bundle>\n`
-            xml += `      <g:google_product_category>784</g:google_product_category>\n` // Media > Books
-            xml += `      <g:product_type>Livres &gt; Packs de livres</g:product_type>\n`
+
+            xml += `      <g:product_type>Électronique &gt; Packs</g:product_type>\n`
 
             // Labels personnalisés pour les campagnes Google Ads / Shopping
             xml += `      <g:custom_label_0>Pack</g:custom_label_0>\n`
-            xml += `      <g:custom_label_1>${pack.books.length} livres</g:custom_label_1>\n`
+            xml += `      <g:custom_label_1>${pack.books.length} produits</g:custom_label_1>\n`
             xml += `      <g:custom_label_2>${hasDiscount ? 'Promo' : 'Standard'}</g:custom_label_2>\n`
             xml += `      <g:custom_label_3>${isFreeShipping ? 'Livraison Gratuite' : 'Livraison 35 DH'}</g:custom_label_3>\n`
 

@@ -422,7 +422,7 @@ export default function CatalogImageModal({ isOpen, onClose, onSelect }: Catalog
                             </div>
 
                             <div>
-                                <label className="text-[10px] uppercase text-gray-400 font-black tracking-widest block mb-3">Livres par image</label>
+                                <label className="text-[10px] uppercase text-gray-400 font-black tracking-widest block mb-3">Produits par image</label>
                                 <div className="grid grid-cols-4 gap-2">
                                     {(config.format === 'post' ? [2, 4, 6, 9] : [12, 24, 48, 96]).map(num => (
                                         <button

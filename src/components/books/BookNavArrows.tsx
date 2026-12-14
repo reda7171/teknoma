@@ -68,7 +68,7 @@ export default function BookNavArrows({
     }
 
     return (
-        <aside aria-label="Navigation livres même catégorie" className="pointer-events-none">
+        <aside aria-label="Produits de la même catégorie" className="pointer-events-none">
             {/* Bouton GAUCHE */}
             {leftBook ? (
                 <Link

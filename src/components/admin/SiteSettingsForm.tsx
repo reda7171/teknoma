@@ -109,6 +109,40 @@ export default function SiteSettingsForm({ initialSettings }: SettingsFormProps)
 
     return (
         <form onSubmit={handleSubmit} className="space-y-8">
+            <section className="space-y-4 rounded-2xl border border-gray-100 bg-white p-6 text-gray-900">
+                <h2 className="text-lg font-bold">Pop-up panier · Offre de 10 %</h2>
+                <label className="flex items-center gap-2">
+                    <input type="checkbox" checked={settings.cart_popup_enabled !== 'false'}
+                        onChange={e => handleChange('cart_popup_enabled', String(e.target.checked))} />
+                    Afficher après un ajout au panier
+                </label>
+                <div className="grid gap-4 sm:grid-cols-2">
+                    {([
+                        ['cart_popup_delay', 'Délai avant affichage (secondes)', 3, 300],
+                        ['cart_popup_days', 'Masquer après fermeture (jours)', 7, 365],
+                    ] as const).map(([key, label, fallback, max]) => (
+                        <label key={key} className="text-sm">{label}
+                            <input className="mt-1 w-full rounded-lg border p-2" type="number" min={0} max={max}
+                                value={settings[key] ?? fallback} placeholder={String(fallback)}
+                                onChange={e => handleChange(key, e.target.value)} />
+                        </label>
+                    ))}
+                </div>
+                <p className="text-sm text-gray-600">Les champs vides reprennent les textes par défaut. Le coupon TEKNO10 reste à 10 %.</p>
+                {Object.entries({ fr: 'Français', ar: 'Arabe', en: 'Anglais' }).map(([locale, language]) => (
+                    <details key={locale} className="rounded-xl border p-4" open={locale === 'fr'}>
+                        <summary className="cursor-pointer font-medium">{language}</summary>
+                        {Object.entries({ title: 'Titre', subtitle: 'Description', button: 'Bouton' }).map(([field, label]) => {
+                            const key = `cart_popup_${field}_${locale}`
+                            return <label key={key} className="mt-3 block text-sm">{label}
+                                <textarea rows={field === 'subtitle' ? 3 : 1} dir={locale === 'ar' ? 'rtl' : 'ltr'}
+                                    className="mt-1 block w-full rounded-lg border p-2"
+                                    value={settings[key] ?? ''} onChange={e => handleChange(key, e.target.value)} />
+                            </label>
+                        })}
+                    </details>
+                ))}
+            </section>
             {/* Apparence / Logo */}
             <div className="bg-white rounded-2xl border border-gray-100 p-8">
                 <h2 className="text-2xl font-black text-black mb-6 flex items-center gap-3">

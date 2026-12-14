@@ -64,7 +64,7 @@ export default function AffiliatesTable({ affiliates }: { affiliates: any[] }) {
                                 <td className="px-10 py-6 whitespace-nowrap text-center">
                                     <div className="flex flex-col gap-1">
                                         <span className="text-black font-black text-[11px] uppercase tracking-tighter">{affiliate.usageCount || 0} CMD</span>
-                                        <span className="text-[9px] text-gray-400 font-black uppercase tracking-widest">{affiliate.totalItemsCount || 0} LIVRES</span>
+                                        <span className="text-[9px] text-gray-400 font-black uppercase tracking-widest">{affiliate.totalItemsCount || 0} PRODUITS</span>
                                     </div>
                                 </td>
                                 <td className="px-10 py-6 whitespace-nowrap text-center">

@@ -60,7 +60,7 @@ export default async function PacksPage() {
                     </p>
                 </div>
                 <div className="bg-white rounded-lg border border-gray-200 p-4">
-                    <p className="text-sm font-medium text-gray-600">Livres Dispos</p>
+                    <p className="text-sm font-medium text-gray-600">Produits Dispos</p>
                     <p className="mt-2 text-2xl font-bold text-blue-600">{books.length}</p>
                 </div>
             </div>

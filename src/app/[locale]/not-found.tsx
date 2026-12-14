@@ -8,7 +8,7 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Page Introuvable | Tekno Store',
-  description: 'La page demandée est introuvable sur la librairie en ligne tekno.ma.',
+  description: 'La page demandée est introuvable sur la boutique en ligne tekno.ma.',
   robots: {
     index: false,
     follow: false,
@@ -54,7 +54,7 @@ export default async function NotFound() {
               className="w-full sm:w-auto flex items-center justify-center gap-3 px-8 py-4 bg-white border-2 border-gray-200 text-black font-black text-sm uppercase tracking-widest rounded-full hover:border-black transition-all shadow-sm hover:-translate-y-1"
             >
               <BookOpen className="w-5 h-5" />
-              <span>Voir les livres</span>
+              <span>Voir les produits</span>
             </Link>
           </div>
         </div>

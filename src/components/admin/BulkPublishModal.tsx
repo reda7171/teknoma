@@ -164,7 +164,7 @@ export default function BulkPublishModal({ books, isOpen, onClose }: BulkPublish
         if (showJumia) {
             text += `🛒 Commander sur Jumia :\n${jumiaUrl}\n\n`
         }
-        text += `💰 Prix : ${price} DH (au lieu de ${oldPrice} DH)\n🚚 Paiement à la livraison + Livraison rapide partout au Maroc !\n\n#tekno #livre #lecture #maroc`
+        text += `💰 Prix : ${price} DH (au lieu de ${oldPrice} DH)\n🚚 Paiement à la livraison + Livraison rapide partout au Maroc !\n\n#tekno #electronique #hightech #maroc`
         return text
     }
 
@@ -369,7 +369,7 @@ export default function BulkPublishModal({ books, isOpen, onClose }: BulkPublish
                 <div className="flex items-center justify-between px-4 sm:px-8 py-3.5 sm:py-5 border-b border-gray-100 flex-shrink-0">
                     <div>
                         <h2 className="text-lg sm:text-xl font-black text-gray-900">Publication en boucle</h2>
-                        <p className="text-xs sm:text-sm text-gray-500 mt-0.5">{books.length} livre(s) selectione(s)</p>
+                        <p className="text-xs sm:text-sm text-gray-500 mt-0.5">{books.length} produit(s) sélectionné(s)</p>
                     </div>
                     <button
                         onClick={() => { handleStop(); onClose() }}
@@ -383,7 +383,7 @@ export default function BulkPublishModal({ books, isOpen, onClose }: BulkPublish
                 {!isRunning && statuses.length === 0 && (
                     <div className="px-4 sm:px-8 py-2.5 border-b border-gray-100 flex-shrink-0">
                         <div className="flex items-center">
-                            {([{ n: 1, label: 'Config' }, { n: 2, label: 'Livres' }, { n: 3, label: 'Lancement' }] as const).map(({ n, label }, i) => (
+                            {([{ n: 1, label: 'Config' }, { n: 2, label: 'Produits' }, { n: 3, label: 'Lancement' }] as const).map(({ n, label }, i) => (
                                 <div key={n} className="flex items-center flex-1">
                                     <button
                                         onClick={() => setCurrentStep(n)}
@@ -450,7 +450,7 @@ export default function BulkPublishModal({ books, isOpen, onClose }: BulkPublish
                             <div>
                                 <div className="flex items-center justify-between mb-1.5 sm:mb-2">
                                     <label className="block text-[10px] sm:text-xs font-black text-gray-500 uppercase tracking-widest">Domaine par defaut</label>
-                                    <span className="text-[9px] sm:text-[10px] text-gray-400 font-bold">Modifiable par livre etape 2</span>
+                                    <span className="text-[9px] sm:text-[10px] text-gray-400 font-bold">Modifiable par produit etape 2</span>
                                 </div>
                                 <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
                                     {(['tekno.ma', 'tekno.ma', 'jumia.ma'] as const).map(d => (
@@ -670,7 +670,7 @@ export default function BulkPublishModal({ books, isOpen, onClose }: BulkPublish
                         <div className="px-4 sm:px-8 py-4 sm:py-6 space-y-4 max-w-2xl mx-auto">
                             <p className="text-xs font-black text-gray-500 uppercase tracking-widest">Recapitulatif</p>
                             <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                <div className="bg-gray-50 rounded-xl p-3 border border-gray-100"><p className="text-[10px] text-gray-400 font-bold uppercase">Livres</p><p className="text-xl font-black text-gray-900 mt-1">{books.length}</p></div>
+                                <div className="bg-gray-50 rounded-xl p-3 border border-gray-100"><p className="text-[10px] text-gray-400 font-bold uppercase">Produits</p><p className="text-xl font-black text-gray-900 mt-1">{books.length}</p></div>
                                 <div className="bg-gray-50 rounded-xl p-3 border border-gray-100"><p className="text-[10px] text-gray-400 font-bold uppercase">Plateforme</p><p className="text-sm font-black text-gray-900 mt-1 truncate">{platform === 'all' ? 'Toutes' : platform === 'both' ? 'FB + Insta' : platform}</p></div>
                                 <div className="bg-gray-50 rounded-xl p-3 border border-gray-100"><p className="text-[10px] text-gray-400 font-bold uppercase">Format</p><p className="text-sm font-black text-gray-900 mt-1">{format === 'post' ? 'Post' : format === 'story' ? 'Story' : format === 'video' ? 'Video' : 'Court'}</p></div>
                                 <div className="bg-gray-50 rounded-xl p-3 border border-gray-100"><p className="text-[10px] text-gray-400 font-bold uppercase">Planification</p><p className="text-sm font-black text-gray-900 mt-1">{publishingMode === 'scheduled' ? `${intervalMinutes} min` : 'Immédiate'}</p></div>

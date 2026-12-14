@@ -217,7 +217,7 @@ export default function BookDescriptionModal({ isOpen, onClose, book, format = '
     }
 
     const handleQuickPublish = async () => {
-        if (!book?.id || !posterRef.current) return alert('Erreur: ID du livre ou référence poster manquante')
+        if (!book?.id || !posterRef.current) return alert('Erreur: ID du produit ou référence poster manquante')
         setIsPublishing(true)
         try {
             // 1. Capturer l'image de la description

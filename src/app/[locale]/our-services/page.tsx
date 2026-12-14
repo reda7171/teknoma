@@ -101,7 +101,7 @@ export default async function OurServicesPage({ params: { locale } }: { params: 
                         </p>
                         <div className="pt-4">
                             <Link href={`/${locale}/books`} className="inline-flex items-center justify-center px-8 py-4 bg-pixio-yellow text-black font-black uppercase tracking-widest text-sm rounded-full shadow-lg hover:bg-white transition-all hover:-translate-y-1">
-                                {locale === 'ar' ? 'تصفح الكتب' : locale === 'fr' ? 'Parcourir les livres' : 'Browse Books'}
+                                {locale === 'ar' ? 'تصفح المنتجات' : locale === 'fr' ? 'Parcourir les produits' : 'Browse products'}
                             </Link>
                         </div>
                     </div>

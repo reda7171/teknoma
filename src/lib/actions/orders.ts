@@ -1,6 +1,8 @@
 'use server'
 
 import { prisma } from '@/lib/prisma'
+import { checkoutFields, visibleValues } from '@/lib/checkout-fields'
+import { getCheckoutFields } from '@/lib/get-checkout-fields'
 import { cookies, headers } from 'next/headers'
 import { getCommunityUser } from './community-auth'
 import { verifyAdmin, isAuthenticated } from './auth'
@@ -14,12 +16,12 @@ import { resolveStorefrontChannel } from '@/lib/sales-channel'
 import type { SalesChannel } from '@prisma/client'
 
 const OrderSchema = z.object({
-    fullName: z.string().min(1, 'Nom complet requis').max(100),
-    email: z.string().optional().default(''),
-    phone: z.string().min(8, 'Téléphone invalide').max(20),
-    address: z.string().min(5, 'Adresse trop courte').max(500),
-    city: z.string().min(1, 'Ville requise').max(100),
-    comment: z.string().max(1000).optional(),
+    fullName: z.string().trim().max(100).default(''),
+    email: z.string().trim().email('Email invalide').or(z.literal('')).default(''),
+    phone: z.string().trim().min(8, 'Téléphone invalide').max(20).or(z.literal('')).default(''),
+    address: z.string().trim().max(500).default(''),
+    city: z.string().trim().max(100).default(''),
+    comment: z.string().trim().max(1000).optional(),
     items: z.array(z.object({
         productId: z.string().uuid(),
         quantity: z.number().int().positive('La quantité doit être supérieure à 0').max(100),
@@ -116,7 +118,13 @@ export async function createOrder(input: z.infer<typeof OrderSchema>, salesChann
         const salesChannel = salesChannelOverride || resolveStorefrontChannel(requestHeaders)
 
         // OWASP A03: Injection / Validation
-        const data = OrderSchema.parse(input)
+        const fields = await getCheckoutFields()
+        const data = OrderSchema.parse(visibleValues(input, fields))
+        for (const [field, , label] of checkoutFields) {
+            if (fields[field].required && !sanitizeInput(data[field] || '').trim()) {
+                return { success: false, error: `Champ obligatoire : ${label}` }
+            }
+        }
 
         // Check for replaced books and append to comment
         let appendedComment = data.comment ? sanitizeInput(data.comment) : ''
@@ -257,7 +265,7 @@ export async function createOrder(input: z.infer<typeof OrderSchema>, salesChann
 
             // Gestion automatique des emails pour Google Avis
             let finalEmail = sanitizedData.email;
-            if (googleEmailsSetting && googleEmailsSetting.value) {
+            if (!finalEmail && !fields.email.show && googleEmailsSetting?.value) {
                 try {
                     const emailsList = JSON.parse(googleEmailsSetting.value);
                     const unusedIndex = emailsList.findIndex((e: any) => !e.used);

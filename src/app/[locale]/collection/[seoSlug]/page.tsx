@@ -12,23 +12,11 @@ import { getSchemaAvailability } from '@/lib/product-availability'
 import { getSeoCategoryPage } from '@/lib/actions/seo-categories'
 import { getTranslations } from 'next-intl/server'
 
-// Map de keywords SEO par slug pour enrichir le ciblage
+// Les mots-clés de chaque collection sont définis dans sa fiche SEO.
 const slugKeywordsMap: Record<string, string[]> = {
-  'romans-arabes': ['روايات عربية', 'روايات عربية مشهورة', 'كتب روايات عربية', 'شراء روايات المغرب', 'روايات عربية 2024'],
-  'romans-romantiques': ['روايات رومانسية', 'كتاب قواعد العشق الأربعون', 'أفضل الروايات الرومانسية', 'روايات حب', 'روايات رومانسية عربية'],
-  'romans-thriller-suspense': ['روايات تشويق', 'روايات بوليسية', 'أفضل روايات الإثارة', 'روايات غموض', 'ثم لم يبق أحد'],
-  'livres-developpement-personnel': ['كتب تطوير الذات', 'كتب الثقة بالنفس', 'كتاب العادات الذرية', 'كتب النجاح', 'كتاب معجزة الصباح'],
-  'livres-business-investissement': ['كتب المال والأعمال', 'كتاب الأب الغني والأب الفقير', 'كتاب سيكولوجية المال', 'كتب الاستثمار', 'كتب ريادة الأعمال'],
-  'romans-marocains': ['روايات مغربية', 'أحسن روايات مغربية', 'روايات كتاب مغاربة', 'أدب مغربي', 'روايات مغربية 2024'],
-  'idees-cadeaux-livres': ['كتب هدية', 'أفضل كتاب للهدية', 'هدايا ثقافية المغرب', 'كتب كهدية', 'هدية كتاب مغرب'],
-  'livres-pas-chers': ['كتب رخيصة', 'كتوبا رخاص', 'شراء كتب بأسعار مناسبة', 'كتب بثمن معقول', 'مكتبة رخيصة المغرب'],
-  'self-help-books': ['self help books morocco', 'personal development books', 'best self help books', 'motivational books morocco'],
-  'romantic-novels': ['romantic novels morocco', 'best romance books', 'love story books', 'romantic arabic novels'],
-  'livre-maroc': ['livre maroc', 'acheter livre maroc', 'librairie maroc', 'livre en ligne maroc', 'meilleure librairie maroc'],
-  'librairie-en-ligne-maroc': ['librairie en ligne maroc', 'acheter livre en ligne', 'commande livre maroc', 'livraison livre maroc'],
-  'teknot-arabia': ['روايات عربية', 'كتب عربية', 'مكتبة عربية أونلاين', 'شراء روايات', 'أفضل الكتب العربية'],
-  'kotob-tatwir-adat': ['كتب تطوير الذات', 'كتاب العادات الذرية', 'كتاب فن اللامبالاة', 'كتب الإنتاجية', 'كتاب معجزة الصباح'],
-  'kotob-mal-istithmar': ['كتب المال', 'كتاب سيكولوجية المال', 'كتاب الأب الغني', 'كتب الاستثمار', 'كتب الأعمال'],
+  'smartphones-maroc': ['téléphones mobiles', 'smartphones Maroc'],
+  'ordinateurs-portables-maroc': ['ordinateurs portables', 'informatique Maroc'],
+  'accessoires-mobiles-maroc': ['accessoires pour smartphones', 'chargeurs et câbles'],
 }
 
 export async function generateMetadata({ params }: { params: Promise<{ seoSlug: string, locale: string }> }): Promise<Metadata> {
@@ -59,7 +47,7 @@ export async function generateMetadata({ params }: { params: Promise<{ seoSlug: 
     description: data.description,
     keywords: [
       ...new Set(keywordTerms),
-      'maroc', 'livraison', 'paiement à la livraison', 'tekno store', 'librairie maroc'
+      'maroc', 'livraison', 'paiement à la livraison', 'tekno store', 'high-tech maroc'
     ],
     robots: data.isActive
       ? { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large' } }
@@ -204,15 +192,15 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ seo
     } else {
       faqList = [
         {
-          q: `Comment commander des livres ${data.title} sur Tekno Store ?`,
-          a: "Sélectionnez vos livres préférés ou packs, ajoutez-les au panier et validez votre commande en renseignant votre numéro de téléphone et adresse. Le paiement s'effectue en espèces à la livraison (Cash on Delivery) après réception de votre colis."
+          q: `Comment commander des produits ${data.title} sur Tekno Store ?`,
+          a: "Sélectionnez vos produits préférés ou packs, ajoutez-les au panier et validez votre commande en renseignant votre numéro de téléphone et adresse. Le paiement s'effectue en espèces à la livraison (Cash on Delivery) après réception de votre colis."
         },
         {
           q: "Quels sont les délais de livraison au Maroc ?",
           a: "Nous livrons partout au Maroc sous 24 à 48 heures ouvrables dans toutes les villes (Casablanca, Rabat, Marrakech, Fès, Tanger, Agadir, etc.) via des transporteurs partenaires réactifs."
         },
         {
-          q: "Les livres sont-ils neufs et authentiques ?",
+          q: "Les produits sont-ils neufs et authentiques ?",
           a: "Oui, l'ensemble de notre catalogue se compose exclusivement d'éditions neuves, d'origine et soigneusement emballées pour préserver l'état parfait de chaque ouvrage."
         },
         {
@@ -228,8 +216,8 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ seo
           a: "Vous bénéficiez de la garantie Tekno Store 'Satisfait ou remboursé sous 7 jours'. En cas de défaut de fabrication ou de dommage durant le transport, nous échangeons l'ouvrage ou vous remboursons sans tracas."
         },
         {
-          q: "Proposez-vous des packs et des réductions sur plusieurs livres ?",
-          a: "Oui ! Nous concevons régulièrement des packs thématiques exclusifs (packs de 2, 3 ou 4 livres) à prix réduits pour vous faire réaliser de réelles économies tout en enrichissant vos lectures."
+          q: "Proposez-vous des packs et des réductions sur plusieurs produits ?",
+          a: "Consultez nos packs pour découvrir les offres disponibles sur les produits vendus ensemble."
         },
         {
           q: "Comment suivre ma commande ou contacter le service client ?",
@@ -457,7 +445,7 @@ export default async function SeoLandingPage({ params }: { params: Promise<{ seo
         <div className="mb-16">
           <h2 className="text-3xl font-black text-center mb-8">{t('SelectionOfTheWeek')}</h2>
           <p className="-mt-5 mb-8 text-center text-sm font-medium text-gray-500">
-            {locale === 'ar' ? `${popularBooks.length} كتاباً في هذه المجموعة` : locale === 'en' ? `${popularBooks.length} books in this collection` : `${popularBooks.length} livres dans cette collection`}
+            {locale === 'ar' ? `${popularBooks.length} منتجاً في هذه المجموعة` : locale === 'en' ? `${popularBooks.length} products in this collection` : `${popularBooks.length} produits dans cette collection`}
           </p>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6">
             {popularBooks.map((book: any) => (

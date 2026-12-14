@@ -127,7 +127,7 @@ export default function PushCampaignsPage() {
                             <textarea
                                 value={form.body}
                                 onChange={e => setForm(p => ({ ...p, body: e.target.value }))}
-                                placeholder="Ex: Découvrez nos livres en promotion, livraison rapide partout au Maroc."
+                                placeholder="Ex: Découvrez nos produits en promotion, livraison rapide partout au Maroc."
                                 maxLength={200}
                                 required
                                 rows={3}

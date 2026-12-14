@@ -194,7 +194,7 @@ export default function WishlistContent({ isAuthenticated = false }: WishlistCon
                                     </div>
                                     <div className="absolute bottom-6 left-6 z-20">
                                         <div className="px-5 py-2.5 bg-black/80 backdrop-blur-md text-white text-[9px] font-black rounded-full uppercase tracking-widest">
-                                            {item.type === 'BOOK' ? 'Livre' : 'Pack'}
+                                            {item.type === 'BOOK' ? 'Produit' : 'Pack'}
                                         </div>
                                     </div>
                                 </div>

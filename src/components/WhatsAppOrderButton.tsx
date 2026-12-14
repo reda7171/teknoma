@@ -27,17 +27,17 @@ export default function WhatsAppOrderButton({ title, price, phone, type = 'book'
         fr: {
             pack: `Bonjour, je veux ce pack : "${title}"${replacedInfo} ... combien le prix avec la livraison ?`,
             accessory: `Bonjour, je veux cet accessoire : "${title}" ... combien le prix avec la livraison ?`,
-            book: `Bonjour, je veux ce livre : "${title}" ... combien le prix avec la livraison ?`
+            book: `Bonjour, je voudrais ce produit : "${title}" ... combien le prix avec la livraison ?`
         },
         ar: {
             pack: `Salam, brit had lpack : "${title}"${replacedInfo} ... chhal taman m3a tawssil ?`,
             accessory: `Salam, brit had l'accessoire : "${title}" ... chhal taman m3a tawssil ?`,
-            book: `Salam, brit had lktab : "${title}" ... chhal taman m3a tawssil ?`
+            book: `Salam, brit had produit : "${title}" ... chhal taman m3a tawssil ?`
         },
         en: {
             pack: `Hello, I want this pack: "${title}"${replacedInfo} ... how much is the price with delivery?`,
             accessory: `Hello, I want this accessory: "${title}" ... how much is the price with delivery?`,
-            book: `Hello, I want this book: "${title}" ... how much is the price with delivery?`
+            book: `Hello, I want this product: "${title}" ... how much is the price with delivery?`
         }
     }
 

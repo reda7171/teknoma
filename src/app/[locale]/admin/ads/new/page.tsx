@@ -12,7 +12,7 @@ const PLACEMENT_OPTIONS: { value: AdPlacement; label: string }[] = [
     { value: 'HOMEPAGE_BOTTOM', label: 'Page d\'accueil - Bas' },
     { value: 'SIDEBAR', label: 'Barre latérale' },
     { value: 'BETWEEN_PRODUCTS', label: 'Entre les produits' },
-    { value: 'BOOK_PAGE', label: 'Page livre' },
+    { value: 'BOOK_PAGE', label: 'Page produit' },
     { value: 'CHECKOUT', label: 'Checkout' },
     { value: 'FOOTER', label: 'Footer' },
 ]
@@ -103,7 +103,7 @@ export default function NewAdPage() {
                         value={formData.title}
                         onChange={(e) => setFormData({ ...formData, title: e.target.value })}
                         className="w-full px-4 py-3 border border-gray-200 rounded-xl focus:outline-none focus:border-black"
-                        placeholder="Ex: Promotion spéciale livres"
+                        placeholder="Ex: Promotion spéciale produits"
                     />
                 </div>
 

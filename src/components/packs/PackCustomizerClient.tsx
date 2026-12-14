@@ -62,7 +62,6 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
     const [replacedBooks, setReplacedBooks] = useState<Record<string, { id: string, title: string }>>({})
     const [replacementModalOpen, setReplacementModalOpen] = useState(false)
     const [selectedBookForReplacement, setSelectedBookForReplacement] = useState<string | null>(null)
-    const [addUpsell, setAddUpsell] = useState(false)
     const [timeLeft, setTimeLeft] = useState({ hours: 48, minutes: 0, seconds: 0 })
     const [isAdding, setIsAdding] = useState(false)
 
@@ -112,18 +111,6 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
                 replacedBooks: Object.keys(replacedBooks).length > 0 ? replacedBooks : undefined,
             });
 
-            // 2. Si upsell coché, ajouter le livre upsell
-            if (addUpsell) {
-                addItem({
-                    type: 'BOOK',
-                    id: '88a0b2df-d1a9-4592-897d-a99ad4fb1576',
-                    title: 'فاتتني صلاة',
-                    price: 25,
-                    image: '/uploads/books/فاتتني-صلاة.jpg',
-                    shippingFees: 0,
-                });
-            }
-
             // Fire Confetti
             const confetti = (await import('canvas-confetti')).default;
             confetti({
@@ -137,7 +124,7 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
             fbPixelEvents.addToCart({
                 id: pack.id,
                 title: packTitle,
-                price: pack.price + (addUpsell ? 25 : 0),
+                price: pack.price,
                 quantity: 1
             });
 
@@ -151,7 +138,7 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
             const currentTotal = items.reduce((sum, item) => sum + (item.price * item.quantity), 0)
             const itemsText = items.map(i => `${i.quantity}x ${i.title}`).join(', ')
             
-            notifyAddToCart(packTitle, pack.price + (addUpsell ? 25 : 0), 'PACK', currentSessionId, currentTotal, itemsText, discount).catch(console.error)
+            notifyAddToCart(packTitle, pack.price, 'PACK', currentSessionId, currentTotal, itemsText, discount).catch(console.error)
 
             showNotification(tCommon('AddedToCartSuccess'), 'success')
             
@@ -168,17 +155,14 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
     const handleWhatsApp = () => {
         if (!whatsappPhone || hasMissingBooks) return;
         let text = `Bonjour, je souhaite commander le pack : ${packTitle}\n`
-        text += `Prix : ${pack.price + (addUpsell ? 25 : 0)} MAD\n`
-        if (addUpsell) {
-            text += `+ Inclus : فاتتني صلاة (25 MAD)\n`
-        }
+        text += `Prix : ${pack.price} MAD\n`
         if (Object.keys(replacedBooks).length > 0) {
-            text += `\nLivres modifiés :\n`
+            text += `\nProduits modifiés :\n`
             Object.values(replacedBooks).forEach(r => {
                 text += `- ${r.title}\n`
             })
         }
-        notifyWhatsAppOrderClick(packTitle, pack.price + (addUpsell ? 25 : 0), 'pack', text, whatsappPhone).catch(console.error)
+        notifyWhatsAppOrderClick(packTitle, pack.price, 'pack', text, whatsappPhone).catch(console.error)
         window.open(`https://wa.me/${whatsappPhone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(text)}`, '_blank')
     }
 
@@ -199,7 +183,7 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
                     )}
                     <div className="flex items-baseline gap-3">
                         <span className="text-7xl font-black text-black tracking-tighter leading-none">
-                            {parseFloat(String(priceData.displayPrice)) + (addUpsell ? 25 : 0)}
+                            {parseFloat(String(priceData.displayPrice))}
                         </span>
                         <span className="text-2xl text-gray-600 font-black uppercase tracking-widest">
                             {locale === 'ar' ? 'درهم' : 'MAD'}
@@ -222,28 +206,6 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
                     </div>
                 </div>
             )}
-
-            {/* POURQUOI CE PACK */}
-            <div className="bg-blue-50/50 rounded-[2rem] p-8 mb-8 border border-blue-100/50">
-                <h3 className="text-sm font-black uppercase tracking-widest rtl:tracking-normal text-blue-900 mb-6 flex items-center gap-3">
-                    <Sparkles className="w-4 h-4 text-blue-500" />
-                    {locale === 'ar' ? 'لماذا هذه الباقة؟' : 'Pourquoi ce pack ?'}
-                </h3>
-                <ul className="space-y-4">
-                    <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-                        <span className="text-blue-900 font-medium">{locale === 'ar' ? 'تساعدك على الخشوع وفهم الصلاة بعمق.' : 'Retrouver la concentration et le Khouchou3.'}</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-                        <span className="text-blue-900 font-medium">{locale === 'ar' ? 'تقربك من القرآن وتسهل تدبر معانيه.' : 'Comprendre le Coran facilement.'}</span>
-                    </li>
-                    <li className="flex items-start gap-3">
-                        <CheckCircle2 className="w-5 h-5 text-blue-500 shrink-0 mt-0.5" />
-                        <span className="text-blue-900 font-medium">{locale === 'ar' ? 'تزكية النفس وبناء عادات إيجابية يومية.' : 'Purifier son âme au quotidien.'}</span>
-                    </li>
-                </ul>
-            </div>
 
             {/* URGENCE / TIMER */}
             <div className="flex flex-col sm:flex-row gap-4 mb-8">
@@ -331,34 +293,12 @@ export default function PackCustomizerClient({ pack, whatsappPhone, priceData }:
                 </ul>
             </div>
 
-            {/* UPSELL ORDER BUMP */}
-            <div className={`p-6 rounded-[2rem] border-2 transition-all duration-300 cursor-pointer mb-12 ${addUpsell ? 'border-pixio-yellow bg-yellow-50' : 'border-gray-100 bg-white hover:border-gray-200 shadow-lg hover:shadow-xl'}`} onClick={() => setAddUpsell(!addUpsell)}>
-                <div className="flex items-start gap-4">
-                    <div className={`w-8 h-8 rounded-full border-2 flex items-center justify-center shrink-0 mt-1 transition-colors ${addUpsell ? 'border-pixio-yellow bg-pixio-yellow text-black' : 'border-gray-300 text-transparent'}`}>
-                        <Check className="w-5 h-5" />
-                    </div>
-                    <div>
-                        <div className="flex flex-wrap items-center gap-3 mb-2">
-                            <span className="bg-red-500 text-white text-[10px] font-black uppercase tracking-widest rtl:tracking-normal px-2 py-1 rounded">
-                                {locale === 'ar' ? 'عرض خاص حصري' : 'Offre spéciale'}
-                            </span>
-                        </div>
-                        <h4 className="text-lg font-black text-black mb-1 rtl:tracking-normal">
-                            {locale === 'ar' ? "إضافة 'فاتتني صلاة' بـ 25 درهم فقط" : "Ajouter 'فاتتني صلاة' pour 25 MAD"}
-                        </h4>
-                        <p className="text-sm text-gray-500 rtl:leading-relaxed">
-                            {locale === 'ar' ? 'الكتاب المثالي للمبتدئين في الصلاة. يضيف قيمة كبيرة لباقتك ولن تجده بهذا السعر بمفرده.' : 'Le livre idéal pour débuter la prière. Complète parfaitement ce pack !'}
-                        </p>
-                    </div>
-                </div>
-            </div>
-
             <div className="space-y-4">
                 {hasMissingBooks && (
                     <div className="p-4 bg-red-50 border border-red-100 rounded-2xl mb-4">
                         <p className="text-sm md:text-base text-red-600 font-bold flex items-center gap-2">
                             <AlertCircle className="w-4 h-4" />
-                            {t('PleaseReplaceOutOfStock') || 'Veuillez remplacer le(s) livre(s) en rupture de stock pour continuer.'}
+                            {t('PleaseReplaceOutOfStock') || 'Veuillez remplacer le(s) produit(s) en rupture de stock pour continuer.'}
                         </p>
                     </div>
                 )}

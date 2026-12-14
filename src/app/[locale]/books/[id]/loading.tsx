@@ -1,6 +1,6 @@
 export default function BookLoadingSkeleton() {
     return (
-        <div className="min-h-screen bg-pixio-cream" aria-busy="true" aria-label="Chargement du livre">
+        <div className="min-h-screen bg-pixio-cream" aria-busy="true" aria-label="Chargement du produit">
             {/* Header skeleton */}
             <div className="bg-white/80 backdrop-blur-md border-b border-gray-100 h-16 sm:h-20" />
 

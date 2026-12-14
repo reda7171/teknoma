@@ -90,7 +90,7 @@ export async function GET() {
         xml += `  <channel>\n`
         xml += `    <title>Tekno Store</title>\n`
         xml += `    <link>${baseUrl}</link>\n`
-        xml += `    <description>Tekno Store Bookstore - The best books available.</description>\n`
+        xml += `    <description>Tekno Store - Électronique et high-tech au Maroc.</description>\n`
 
         for (const book of books) {
             const merchantTitle = normalizeMerchantTitle(book.title, book.language)
@@ -152,8 +152,8 @@ export async function GET() {
             const allInStock = pack.active && pack.books.length > 0 && pack.books.every(pb => isProductInStock(pb.book))
             const availability = allInStock ? 'in_stock' : 'out_of_stock'
             const condition = 'new'
-            const title = `Pack ${pack.name} (${pack.books.length} Livres)`
-            const description = pack.description || `Pack de livres contenant ${pack.books.length} livres: ${pack.books.map(b => b.book.title).join(', ')}`
+            const title = `Pack ${pack.name} (${pack.books.length} produits)`
+            const description = pack.description || `Pack contenant ${pack.books.length} produits : ${pack.books.map(b => b.book.title).join(', ')}`
 
             const totalOriginalPrice = Math.round(
                 pack.originalPrice || pack.books.reduce((acc, pb) => acc + (pb.book?.price || 0), 0)
@@ -186,8 +186,8 @@ export async function GET() {
             xml += `      <g:brand>Tekno Store</g:brand>\n`
             xml += `      <g:identifier_exists>no</g:identifier_exists>\n`
             xml += `      <g:is_bundle>yes</g:is_bundle>\n`
-            xml += `      <g:google_product_category>784</g:google_product_category>\n`
-            xml += `      <g:product_type>Livres &gt; Packs de livres</g:product_type>\n`
+
+            xml += `      <g:product_type>Électronique &gt; Packs</g:product_type>\n`
             xml += `      <g:shipping>\n`
             xml += `        <g:country>MA</g:country>\n`
             xml += `        <g:service>Livraison Express COD Maroc (24-48h)</g:service>\n`

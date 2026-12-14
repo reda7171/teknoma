@@ -259,7 +259,7 @@ export default function CartDrawer({ isOpen, onClose, is3For4Active = false }: C
                                                 </div>
                                                 {item.replacedBooks && Object.keys(item.replacedBooks).length > 0 && (
                                                     <div className="mt-2 p-2 bg-gray-50 rounded-lg border border-gray-100">
-                                                        <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-1">Livres remplacés :</p>
+                                                        <p className="text-[10px] text-gray-500 font-bold uppercase tracking-widest mb-1">Produits remplacés :</p>
                                                         <ul className="space-y-1">
                                                             {Object.values(item.replacedBooks).map((rb) => (
                                                                 <li key={rb.id} className="text-[10px] text-black font-black flex items-center gap-2">
@@ -318,7 +318,7 @@ export default function CartDrawer({ isOpen, onClose, is3For4Active = false }: C
                             <div className="space-y-3">
                                 {promo3for4Discount > 0 && (
                                     <div className="flex justify-between items-center text-rose-500 mb-1">
-                                        <span className="text-sm font-black uppercase tracking-widest">{locale === 'ar' ? 'الكتاب الرابع مجاناً' : '4ème Livre Offert'}</span>
+                                        <span className="text-sm font-black uppercase tracking-widest">{locale === 'ar' ? 'المنتج الرابع مجاناً' : locale === 'en' ? '4th product free' : '4ᵉ produit offert'}</span>
                                         <span className="text-xl font-black">-{formatPrice(promo3for4Discount)} {locale === 'ar' ? 'درهم' : 'MAD'}</span>
                                     </div>
                                 )}

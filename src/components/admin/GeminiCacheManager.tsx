@@ -156,7 +156,7 @@ export default function GeminiCacheManager() {
                         onClick={handlePreindexCatalog}
                         disabled={loading || isIndexing || isPending}
                         className="flex items-center gap-2 px-4 py-2.5 bg-black hover:bg-slate-800 text-white font-bold text-xs rounded-xl transition-colors cursor-pointer disabled:opacity-50"
-                        title="Pré-calculer et stocker les empreintes SHA-256 de tous les livres et packs du catalogue"
+                        title="Pré-calculer et stocker les empreintes SHA-256 de tous les produits et packs du catalogue"
                     >
                         <Database className={`w-3.5 h-3.5 text-amber-400 ${isIndexing ? 'animate-spin' : ''}`} />
                         {isIndexing ? 'Indexation en cours...' : 'Indexer le catalogue'}
@@ -271,7 +271,7 @@ export default function GeminiCacheManager() {
                             {searchQuery ? 'Aucun résultat ne correspond à votre recherche.' : 'Aucune couverture en cache actuellement.'}
                         </p>
                         <p className="text-xs text-gray-400 mt-1">
-                            Les empreintes seront automatiquement enregistrées dès la première recherche d'un livre par image.
+                            Les empreintes seront automatiquement enregistrées dès la première recherche d'un produit par image.
                         </p>
                     </div>
                 ) : (

@@ -8,7 +8,7 @@ export default function UserModerationButton({ userId, isBanned }: { userId: str
     const [loading, setLoading] = useState(false)
 
     async function handleToggle() {
-        if (!confirm(isBanned ? "Débannir cet utilisateur ?" : "Bannir cet utilisateur ? Cette action masquera ses livres.")) {
+        if (!confirm(isBanned ? "Débannir cet utilisateur ?" : "Bannir cet utilisateur ? Cette action masquera ses produits.")) {
             return
         }
 

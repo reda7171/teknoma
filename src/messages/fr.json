@@ -23,19 +23,19 @@
     "GenericError": "Une erreur est survenue. Veuillez réessayer."
   },
   "HomeLeaderboard": {
-    "WallOfFame": "Top Lecteurs",
+    "WallOfFame": "Membres les plus actifs",
     "Subtitle": "Classement en direct",
     "Badge": "Live",
     "Books": "Produits",
     "Anonymous": "Anonyme",
     "Headline": "Ta place est-elle dans ce classement ?",
-    "Body": "Chaque produit lu te rapproche du sommet. Des centaines de lecteurs se battent chaque jour pour leur rang — où en es-tu ?",
+    "Body": "Suis ta progression et découvre les membres les plus actifs de la communauté.",
     "CTA": "Rejoindre la course",
     "Sub": "Connexion gratuite via Google ou Facebook",
     "Pages": "pages",
     "Hours": "h",
     "Challenge": "Challenge",
-    "ActiveReaders": "{count}+ lecteurs actifs ce mois"
+    "ActiveReaders": "{count}+ clients actifs ce mois"
   },
   "Seller": {
     "Sidebar": {
@@ -189,7 +189,7 @@
     "HeroBtnColoring": "Coloriages",
     "SectionFeatures": {
       "BadgeSubtitle": "Une sélection soignée pour les aider à grandir avec le sourire.",
-      "BadgeTitle": "Ce qui rend leurs lectures uniques",
+      "BadgeTitle": "Des produits adaptés aux enfants",
       "StoryTitle": "Histoires Inspirantes",
       "StoryDesc": "Des récits qui stimulent la créativité et transmettent de belles valeurs.",
       "LearnTitle": "Apprentissage Doux",
@@ -232,8 +232,8 @@
     },
     "SectionProducts": {
       "Badge": "Accessoires & Goodies",
-      "Title": "Le coin des <span class=\"text-pink-500\">petits lecteurs</span>",
-      "Desc": "Découvrez notre sélection d'accessoires conçus spécialement pour accompagner vos enfants dans leurs aventures de lecture."
+      "Title": "Le coin des <span class=\"text-pink-500\">enfants</span>",
+      "Desc": "Des accessoires pour les activités quotidiennes de vos enfants."
     },
     "ClientStrings": {
       "OnlyLeft": "Plus que {stock}",
@@ -298,13 +298,13 @@
   },
   "AboutPage": {
     "OurStory": "Notre Histoire",
-    "HeroDesc": "La destination de référence au Maroc pour les smartphones, ordinateurs, Mac et accessoires.",
+    "HeroDesc": "Smartphones, informatique et accessoires au Maroc.",
     "OurMission": "Notre Mission",
-    "MissionDesc": "Depuis notre création, nous nous efforçons de rendre la lecture accessible à tous au Maroc. Nous croyons fermement que chaque produit a le pouvoir de transformer une vie, d'élargir les horizons et de stimuler l'imagination. Notre objectif est de créer un pont entre les marques et les lecteurs, en offrant une sélection diversifiée d'œuvres qui répondent à toutes les curiosités. Avec Tekno Store, la culture s'invite chez vous, où que vous soyez, pour nourrir votre esprit au quotidien.",
+    "MissionDesc": "Nous aidons chacun à choisir un smartphone, un ordinateur ou un accessoire adapté à ses usages et à son budget, partout au Maroc.",
     "PassionTitle": "Passion",
-    "PassionDesc": "Sélectionnés avec soin par des passionnés de littérature, pour garantir que chaque produit proposé soit une véritable découverte et une source d'inspiration.",
+    "PassionDesc": "Notre équipe compare les caractéristiques et les usages pour vous aider à choisir votre équipement.",
     "CommunityTitle": "Communauté",
-    "CommunityDesc": "Unir les lecteurs marocains autour d'une plateforme unique, créer un espace d'échange et de partage pour célébrer ensemble notre amour commun pour la lecture.",
+    "CommunityDesc": "Partagez vos expériences et vos conseils avec les autres utilisateurs de Tekno Store.",
     "WhyTekno Store": "Pourquoi Tekno Store ?",
     "QualityTitle": "Qualité Garantie",
     "QualityDesc": "Produits originaux uniquement, vérifiés avant envoi.",
@@ -317,9 +317,9 @@
   },
   "AuthorsPage": {
     "Title": "Nos Marques | Tekno Store",
-    "Description": "Découvrez tous les marques disponibles chez Tekno Store. Romans, développement personnel, classiques — explorez les plumes qui ont marqué nos lecteurs.",
+    "Description": "Découvrez les marques de smartphones, ordinateurs et accessoires disponibles chez Tekno Store.",
     "Heading": "Découvrez nos marques",
-    "Subheading": "Explorez les esprits brillants derrière vos produits préférés.",
+    "Subheading": "Retrouvez les produits de vos marques préférées.",
     "SearchPlaceholder": "Rechercher un marque...",
     "NoResults": "Aucun marque trouvé pour cette recherche.",
     "BooksCount": "{count, plural, =0 {Aucun produit} one {# produit} other {# produits}}",
@@ -398,7 +398,7 @@
     "BestSellers": {
       "Subtitle": "Les Mieux Notés",
       "Title": "Meilleures Ventes",
-      "Description": "Découvrez les produits que nos lecteurs adorent le plus. Des favoris éprouvés qui ont transformé des milliers de vies.",
+      "Description": "Découvrez les produits les mieux notés par nos clients.",
       "ViewAll": "Tout voir",
       "NoData": "Aucune donnée de vente pour le moment",
       "Soon": "Bientôt disponible"
@@ -406,7 +406,7 @@
     "BestAuthors": {
       "Subtitle": "Marques Vedettes",
       "Title": "Meilleurs Marques",
-      "Description": "Rencontrez les marques dont les œuvres ont captivé nos lecteurs. Découvrez leurs titres les plus populaires.",
+      "Description": "Explorez les marques disponibles chez Tekno Store.",
       "BooksSold": "Vendus",
       "BookSingular": "Produit",
       "BooksPlural": "Produits",
@@ -416,7 +416,7 @@
     "ExchangeBooks": {
       "Subtitle": "Communauté",
       "Title": "Produits à Échanger",
-      "Description": "Découvrez les produits disponibles à l'échange dans notre communauté. Partagez, échangez et connectez avec d'autres lecteurs.",
+      "Description": "Trouvez des produits à échanger près de chez vous.",
       "ViewAll": "Tout voir",
       "ViewMore": "Voir Plus de Produits",
       "NoData": "Aucun produit d'échange disponible pour le moment",
@@ -427,7 +427,7 @@
       "ComingSoon": "Bientôt disponible",
       "Title": "L'application mobile Tekno Store",
       "Subtitle": "is cooking... 🍳",
-      "Description": "L'échange de produits et la gestion de votre bibliothèque seront encore plus simples. Préparez-vous pour une toute nouvelle expérience sur iOS et Android !",
+      "Description": "L'échange de produits et la gestion de votre sélection seront encore plus simples. Préparez-vous pour une toute nouvelle expérience sur iOS et Android !",
       "SoonOn": "Bientôt sur"
     },
     "AEOSnippet": {
@@ -442,28 +442,28 @@
     "QuickSearches": {
       "Title": "Recherches Rapides",
       "Searches": [
-        "Développement personnel",
-        "Stratégie d'entreprise",
-        "Classiques philosophie",
-        "Guides productivité",
-        "Produits leadership",
-        "Best-sellers psychologie",
-        "Entrepreneuriat",
-        "Finance personnelle",
-        "Méditation pleine conscience",
-        "Histoires de succès",
-        "Communication efficace",
-        "Gestion du temps"
+        "Smartphones",
+        "Ordinateurs portables",
+        "MacBook",
+        "Écouteurs Bluetooth",
+        "Chargeurs USB-C",
+        "Montres connectées",
+        "Tablettes",
+        "Casques audio",
+        "Batteries externes",
+        "Claviers",
+        "Souris sans fil",
+        "Câbles USB"
       ]
     },
     "Trust": {
       "Badge": "Nos Chiffres",
       "Title": "Une Plateforme de Confiance",
-      "Description": "Rejoignez des milliers de lecteurs qui nous font confiance pour leurs découvertes littéraires au Maroc.",
+      "Description": "Découvrez nos services et les avis des clients au Maroc.",
       "Items": {
         "Books": "Volumes disponibles",
         "Cities": "Villes couvertes",
-        "Readers": "Lecteurs satisfaits",
+        "Readers": "Clients satisfaits",
         "Exchanges": "Échanges réussis"
       }
     },
@@ -481,10 +481,10 @@
     "SellBook": "Vendre",
     "JoinCommunity": "Rejoignez la communauté !",
     "LoginToEnjoy": "Connectez-vous pour profiter de :",
-    "ReadingTracking": "Suivi de lecture",
+    "ReadingTracking": "Suivi des produits",
     "SaveProgress": "Sauvegardez votre progression",
     "BookExchange": "Échange de produits",
-    "SwapWithReaders": "Troquez avec d'autres lecteurs",
+    "SwapWithReaders": "Troquez avec d'autres clients",
     "Wishlist": "Liste de souhaits",
     "SaveFavorites": "Enregistrez vos coups de cœur",
     "RegisterLogin": "S'inscrire / Se connecter",
@@ -509,7 +509,7 @@
     "Journal": "Journal",
     "UserMenu": {
       "Profile": "Mon Profil",
-      "ReadingList": "Mes Lectures",
+      "ReadingList": "Ma sélection",
       "ReadingProgress": "{completed} / {total} produits",
       "Orders": "Mes Commandes",
       "Settings": "Paramètres",
@@ -548,7 +548,7 @@
   },
   "AuthModal": {
     "Title": "Connexion requise",
-    "Description": "Veuillez vous connecter pour gérer votre liste de lecture ou effectuer d'autres actions.",
+    "Description": "Connectez-vous pour gérer votre sélection.",
     "LoginSuccess": "Connexion réussie",
     "LoginError": "Erreur de connexion",
     "UnexpectedError": "Erreur inattendue",
@@ -561,8 +561,8 @@
     "UsedBook": "Produit d'occasion",
     "FreeShippingPromo": "Livraison Gratuite partout au Maroc dès 300 MAD d'achat !",
     "AddedToCartSuccess": "Article ajouté au panier avec succès !",
-    "AddedToReadingList": "Ajouté à mes lectures !",
-    "RemovedFromReadingList": "Retiré de mes lectures !",
+    "AddedToReadingList": "Ajouté à ma sélection !",
+    "RemovedFromReadingList": "Retiré de ma sélection !",
     "AddedToCartError": "Erreur lors de l'ajout au panier. Veuillez réessayer.",
     "BuyNow": "Acheter maintenant",
     "Price": "Prix",
@@ -591,7 +591,7 @@
     "Available": "Disponible",
     "AddToFavorites": "Ajouter aux favoris",
     "RemoveFromFavorites": "Retirer des favoris",
-    "AddToReadingListTitle": "Ajouter à ma liste de lecture",
+    "AddToReadingListTitle": "Ajouter à ma sélection",
     "AddToList": "Ajouter à ma liste",
     "RefineSearch": "Affiner la recherche",
     "NewArrival": "Nouveau arrivage",
@@ -706,7 +706,7 @@
     "FastMove": "Envoi Rapide",
     "Secured": "Sécurisé",
     "Original": "Original",
-    "ReaderReviews": "{count} Avis lecteurs",
+    "ReaderReviews": "{count} Avis clients",
     "BeFirstToReview": "Soyez le premier à donner votre avis",
     "TaxesIncluded": "Taxes incluses · Paiement à la livraison",
     "ReadyForCollection": "Prêt à l'expédition",
@@ -724,7 +724,7 @@
     "Voices": "Voix",
     "SharePerspective": "Partagez votre perspective avec notre communauté intellectuelle.",
     "Reflections": "{count} Réflexions",
-    "RecommendedReads": "Lectures Recommandées",
+    "RecommendedReads": "Produits recommandés",
     "ExploreAll": "Tout explorer",
     "FrequentlyBoughtTogether": "Achetez-le avec",
     "ArticleMentions": "L'article parle de ce produit",
@@ -829,7 +829,7 @@
   },
   "Review": {
     "SuccessTitle": "Merci pour votre avis !",
-    "SuccessDesc": "Votre témoignage aide les autres lecteurs à faire le bon choix.",
+    "SuccessDesc": "Votre témoignage aide les autres clients à faire le bon choix.",
     "SuccessNotification": "Avis envoyé avec succès !",
     "ErrorNotification": "Une erreur est survenue lors de l'envoi de l'avis.",
     "Title": "Laissez votre avis",
@@ -956,7 +956,7 @@
     "All": "Toutes les catégories"
   },
   "BooksPage": {
-    "Title": "Bibliothèque",
+    "Title": "Ma collection",
     "ItemsAvailable": "{count} articles disponibles",
     "In": "dans",
     "Filters": "Filtres",
@@ -982,7 +982,7 @@
     "BasedOn": "Basé sur {count} avis",
     "WriteReview": "Écrire un avis",
     "YourOpinion": "Partagez votre avis",
-    "HelpOthers": "Aidez les autres lecteurs à faire leur choix",
+    "HelpOthers": "Aidez les autres clients à faire leur choix",
     "Submitted": "Merci !",
     "SubmittedDesc": "Votre avis a été soumis et est en attente de modération."
   },
@@ -995,12 +995,12 @@
     "AddToCart": "Ajouter au panier",
     "AddAllToCart": "Tout ajouter au panier",
     "seo": {
-      "Title": "Mes Favoris | Tekno Store - Curateurs de Littérature",
-      "Description": "Retrouvez votre sélection personnelle de produits et packs premium. Organisez vos prochaines lectures sur Tekno Store."
+      "Title": "Mes favoris | Tekno Store",
+      "Description": "Retrouvez vos produits et packs favoris sur Tekno Store."
     },
     "By": "Par {author}",
     "Quote": "Le produit que l'on attend est celui qui nous change.",
-    "QuoteSubtitle": "Sélection Tekno Store · Curateurs de Littérature"
+    "QuoteSubtitle": "La sélection Tekno Store"
   },
   "Tracking": {
     "Title": "Suivi de Commande",
@@ -1024,7 +1024,7 @@
   },
   "Community": {
     "RegisterTitle": "Rejoindre la Communauté Tekno Store",
-    "RegisterSubtitle": "Echangez vos produits préférés avec des lecteurs passionnés",
+    "RegisterSubtitle": "Echangez vos produits préférés avec des clients passionnés",
     "LoginTitle": "Connexion Membre",
     "LoginSubtitle": "Accédez à votre espace d'échange",
     "FullName": "Nom & Prénom",
@@ -1043,13 +1043,13 @@
     "AddBook": "Proposer un produit",
     "Credits": "Solde",
     "ExchangesLabel": "Échanges",
-    "TopReaders": "Top Lecteurs",
-    "TopReadersTitle": "Les Plus Grands Lecteurs",
+    "TopReaders": "Membres les plus actifs",
+    "TopReadersTitle": "Les membres les plus actifs",
     "TopReadersSubtitle": "Membres ayant lu le plus de produits cette semaine",
     "Recommendations": {
-      "Title": "Suggestions de lecture pour vous",
+      "Title": "Des produits pour vous",
       "Badge": "Sélection par IA",
-      "Description": "Ces produits sont suggérés d'après les marques présents dans votre liste d'envies. Ils donnent de nouvelles idées de lecture ; leur disponibilité dans notre catalogue n'est pas garantie.",
+      "Description": "Suggestions basées sur vos marques préférées. La disponibilité des produits peut varier.",
       "Why": "Pourquoi ce choix ?"
     },
     "Dashboard": {
@@ -1060,15 +1060,15 @@
       "Logout": "Déconnexion",
       "ExploreMarketTitle": "Explorer le Marketplace",
       "ExploreMarketDesc": "Découvrez les produits disponibles",
-      "ExploreMarketLong": "Parcourez la bibliothèque commune et trouvez votre prochain produit à échanger.",
+      "ExploreMarketLong": "Parcourez le catalogue partagé et trouvez votre prochain produit à échanger.",
       "ManageExchangesTitle": "Mes Échanges",
       "ManageExchangesDesc": "Gérez vos demandes",
       "ManageExchangesLong": "Consultez et répondez aux demandes d'échange en attente.",
       "ManageBook": "Gérer",
-      "EmptyLibraryTitle": "Votre bibliothèque est vide",
+      "EmptyLibraryTitle": "Votre sélection est vide",
       "EmptyLibraryDesc": "Ajoutez les produits que vous souhaitez échanger pour gagner des crédits ou recevoir d'autres produits.",
       "StartAdding": "Commencer",
-      "GenerateCard": "Générer ma carte de lecteur"
+      "GenerateCard": "Créer ma carte de membre"
     },
     "BookForm": {
       "FormTitle": "Ajouter un produit",
@@ -1098,24 +1098,24 @@
     },
     "Market": {
       "Title": "Échange de Produits d'Occasion au Maroc",
-      "Subtitle": "Troc et bourse aux produits d'occasion entre lecteurs partout au Maroc. Donnez une seconde vie à vos produits près de chez vous sans frais.",
+      "Subtitle": "Troc et bourse aux produits d'occasion entre clients partout au Maroc. Donnez une seconde vie à vos produits près de chez vous sans frais.",
       "Seo": {
         "Heading": "Échange de produits d'occasion au Maroc : comment ça marche ?",
-        "Intro": "Tekno Store Community est la première bourse d'échange de produits d'occasion et de romans au Maroc. Profitez d'une communauté active de lecteurs passionnés pour troquer vos ouvrages lus contre de nouvelles lectures sans dépenser un dirham.",
+        "Intro": "Proposez vos appareils d’occasion et trouvez des produits à échanger avec les membres de Tekno Store.",
         "Step1Title": "1. Publiez vos produits d'occasion",
         "Step1Desc": "Prenez une photo de votre produit, indiquez son état (comme neuf, bon état, usagé) et votre ville de résidence.",
-        "Step2Title": "2. Trouvez des lecteurs près de chez vous",
+        "Step2Title": "2. Trouvez des clients près de chez vous",
         "Step2Desc": "Échangez en direct de main à main dans votre quartier à Casablanca, Rabat, Marrakech, Tanger ou Fès.",
         "Step3Title": "3. Troc direct ou système de crédits",
         "Step3Desc": "Échangez produit contre produit (1 contre 1) ou utilisez les crédits communautaires si vous ne trouvez pas d'échange immédiat.",
         "CitiesTitle": "Bourse aux produits par ville au Maroc",
         "FaqTitle": "Questions fréquentes sur l'échange de produits d'occasion",
         "FaqQ1": "Comment échanger un produit d'occasion sur Tekno Store ?",
-        "FaqA1": "Inscrivez-vous sur Tekno Store, ajoutez les produits d'occasion de votre bibliothèque que vous souhaitez prêter ou échanger, puis parcourez le catalogue pour proposer un échange direct ou via crédits.",
+        "FaqA1": "Inscrivez-vous sur Tekno Store, ajoutez les produits d'occasion de votre sélection que vous souhaitez prêter ou échanger, puis parcourez le catalogue pour proposer un échange direct ou via crédits.",
         "FaqQ2": "L'échange de produits d'occasion est-il gratuit ?",
         "FaqA2": "Oui, le troc de produits entre membres de la communauté Tekno Store est 100% gratuit. Les échanges se font principalement en main propre dans un lieu public sécurisé de votre ville.",
         "FaqQ3": "Quels types de produits peut-on troquer ?",
-        "FaqA3": "Tous les genres sont acceptés : romans, polars, mangas, essais, développement personnel, produits jeunesse, manuels scolaires et universitaires en français, arabe ou anglais.",
+        "FaqA3": "Indiquez la marque, le modèle, l’état et les accessoires inclus avec votre appareil.",
         "FaqQ4": "Comment faire si aucun produit ne m'intéresse chez le propriétaire ?",
         "FaqA4": "Grâce au système de crédits Tekno Store : cédez votre produit pour gagner des crédits et utilisez-les plus tard pour acquérir le produit de n'importe quel autre membre."
       },
@@ -1225,19 +1225,19 @@
       "NewMessageDesc": "{user} vous a envoyé un message"
     },
     "ReadingList": {
-      "Title": "Ma Liste de Lecture",
-      "Subtitle": "Suivez vos lectures et votre progression, même pour vos produits personnels.",
+      "Title": "Ma sélection",
+      "Subtitle": "Organisez vos produits et suivez leur utilisation.",
       "AddBook": "Ajouter un produit",
-      "Empty": "Votre liste de lecture est vide.",
+      "Empty": "Votre sélection est vide.",
       "Status": {
-        "TO_READ": "À lire",
+        "TO_READ": "À découvrir",
         "READING": "En cours",
         "COMPLETED": "Terminé",
         "DROPPED": "Abandonné",
         "ON_HOLD": "En pause"
       },
       "Stats": {
-        "Library": "Bibliothèque",
+        "Library": "Ma collection",
         "Completed": "{count} terminés",
         "Authors": "Marques",
         "Explored": "Explorés",
@@ -1432,9 +1432,9 @@
   "Promotion": {
     "SpecialPromotion": "Promotion Spéciale",
     "GiftWaiting": "Un cadeau vous attend",
-    "GiftDescription": "Nous célébrons nos nouveaux lecteurs ! Recevez un marque-page exclusif ou un produit surprise avec votre prochaine commande.",
+    "GiftDescription": "Nous célébrons nos nouveaux clients ! Recevez un marque-page exclusif ou un produit surprise avec votre prochaine commande.",
     "BookmarksTitle": "Marque-pages Premium",
-    "BookmarksDesc": "Des designs uniques pour chaque type de lecteur.",
+    "BookmarksDesc": "Des modèles pour tous les styles.",
     "RandomBookTitle": "Produit Aléatoire Offert",
     "RandomBookDesc": "Parfois, la chance sourit : recevez un produit gratuit.",
     "ExploreBtn": "Explorer la Collection",
@@ -1470,7 +1470,7 @@
       "AccessDesc": "Lisez sur votre mobile, tablette, ou ordinateur sans restriction."
     },
     "Catalog": {
-      "Subtitle": "Notre bibliothèque digitale",
+      "Subtitle": "Notre catalogue numérique",
       "Title": "Catalogue PDF",
       "Description": "{count} produits numériques disponibles en téléchargement immédiat.",
       "Empty": "Catalogue bientôt disponible",
@@ -1487,7 +1487,7 @@
       "Step3Desc": "Recevez le lien PDF par email dès validation. Accès immédiat à vie."
     },
     "CTA": {
-      "Title": "Votre prochaine lecture, maintenant.",
+      "Title": "Vos produits numériques à portée de main.",
       "Description": "Plus de 50 titres disponibles en format numérique. Téléchargez et lisez immédiatement.",
       "Button": "Découvrir le catalogue"
     },
@@ -1578,7 +1578,7 @@
     "Edit": "Modifier",
     "AboutAuthor": "À propos de l'marque",
     "ModeratorRole": "Équipe Éditoriale Tekno Store",
-    "ModeratorDescription": "Passionné(e) par la lecture et la littérature, je partage avec vous mes découvertes, mes conseils et mes coups de cœur littéraires pour vous accompagner dans vos prochaines lectures.",
+    "ModeratorDescription": "Je partage mes conseils pour choisir et utiliser vos appareils au quotidien.",
     "ShareTitle": "Partager :",
     "Copied": "Copié !",
     "Share": {
@@ -1748,8 +1748,8 @@
   },
   "OurServices": {
     "title": "Nos Services",
-    "subtitle": "Découvrez tous les services que Tekno Store propose aux passionnés de lecture",
-    "hero_title": "Améliorez Votre Expérience de Lecture",
+    "subtitle": "Découvrez les services de Tekno Store au Maroc.",
+    "hero_title": "Simplifiez vos achats high-tech",
     "hero_desc": "De l'achat et l'échange aux packs spéciaux et la livraison locale, nous avons tout ce dont vous avez besoin.",
     "services": {
       "buy": {
@@ -1758,7 +1758,7 @@
       },
       "exchange": {
         "title": "Échange de Produits",
-        "desc": "Échangez des produits directement avec d'autres lecteurs ou gagnez des crédits pour votre prochaine lecture."
+        "desc": "Échangez des produits avec d’autres membres ou gagnez des crédits pour votre prochain achat."
       },
       "packs": {
         "title": "Packs Avantageux",
@@ -1789,7 +1789,7 @@
     "Delivery": "Livraison Partout au Maroc",
     "PaymentOnDelivery": "Paiement à la Livraison",
     "QualityGuaranteed": "Qualité Garantie",
-    "WhyChooseUs": "Pourquoi choisir Tekno Store pour vos lectures ?",
+    "WhyChooseUs": "Pourquoi choisir Tekno Store ?",
     "BrowseCollection": "Parcourez notre collection pour trouver des histoires captivantes écrites par les plus grands écrivains du monde arabe.",
     "Mission1": "Notre mission est de démocratiser l'accès à la culture. En choisissant",
     "Mission2": "via notre plateforme, vous bénéficiez d'une interface intuitive, d'un service client à l'écoute et de recommandations personnalisées.",
@@ -1810,7 +1810,7 @@
     "Description": "Profitez de la livraison ultra-rapide Sonic ! Recevez vos produits préférés en moins d'une heure à Rabat, Salé et Témara. Découvrez notre sélection disponible immédiatement.",
     "Badge": "Service Sonic Exclusif",
     "H1": "Livraison de produits en 1h à Rabat, Salé, Témara",
-    "P1": "Vous avez une envie soudaine de lecture ? Vous cherchez le cadeau parfait à la dernière minute ? Tekno Store présente <strong>Sonic</strong>, le premier service de livraison de produits ultra-rapide au Maroc. Désormais, recevez vos romans, essais et ouvrages scolaires préférés en <strong>moins d'une heure</strong>.",
+    "P1": "Besoin d’un accessoire rapidement ? Découvrez <strong>Sonic</strong>, le service de livraison express de Tekno Store.",
     "P2": "Notre service exclusif couvre actuellement <strong>Rabat, Salé et Témara</strong>. Fini l'attente de plusieurs jours : grâce à notre réseau optimisé de coursiers partenaires et notre hub logistique situé au cœur de la capitale, la culture vient à vous à la vitesse de l'éclair.",
     "P3": "Comment ça marche ? C'est simple ! Parcourez notre catalogue complet de produits éligibles au service Sonic ci-dessous. Tous ces titres sont en stock et prêts à être expédiés instantanément. Validez votre commande avec l'option de livraison Sonic, et détendez-vous. Votre prochain produit est déjà en route.",
     "Feature1Title": "Moins d'1 heure",
@@ -1826,14 +1826,14 @@
   "DevenirVendeur": {
     "ProgrammeVendeurPartenaire": "Programme Vendeur Partenaire",
     "OuvrezVotre": "Ouvrez votre",
-    "SuccursaleLitteraire": "succursale littéraire.",
-    "HeroDescription": "Touchez des milliers de lecteurs à travers tout le Maroc. Vous gérez vos ventes, nous vous apportons un trafic qualifié.",
+    "SuccursaleLitteraire": "boutique high-tech.",
+    "HeroDescription": "Touchez des milliers de clients à travers tout le Maroc. Vous gérez vos ventes, nous vous apportons un trafic qualifié.",
     "BtnDevenirVendeur": "Devenir vendeur",
     "BtnCommentCaMarche": "Comment ça marche ?",
     "PourquoiVendre": "Pourquoi vendre sur Tekno Store ?",
     "CroissancePriorite": "Votre croissance, notre priorité.",
     "Feature1Title": "Audience qualifiée",
-    "Feature1Desc": "Vos produits sont directement présentés à des milliers de passionnés de lecture au Maroc.",
+    "Feature1Desc": "Présentez vos produits aux passionnés de technologie au Maroc.",
     "Feature2Title": "Gestion autonome",
     "Feature2Desc": "Vous gardez le contrôle total sur vos expéditions et vos modalités de livraison avec vos clients.",
     "Feature3Title": "Profits directs",
@@ -1901,7 +1901,7 @@
     "DescPlaceholder": "Parlez un peu du produit ou de pourquoi vous l'avez aimé...",
     "Category": "Catégorie",
     "CatPlaceholder": "Sélectionner une catégorie",
-    "CatRomans": "Romans & Fiction",
+    "CatRomans": "Smartphones et accessoires",
     "CatDev": "Développement Personnel",
     "CatReligion": "Religion & Spiritualité",
     "CatBusiness": "Business",
@@ -2219,7 +2219,7 @@
     "EmptyCart": "Panier vide",
     "ArticlesCount": "{count} article(s)",
     "ViewDetails": "Détails",
-    "CartModalTitle": "Détail du panier lecteur",
+    "CartModalTitle": "Détail du panier client",
     "CartTotal": "Total panier",
     "Qty": "Qté",
     "Price": "Prix",

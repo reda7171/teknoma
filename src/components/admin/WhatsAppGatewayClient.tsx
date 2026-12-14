@@ -96,7 +96,7 @@ const TEMPLATE_CONFIG: Record<TemplateKey, {
         description: 'Message de rappel pour inciter à finaliser les articles laissés au panier.',
         variables: [
             { code: '{customerName}', label: 'Nom client', sample: 'Cher lecteur' },
-            { code: '{itemsList}', label: 'Livres du panier', sample: '• L\'art de la guerre (1x)' },
+            { code: '{itemsList}', label: 'Produits du panier', sample: '• L\'art de la guerre (1x)' },
             { code: '{promoCode}', label: 'Code promo', sample: 'TEKNO10' },
             { code: '{cartUrl}', label: 'Lien panier direct', sample: 'https://tekno.ma/fr/cart' },
         ]

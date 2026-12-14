@@ -54,10 +54,10 @@ export default function BookReplacementModal({ isOpen, onClose, originalBookId, 
 
                 <div className="p-8 border-b border-gray-100">
                     <h2 className="text-2xl font-black text-black tracking-tight mb-2">
-                        {t('ReplaceBook') || 'Remplacer le livre'}
+                        {t('ReplaceBook') || 'Remplacer le produit'}
                     </h2>
                     <p className="text-sm text-gray-500 font-medium">
-                        {t('ChooseReplacement') || 'Choisissez un livre équivalent pour remplacer le livre en rupture de stock. Le prix du pack restera inchangé.'}
+                        {t('ChooseReplacement') || 'Choisissez un produit équivalent pour remplacer le produit en rupture de stock. Le prix du pack restera inchangé.'}
                     </p>
                 </div>
 
@@ -100,7 +100,7 @@ export default function BookReplacementModal({ isOpen, onClose, originalBookId, 
                     ) : (
                         <div className="flex flex-col items-center justify-center h-48 text-center px-4">
                             <AlertCircle className="w-12 h-12 text-gray-300 mb-4" />
-                            <p className="text-gray-500 font-bold">Aucun livre de remplacement trouvé pour le moment.</p>
+                            <p className="text-gray-500 font-bold">Aucun produit de remplacement trouvé pour le moment.</p>
                         </div>
                     )}
                 </div>

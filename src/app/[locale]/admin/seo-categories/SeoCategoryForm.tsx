@@ -259,9 +259,9 @@ export default function SeoCategoryForm({ category, books }: { category?: any, b
 
             {/* Selection des livres */}
             <div className="mt-12 space-y-6">
-                <h2 className="text-lg font-bold text-gray-900 border-b pb-2">Livres de la Catégorie</h2>
+                <h2 className="text-lg font-bold text-gray-900 border-b pb-2">Produits de la Catégorie</h2>
                 <div className="bg-blue-50 text-blue-800 p-4 rounded-lg text-sm mb-4">
-                    <strong>Auto-assignation :</strong> Si vous ne sélectionnez aucun livre, le système cherchera les livres contenant ce mot-clé dans leur titre ou auteur :
+                    <strong>Auto-assignation :</strong> Si vous ne sélectionnez aucun produit, le système cherchera les produits contenant ce mot-clé dans leur titre ou auteur :
                     <input
                         type="text"
                         placeholder="Ex: تطوير الذات"
@@ -274,7 +274,7 @@ export default function SeoCategoryForm({ category, books }: { category?: any, b
                 <div className="mb-4">
                     <input
                         type="text"
-                        placeholder="Rechercher un livre à ajouter..."
+                        placeholder="Rechercher un produit à ajouter..."
                         className="w-full p-2 border border-gray-300 rounded-lg"
                         value={searchTerm}
                         onChange={(e) => {
@@ -283,7 +283,7 @@ export default function SeoCategoryForm({ category, books }: { category?: any, b
                         }}
                     />
                     <div className="mt-2 flex flex-wrap items-center justify-between gap-2 text-xs text-gray-500">
-                        <span>{filteredBooks.length} livre(s) trouvé(s) sur {books.length} · {selectedBooks.length} sélectionné(s)</span>
+                        <span>{filteredBooks.length} produit(s) trouvé(s) sur {books.length} · {selectedBooks.length} sélectionné(s)</span>
                         {selectedBooks.length > 0 && (
                             <button type="button" onClick={() => setSelectedBooks([])} className="font-bold text-red-600 hover:text-red-700">
                                 Désélectionner tout
@@ -319,7 +319,7 @@ export default function SeoCategoryForm({ category, books }: { category?: any, b
                         )
                     })}
                     {visibleBooks.length === 0 && (
-                        <p className="col-span-full py-12 text-center text-sm text-gray-500">Aucun livre ne correspond à cette recherche.</p>
+                        <p className="col-span-full py-12 text-center text-sm text-gray-500">Aucun produit ne correspond à cette recherche.</p>
                     )}
                 </div>
                 {visibleBooks.length < filteredBooks.length && (
@@ -329,7 +329,7 @@ export default function SeoCategoryForm({ category, books }: { category?: any, b
                             onClick={() => setVisibleCount(count => count + 60)}
                             className="rounded-lg border border-gray-300 bg-white px-5 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50"
                         >
-                            Afficher 60 livres supplémentaires ({filteredBooks.length - visibleBooks.length} restants)
+                            Afficher 60 produits supplémentaires ({filteredBooks.length - visibleBooks.length} restants)
                         </button>
                     </div>
                 )}

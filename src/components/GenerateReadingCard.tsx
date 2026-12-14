@@ -140,7 +140,7 @@ export default function GenerateReadingCard({ user, items }: GenerateReadingCard
                                 <div className="bg-emerald-50 p-4 rounded-3xl border border-emerald-100 shadow-sm w-[calc(50%-6px)]">
                                     <BookOpen className="w-4 h-4 text-emerald-600 mb-1" />
                                     <div className="text-xl font-black text-black">{totalBooks}</div>
-                                    <div className="text-[10px] uppercase font-bold text-gray-500">Livres</div>
+                                    <div className="text-[10px] uppercase font-bold text-gray-500">Produits</div>
                                 </div>
                                 <div className="bg-green-50 p-4 rounded-3xl border border-green-100 shadow-sm w-[calc(50%-6px)]">
                                     <Award className="w-4 h-4 text-green-600 mb-1" />

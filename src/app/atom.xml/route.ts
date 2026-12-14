@@ -84,7 +84,7 @@ export async function GET() {
         const entries: AtomEntry[] = []
 
         for (const book of books) {
-            const localizedTitle = getLocalizedTitle(book, 'fr') || book.title || 'Livre Tekno Store'
+            const localizedTitle = getLocalizedTitle(book, 'fr') || book.title || 'Produit Tekno Store'
             const localizedDesc = cleanDescription(getLocalizedDescription(book, 'fr') || book.description)
             const bookUrl = `${baseUrl}/fr${generateBookUrl(book, 'fr')}`
 
@@ -95,7 +95,7 @@ export async function GET() {
                 updated: book.updatedAt || book.createdAt || new Date(),
                 summary: `${localizedDesc}${book.price ? ` (Prix: ${book.price} MAD)` : ''}`,
                 author: book.author || 'Tekno Store',
-                category: book.category || 'Livres',
+                category: book.category || 'Produits',
             })
         }
 
@@ -135,8 +135,8 @@ export async function GET() {
 
         const atomXml = `<?xml version="1.0" encoding="utf-8"?>
 <feed xmlns="http://www.w3.org/2005/Atom">
-  <title>Tekno Store | Nouveaux Livres et Articles</title>
-  <subtitle>Derniers livres et articles publiés sur la librairie Tekno Store au Maroc</subtitle>
+  <title>Tekno Store | Nouveautés high-tech et articles</title>
+  <subtitle>Derniers produits et articles publiés sur la boutique Tekno Store au Maroc</subtitle>
   <link href="${baseUrl}/atom.xml" rel="self" type="application/atom+xml"/>
   <link href="${baseUrl}/"/>
   <id>${baseUrl}/</id>

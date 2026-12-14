@@ -9,16 +9,16 @@ import { getBook } from '@/lib/catalog'
 import { isLocale } from '@/lib/i18n'
 
 const labels = {
-  fr: { books: 'Livres', author: 'Par', available: 'Disponible · expédition rapide', unavailable: 'Indisponible', about: 'L’histoire de ce livre', details: 'Informations', isbn: 'ISBN', condition: 'État', reviews: 'Ce qu’en disent les lecteurs', related: 'Continuez votre bibliothèque', delivery: 'Livraison partout au Maroc', payment: 'Paiement à la réception', selected: 'Sélectionné par Tekno Store', returnText: 'Retour si produit défectueux', tax: 'Prix TTC', save: 'Vous économisez' },
-  ar: { books: 'الكتب', author: 'للكاتب', available: 'متوفر · شحن سريع', unavailable: 'غير متوفر', about: 'عن هذا الكتاب', details: 'معلومات', isbn: 'الترقيم الدولي', condition: 'الحالة', reviews: 'آراء القراء', related: 'أكمل مكتبتك', delivery: 'توصيل إلى جميع مدن المغرب', payment: 'الدفع عند الاستلام', selected: 'من اختيار Tekno Store', returnText: 'إرجاع المنتج المعيب', tax: 'السعر شامل', save: 'توفر' },
-  en: { books: 'Books', author: 'By', available: 'Available · fast dispatch', unavailable: 'Unavailable', about: 'Inside this book', details: 'Information', isbn: 'ISBN', condition: 'Condition', reviews: 'What readers say', related: 'Continue your library', delivery: 'Delivery across Morocco', payment: 'Cash on delivery', selected: 'Selected by Tekno Store', returnText: 'Defective item returns', tax: 'Tax included', save: 'You save' },
+  fr: { books: 'Produits', author: 'Par', available: 'Disponible · expédition rapide', unavailable: 'Indisponible', about: 'Description du produit', details: 'Informations', isbn: 'ISBN', condition: 'État', reviews: 'Avis clients', related: 'Produits similaires', delivery: 'Livraison partout au Maroc', payment: 'Paiement à la réception', selected: 'Sélectionné par Tekno Store', returnText: 'Retour si produit défectueux', tax: 'Prix TTC', save: 'Vous économisez' },
+  ar: { books: 'المنتجات', author: 'العلامة التجارية', available: 'متوفر · شحن سريع', unavailable: 'غير متوفر', about: 'عن هذا المنتج', details: 'معلومات', isbn: 'الترقيم الدولي', condition: 'الحالة', reviews: 'آراء العملاء', related: 'منتجات مشابهة', delivery: 'توصيل إلى جميع مدن المغرب', payment: 'الدفع عند الاستلام', selected: 'من اختيار Tekno Store', returnText: 'إرجاع المنتج المعيب', tax: 'السعر شامل', save: 'توفر' },
+  en: { books: 'Products', author: 'By', available: 'Available · fast dispatch', unavailable: 'Unavailable', about: 'About this product', details: 'Information', isbn: 'ISBN', condition: 'Condition', reviews: 'Customer reviews', related: 'Related products', delivery: 'Delivery across Morocco', payment: 'Cash on delivery', selected: 'Selected by Tekno Store', returnText: 'Defective item returns', tax: 'Tax included', save: 'You save' },
 } as const
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; id: string }> }): Promise<Metadata> {
   const { locale, id } = await params
   if (!isLocale(locale)) return {}
   const book = await getBook(locale, id)
-  if (!book) return { title: 'Livre introuvable' }
+  if (!book) return { title: 'Produit introuvable' }
   return { title: book.title, description: book.description.slice(0, 160), alternates: { canonical: `/${locale}/books/${id}`, languages: { fr: `/fr/books/${id}`, ar: `/ar/books/${id}`, en: `/en/books/${id}`, 'x-default': `/fr/books/${id}` } }, openGraph: { title: book.title, description: book.description.slice(0, 160), images: book.image ? [book.image] : [] } }
 }
 
@@ -30,7 +30,7 @@ export default async function BookPage({ params }: { params: Promise<{ locale: s
   const t = labels[locale]
   const rating = book.reviews.length ? (book.reviews.reduce((sum, review) => sum + review.rating, 0) / book.reviews.length).toFixed(1) : null
   const saving = book.originalPrice && book.originalPrice > book.price ? book.originalPrice - book.price : 0
-  const jsonLd = { '@context': 'https://schema.org', '@type': 'Book', name: book.title, author: { '@type': 'Person', name: book.author }, image: book.image, description: book.description, isbn: book.isbn || undefined, offers: { '@type': 'Offer', price: book.price, priceCurrency: 'MAD', availability: book.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: `https://tekno.ma/${locale}/books/${book.id}` } }
+  const jsonLd = { '@context': 'https://schema.org', '@type': 'Product', name: book.title, brand: { '@type': 'Brand', name: book.author }, image: book.image, description: book.description, offers: { '@type': 'Offer', price: book.price, priceCurrency: 'MAD', availability: book.inStock ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock', url: `https://tekno.ma/${locale}/books/${book.id}` } }
 
   return <div dir={locale === 'ar' ? 'rtl' : 'ltr'} lang={locale}>
     <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, '\\u003c') }}/>

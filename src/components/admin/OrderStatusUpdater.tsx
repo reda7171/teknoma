@@ -27,7 +27,7 @@ export default function OrderStatusUpdater({ orderId, currentStatus }: { orderId
         if (needsConfirm) {
             const label = newStatus === 'RETURNED' ? 'Retournée' : 'Annulée'
             const ok = window.confirm(
-                `Marquer comme "${label}" ?\n\nAttention : le stock des livres sera automatiquement réintégré si la commande était confirmée/expédiée.`
+                `Marquer comme "${label}" ?\n\nAttention : le stock des produits sera automatiquement réintégré si la commande était confirmée/expédiée.`
             )
             if (!ok) return
         }

@@ -32,7 +32,7 @@ const getNotificationLinks = (order: any) => {
             text = `Bonne nouvelle ${order.fullName}, votre commande a été expédiée${order.shippingCompanyName ? ` avec ${order.shippingCompanyName}` : ''}${order.trackingID ? ` (Suivi: ${order.trackingID})` : ''} ! Lien : ${trackingLink}`
             break
         case 'DELIVERED':
-            text = `Bonjour ${order.fullName}, votre commande a été livrée ! Bonne lecture et n'hésitez pas à nous laisser un avis.`
+            text = `Bonjour ${order.fullName}, votre commande a été livrée ! N'hésitez pas à nous laisser un avis.`
             break
         default:
             text = `Bonjour ${order.fullName}, voici le lien de suivi de votre commande Tekno Store : ${trackingLink}`

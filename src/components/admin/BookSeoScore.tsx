@@ -81,7 +81,7 @@ export default function BookSeoScore({
                 label: 'Description longue ≥ 200 car.',
                 pass: longDesc.length >= 200,
                 warning: longDesc.length > 0 && longDesc.length < 200,
-                tip: 'Les descriptions longues aident Google à mieux comprendre le livre.',
+                tip: 'Les descriptions longues aident Google à mieux comprendre le produit.',
             },
             {
                 label: 'Mots-clés SEO renseignés',

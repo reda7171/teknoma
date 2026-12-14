@@ -44,7 +44,7 @@
   },
   "AuthModal": {
     "Title": "Login Required",
-    "Description": "Please log in to manage your reading list or perform other actions.",
+    "Description": "Sign in to manage your selection.",
     "LoginSuccess": "Login successful",
     "LoginError": "Login error",
     "UnexpectedError": "Unexpected error",
@@ -52,19 +52,19 @@
     "ContinueWithFacebook": "Continue with Facebook"
   },
   "HomeLeaderboard": {
-    "WallOfFame": "Top Readers",
+    "WallOfFame": "Top Customers",
     "Subtitle": "Live Rankings",
     "Badge": "Live",
     "Books": "Products",
     "Anonymous": "Anonymous",
     "Headline": "Is your name on this list?",
-    "Body": "Every product you read earns your rank. Hundreds of readers compete every day — are you one of them?",
+    "Body": "Track your progress and discover the most active members of the community.",
     "CTA": "Join the race",
     "Sub": "Free · Sign in with Google or Facebook",
     "Pages": "pages",
     "Hours": "h",
     "Challenge": "Challenge",
-    "ActiveReaders": "{count}+ active readers this month"
+    "ActiveReaders": "{count}+ active customers this month"
   },
   "Seller": {
     "Sidebar": {
@@ -218,7 +218,7 @@
     "HeroBtnColoring": "Coloring",
     "SectionFeatures": {
       "BadgeSubtitle": "A careful selection to help them grow with a smile.",
-      "BadgeTitle": "What makes their reading unique",
+      "BadgeTitle": "Products for children",
       "StoryTitle": "Inspiring Stories",
       "StoryDesc": "Tales that stimulate creativity and convey beautiful values.",
       "LearnTitle": "Gentle Learning",
@@ -246,7 +246,7 @@
     "SectionWisdom": {
       "Badge": "Magical Discovery",
       "Title": "A little owl <br/> full of wisdom.",
-      "Desc": "Reading from an early age reinforces concentration and empathy. Our children's products are designed to be true traveling companions in their personal development."
+      "Desc": "Find products suited to your child’s age and activities."
     },
     "SectionLibrary": {
       "Badge": "The Enchanted Library",
@@ -261,8 +261,8 @@
     },
     "SectionProducts": {
       "Badge": "Accessories & Goodies",
-      "Title": "The <span class=\"text-pink-500\">little readers'</span> corner",
-      "Desc": "Discover our selection of accessories specially designed to accompany your children in their reading adventures."
+      "Title": "The <span class=\"text-pink-500\">little customers'</span> corner",
+      "Desc": "Accessories for everyday activities with your children."
     },
     "ClientStrings": {
       "OnlyLeft": "Only {stock} left",
@@ -327,13 +327,13 @@
   },
   "AboutPage": {
     "OurStory": "Our Story",
-    "HeroDesc": "More than a bookstore, a destination for curious minds and lovers of knowledge.",
+    "HeroDesc": "Smartphones, computers and accessories in Morocco.",
     "OurMission": "Our Mission",
-    "MissionDesc": "Since our creation, we have strived to make reading accessible to everyone in Morocco. We firmly believe that each product has the power to transform a life, broaden horizons, and stimulate the imagination. Our goal is to build a bridge between authors and readers, offering a diverse selection of works that cater to all curiosities. With Tekno Store, culture comes to your home, wherever you are, to nourish your mind every day.",
+    "MissionDesc": "We help customers across Morocco find phones, computers and accessories that fit their needs and budget.",
     "PassionTitle": "Passion",
-    "PassionDesc": "Carefully selected by literature enthusiasts, ensuring that every product offered is a true discovery and a source of inspiration.",
+    "PassionDesc": "We compare features and everyday uses to help you choose the right device.",
     "CommunityTitle": "Community",
-    "CommunityDesc": "Uniting Moroccan readers around a single platform, creating a space for exchange and sharing to celebrate together our common love for reading.",
+    "CommunityDesc": "Share tips and experiences with other Tekno Store customers.",
     "WhyTekno Store": "Why Tekno Store?",
     "QualityTitle": "Guaranteed Quality",
     "QualityDesc": "Original products only, checked before dispatch.",
@@ -346,22 +346,22 @@
   },
   "AuthorsPage": {
     "Title": "Our Brands | Tekno Store",
-    "Description": "Discover all the authors available at Tekno Store. Novels, self-development, classics — explore the writers who have captivated our readers.",
-    "Heading": "Discover our authors",
-    "Subheading": "Explore the brilliant minds behind your favorite products.",
+    "Description": "Explore phone, computer and accessory brands available at Tekno Store.",
+    "Heading": "Discover our brands",
+    "Subheading": "Find products from your favourite brands.",
     "SearchPlaceholder": "Search for an brand...",
-    "NoResults": "No authors found for this search.",
+    "NoResults": "No brands found for this search.",
     "BooksCount": "{count, plural, =0 {No products} one {# product} other {# products}}",
     "ViewBooks": "View products",
     "Featured": "Featured Brands",
-    "AllAuthors": "All our authors",
+    "AllAuthors": "All our brands",
     "AuthorLabel": "Brand"
   },
   "HomePage": {
     "SeeAll": "See All",
     "hero": {
       "Badge": "Free shipping over 300 MAD + Cash on delivery anywhere in Morocco",
-      "TitlePart1": "Morocco's #1 Online Bookstore",
+      "TitlePart1": "Electronics and high-tech in Morocco",
       "TitlePart2": "Product bundles from 100 DH",
       "Description": "Discover our premium high-tech selection and save with exclusive bundles.",
       "ShopLibrary": "The Shop",
@@ -427,7 +427,7 @@
     "BestSellers": {
       "Subtitle": "Top Rated",
       "Title": "Best Sellers",
-      "Description": "Discover the products that our readers love the most. Proven favorites that transformed thousands of lives.",
+      "Description": "Discover the products that our customers love the most. Proven favorites that transformed thousands of lives.",
       "ViewAll": "View All",
       "NoData": "No sales data yet",
       "Soon": "Coming Soon"
@@ -435,7 +435,7 @@
     "BestAuthors": {
       "Subtitle": "Featured Brands",
       "Title": "Best Brands",
-      "Description": "Meet the authors whose works have captivated our readers. Discover their most popular titles.",
+      "Description": "Explore brands available at Tekno Store.",
       "BooksSold": "Sold",
       "BookSingular": "Product",
       "BooksPlural": "Products",
@@ -445,7 +445,7 @@
     "ExchangeBooks": {
       "Subtitle": "Community",
       "Title": "Products for Exchange",
-      "Description": "Discover products available for exchange from our community. Share, swap, and connect with fellow readers.",
+      "Description": "Discover products available for exchange from our community. Share, swap, and connect with fellow customers.",
       "ViewAll": "View All",
       "ViewMore": "View More Products",
       "NoData": "No exchange products available yet",
@@ -471,28 +471,28 @@
     "QuickSearches": {
       "Title": "Quick Searches",
       "Searches": [
-        "Self-help products",
-        "Business strategy",
-        "Philosophy classics",
-        "Productivity guides",
-        "Leadership products",
-        "Psychology bestsellers",
-        "Entrepreneurship",
-        "Personal finance",
-        "Mindfulness meditation",
-        "Success stories",
-        "Communication skills",
-        "Time management"
+        "Smartphones",
+        "Laptops",
+        "MacBook",
+        "Bluetooth earbuds",
+        "USB-C chargers",
+        "Smartwatches",
+        "Tablets",
+        "Headphones",
+        "Power banks",
+        "Keyboards",
+        "Wireless mice",
+        "USB cables"
       ]
     },
     "Trust": {
       "Badge": "Our Numbers",
       "Title": "A Platform of Trust",
-      "Description": "Join thousands of readers who trust us for their literary discoveries in Morocco.",
+      "Description": "Discover our services and customer reviews in Morocco.",
       "Items": {
-        "Books": "Available Volumes",
+        "Books": "Available products",
         "Cities": "Cities Covered",
-        "Readers": "Satisfied Readers",
+        "Readers": "Satisfied Customers",
         "Exchanges": "Successful Exchanges"
       }
     },
@@ -518,10 +518,10 @@
     "BoardGames": "Board Games",
     "JoinCommunity": "Join the community!",
     "LoginToEnjoy": "Log in to enjoy:",
-    "ReadingTracking": "Reading Tracking",
+    "ReadingTracking": "Product tracking",
     "SaveProgress": "Save your progress",
     "BookExchange": "Product Exchange",
-    "SwapWithReaders": "Swap with other readers",
+    "SwapWithReaders": "Swap with other customers",
     "Wishlist": "Wishlist",
     "SaveFavorites": "Save your favorites",
     "RegisterLogin": "Register / Login",
@@ -538,7 +538,7 @@
     "Search": "Search products...",
     "UserMenu": {
       "Profile": "My Profile",
-      "ReadingList": "My Reading List",
+      "ReadingList": "My selection",
       "ReadingProgress": "{completed} / {total} products",
       "Orders": "My Orders",
       "Settings": "Settings",
@@ -591,8 +591,8 @@
     "MostVisited": "Most Visited",
     "AddedToCartSuccess": "Item successfully added to cart!",
     "AddedToCartError": "Error adding item to cart. Please try again.",
-    "AddedToReadingList": "Added to my reading list!",
-    "RemovedFromReadingList": "Removed from my reading list!",
+    "AddedToReadingList": "Added to my selection!",
+    "RemovedFromReadingList": "Removed from my selection!",
     "BookCount": "{count, plural, =0 {0 products} one {1 product} other {{count} products}}",
     "NoResultsDesc": "No products found for this brand.",
     "Errors": {
@@ -611,7 +611,7 @@
     "Available": "Available",
     "AddToFavorites": "Add to favorites",
     "RemoveFromFavorites": "Remove from favorites",
-    "AddToReadingListTitle": "Add to my reading list",
+    "AddToReadingListTitle": "Add to my selection",
     "AddToList": "Add to my list",
     "RefineSearch": "Refine search",
     "NewArrival": "New arrival",
@@ -726,7 +726,7 @@
     "FastMove": "Fast Move",
     "Secured": "Secured",
     "Original": "Original",
-    "ReaderReviews": "{count} Reader reviews",
+    "ReaderReviews": "{count} Customer reviews",
     "BeFirstToReview": "Be the first to review",
     "TaxesIncluded": "Local Taxes included · Cash on Delivery",
     "ReadyForCollection": "Ready for collection",
@@ -744,7 +744,7 @@
     "Voices": "Voices",
     "SharePerspective": "Share your perspective with our intellectual community.",
     "Reflections": "{count} Reflections",
-    "RecommendedReads": "Recommended Reads",
+    "RecommendedReads": "Recommended products",
     "ExploreAll": "Explore all",
     "FrequentlyBoughtTogether": "Buy it with",
     "ArticleMentions": "Articles about this product",
@@ -850,7 +850,7 @@
   },
   "Review": {
     "SuccessTitle": "Thank you for your review!",
-    "SuccessDesc": "Your feedback helps other readers make the right choice.",
+    "SuccessDesc": "Your feedback helps other customers make the right choice.",
     "SuccessNotification": "Review submitted successfully!",
     "ErrorNotification": "An error occurred while submitting your review.",
     "Title": "Leave your review",
@@ -977,7 +977,7 @@
     "All": "All Categories"
   },
   "BooksPage": {
-    "Title": "Library",
+    "Title": "Collection",
     "ItemsAvailable": "{count} items available",
     "In": "in",
     "Filters": "Filters",
@@ -1003,7 +1003,7 @@
     "BasedOn": "Based on {count} review(s)",
     "WriteReview": "Write a review",
     "YourOpinion": "Share your opinion",
-    "HelpOthers": "Help other readers make their choice",
+    "HelpOthers": "Help other customers make their choice",
     "Submitted": "Thank you!",
     "SubmittedDesc": "Your review has been submitted and is awaiting moderation."
   },
@@ -1045,7 +1045,7 @@
   },
   "Community": {
     "RegisterTitle": "Join Tekno Store Community",
-    "RegisterSubtitle": "Exchange your favorite products with passionate readers",
+    "RegisterSubtitle": "Exchange your favorite products with passionate customers",
     "LoginTitle": "Member Login",
     "LoginSubtitle": "Access your exchange dashboard",
     "FullName": "Full Name",
@@ -1064,13 +1064,13 @@
     "AddBook": "Add a Product",
     "Credits": "Credits",
     "ExchangesLabel": "Exchanges",
-    "TopReaders": "Top Readers",
-    "TopReadersTitle": "Top Readers",
-    "TopReadersSubtitle": "Most avid readers of the week",
+    "TopReaders": "Top Customers",
+    "TopReadersTitle": "Top Customers",
+    "TopReadersSubtitle": "Most avid customers of the week",
     "Recommendations": {
-      "Title": "Reading suggestions for you",
+      "Title": "Products you might like",
       "Badge": "AI selection",
-      "Description": "These products are suggested from the authors in your wishlist. They offer ideas for your next read; availability in our catalog is not guaranteed.",
+      "Description": "Suggestions based on your favourite brands. Availability may vary.",
       "Why": "Why this recommendation?"
     },
     "Dashboard": {
@@ -1081,15 +1081,15 @@
       "Logout": "Logout",
       "ExploreMarketTitle": "Explore Marketplace",
       "ExploreMarketDesc": "Discover available products",
-      "ExploreMarketLong": "Browse the common library and find your next product to trade.",
+      "ExploreMarketLong": "Browse the shared catalogue and find your next product to trade.",
       "ManageExchangesTitle": "My Exchanges",
       "ManageExchangesDesc": "Manage your requests",
       "ManageExchangesLong": "View and respond to pending exchange requests.",
       "ManageBook": "Manage",
-      "EmptyLibraryTitle": "Your library is empty",
+      "EmptyLibraryTitle": "Your collection is empty",
       "EmptyLibraryDesc": "Add the products you want to trade to earn credits or receive other products.",
       "StartAdding": "Get Started",
-      "GenerateCard": "Generate my reading card"
+      "GenerateCard": "Create my product card"
     },
     "BookForm": {
       "FormTitle": "Add a Product",
@@ -1119,16 +1119,16 @@
     },
     "Market": {
       "Title": "Used Product Exchange & Swap in Morocco",
-      "Subtitle": "Trade and exchange pre-loved products and novels with passionate readers across Morocco. Give your products a second life for free.",
+      "Subtitle": "Trade and exchange pre-owned products with passionate customers across Morocco. Give your products a second life for free.",
       "Seo": {
         "Heading": "Used Product Exchange in Morocco: How it Works",
-        "Intro": "Tekno Store Community is Morocco's premier used product swap and exchange marketplace. Join a vibrant community of readers to trade pre-loved products and novels for free.",
+        "Intro": "List your devices and find products to exchange with other Tekno Store members.",
         "Step1Title": "1. List Your Used Products",
         "Step1Desc": "Upload a photo of your pre-loved product, select its condition (Like New, Good, Used), and your city.",
-        "Step2Title": "2. Connect with Local Readers",
-        "Step2Desc": "Meet readers in public spots across Casablanca, Rabat, Marrakech, Tangier, and more.",
+        "Step2Title": "2. Connect with Local Customers",
+        "Step2Desc": "Meet customers in public spots across Casablanca, Rabat, Marrakech, Tangier, and more.",
         "Step3Title": "3. Direct Swap or Credit System",
-        "Step3Desc": "Trade 1-to-1 directly or earn community credits to claim products from any other reader anytime.",
+        "Step3Desc": "Trade 1-to-1 directly or earn community credits to claim products from another member anytime.",
         "CitiesTitle": "Product Swap by Moroccan Cities",
         "FaqTitle": "Frequently Asked Questions about Product Exchange",
         "FaqQ1": "How do I exchange a used product on Tekno Store?",
@@ -1136,7 +1136,7 @@
         "FaqQ2": "Is the product exchange free?",
         "FaqA2": "Yes, exchanging products between community members is 100% free with zero fees. Members meet locally in public spaces.",
         "FaqQ3": "What types of used products can be exchanged?",
-        "FaqA3": "All genres are welcome: novels, fiction, manga, self-help, non-fiction, academic and school products in French, Arabic, and English.",
+        "FaqA3": "Include the brand, model, condition and accessories that come with your device.",
         "FaqQ4": "What if the owner has no product I want?",
         "FaqA4": "Use Tekno Store's credit system: give away your product to earn credits, then redeem them whenever you find a product you like from another reader."
       },
@@ -1246,19 +1246,19 @@
       "NewMessageDesc": "{user} sent you a message"
     },
     "ReadingList": {
-      "Title": "My Reading List",
-      "Subtitle": "Track your reading and progress, even for your personal products.",
+      "Title": "My selection",
+      "Subtitle": "Organize your products and track their use.",
       "AddBook": "Add a product",
-      "Empty": "Your reading list is empty.",
+      "Empty": "Your selection is empty.",
       "Status": {
-        "TO_READ": "To Read",
-        "READING": "Reading",
+        "TO_READ": "To explore",
+        "READING": "In progress",
         "COMPLETED": "Completed",
         "DROPPED": "Dropped",
         "ON_HOLD": "On Hold"
       },
       "Stats": {
-        "Library": "Library",
+        "Library": "Collection",
         "Completed": "{count} completed",
         "Authors": "Brands",
         "Explored": "Explored",
@@ -1433,9 +1433,9 @@
   "Promotion": {
     "SpecialPromotion": "Special Promotion",
     "GiftWaiting": "A gift is waiting for you",
-    "GiftDescription": "We celebrate our new readers! Receive an exclusive bookmark or a surprise product with your next order.",
+    "GiftDescription": "We celebrate our new customers! Receive an exclusive bookmark or a surprise product with your next order.",
     "BookmarksTitle": "Premium Bookmarks",
-    "BookmarksDesc": "Unique designs for every type of reader.",
+    "BookmarksDesc": "Designs for every style.",
     "RandomBookTitle": "Free Random Product",
     "RandomBookDesc": "Sometimes luck smiles: receive a free product.",
     "ExploreBtn": "Explore the Collection",
@@ -1471,7 +1471,7 @@
       "AccessDesc": "Read on your mobile, tablet, or computer without restriction."
     },
     "Catalog": {
-      "Subtitle": "Our digital library",
+      "Subtitle": "Our digital catalogue",
       "Title": "PDF Catalog",
       "Description": "{count} digital products available for immediate download.",
       "Empty": "Catalog coming soon",
@@ -1549,12 +1549,12 @@
       "BrowseShop": "Browse Shop",
       "ExploreMarketTitle": "Explore Community",
       "ExploreMarketDesc": "View available products",
-      "ExploreMarketLong": "Discover hundreds of products made available by other passionate readers.",
+      "ExploreMarketLong": "Discover hundreds of products made available by other passionate customers.",
       "ManageExchangesTitle": "Manage Exchanges",
       "ManageExchangesDesc": "Track ongoing requests",
       "ManageExchangesLong": "Accept or reject requests and stay in touch with your exchange partners.",
       "ManageBook": "Manage Product",
-      "EmptyLibraryTitle": "Your library is empty",
+      "EmptyLibraryTitle": "Your collection is empty",
       "EmptyLibraryDesc": "You haven't added any products for exchange yet.",
       "StartAdding": "Add my first product"
     },
@@ -1562,7 +1562,7 @@
     "ExchangesLabel": "Exchanges",
     "MyBooks": "My Library",
     "AddBook": "Add Product",
-    "TopReadersTitle": "Top Readers",
+    "TopReadersTitle": "Top Customers",
     "TopReadersSubtitle": "The most active members of the community.",
     "BookForm": {
       "FormTitle": "Add a product",
@@ -1668,7 +1668,7 @@
     "Edit": "Edit",
     "AboutAuthor": "About the brand",
     "ModeratorRole": "Tekno Store Editorial Team",
-    "ModeratorDescription": "Passionate about reading and literature, I share with you my discoveries, advice, and literary favorites to guide you in your next reads.",
+    "ModeratorDescription": "I share tips on choosing and using everyday tech.",
     "ShareTitle": "Share:",
     "Copied": "Copied!",
     "Share": {
@@ -1699,7 +1699,7 @@
   },
   "PWAInstallPrompt": {
     "title": "Install Tekno Store",
-    "description": "Access the bookstore quickly from your home screen.",
+    "description": "Access the store from your home screen.",
     "install": "Install",
     "later": "Later"
   },
@@ -1726,7 +1726,7 @@
     "fileLimits": "PDF, DOCX or TXT (Max 10MB)",
     "sending": "Sending...",
     "send": "Send my list",
-    "seoText": "Tekno Store.ma is your online bookstore in Morocco. We offer a wide selection of products (novels, manga, fine arts, children's products, personal development, and English products) as well as all school supplies (school bags, pencil cases, and back-to-school essentials). Drop your school list online and enjoy fast home delivery anywhere in Morocco (Casablanca, Rabat, Tangier, etc.). All our products are 100% authentic with secure payment by credit card or cash on delivery."
+    "seoText": "Find smartphones, computers, audio gear and accessories at Tekno Store, with delivery across Morocco."
   },
   "JoinUs": {
     "heroTag": "Job Opportunity",
@@ -1839,7 +1839,7 @@
   "OurServices": {
     "title": "Our Services",
     "subtitle": "Discover all the services Tekno Store offers for product lovers",
-    "hero_title": "Upgrade Your Reading Experience",
+    "hero_title": "Make shopping for tech easier",
     "hero_desc": "From buying and exchanging to special packs and local delivery, we have everything you need.",
     "services": {
       "buy": {
@@ -1848,7 +1848,7 @@
       },
       "exchange": {
         "title": "Product Exchange",
-        "desc": "Exchange products directly with other readers or earn credits for your next read."
+        "desc": "Exchange products directly with other customers or earn credits for your next read."
       },
       "packs": {
         "title": "Advantageous Packs",
@@ -1879,7 +1879,7 @@
     "Delivery": "Delivery Anywhere in Morocco",
     "PaymentOnDelivery": "Cash on Delivery",
     "QualityGuaranteed": "Quality Guaranteed",
-    "WhyChooseUs": "Why choose Tekno Store for your reading?",
+    "WhyChooseUs": "Why choose Tekno Store?",
     "BrowseCollection": "Browse our collection to find captivating stories written by the greatest writers in the Arab world.",
     "Mission1": "Our mission is to democratize access to culture. By choosing",
     "Mission2": "via our platform, you benefit from an intuitive interface, responsive customer service, and personalized recommendations.",
@@ -1900,7 +1900,7 @@
     "Description": "Enjoy ultra-fast Sonic delivery! Receive your favorite products in under an hour in Rabat, Sale, and Temara. Discover our immediately available selection.",
     "Badge": "Exclusive Sonic Service",
     "H1": "1-Hour Product Delivery in Rabat, Sale, Temara",
-    "P1": "Got a sudden urge to read? Looking for the perfect last-minute gift? Tekno Store introduces <strong>Sonic</strong>, Morocco's first ultra-fast product delivery service. Now, receive your favorite novels, essays, and textbooks in <strong>under an hour</strong>.",
+    "P1": "Looking for the perfect last-minute gift? Tekno Store introduces <strong>Sonic</strong>, Morocco's first ultra-fast product delivery service. Now, receive your tech accessories in <strong>under an hour</strong>.",
     "P2": "Our exclusive service currently covers <strong>Rabat, Sale, and Temara</strong>. No more waiting days: thanks to our optimized network of delivery partners and our logistics hub located in the heart of the capital, culture comes to you at lightning speed.",
     "P3": "How does it work? It's simple! Browse our complete catalog of Sonic-eligible products below. All these titles are in stock and ready to ship instantly. Confirm your order with the Sonic delivery option, and relax. Your next product is already on its way.",
     "Feature1Title": "Under 1 hour",
@@ -1917,13 +1917,13 @@
     "ProgrammeVendeurPartenaire": "Partner Seller Program",
     "OuvrezVotre": "Open your",
     "SuccursaleLitteraire": "literary branch.",
-    "HeroDescription": "Reach thousands of readers across Morocco. You manage your sales, we bring you qualified traffic.",
+    "HeroDescription": "Reach thousands of customers across Morocco. You manage your sales, we bring you qualified traffic.",
     "BtnDevenirVendeur": "Become a seller",
     "BtnCommentCaMarche": "How does it work?",
     "PourquoiVendre": "Why sell on Tekno Store?",
     "CroissancePriorite": "Your growth, our priority.",
     "Feature1Title": "Qualified Audience",
-    "Feature1Desc": "Your products are directly presented to thousands of reading enthusiasts in Morocco.",
+    "Feature1Desc": "Introduce your products to tech enthusiasts in Morocco.",
     "Feature2Title": "Autonomous management",
     "Feature2Desc": "You keep full control over your shipments and delivery methods with your customers.",
     "Feature3Title": "Direct profits",
@@ -1947,8 +1947,8 @@
     "FormDescription": "Fill out the form below so our team can validate your account and launch your store."
   },
   "DevenirVendeurForm": {
-    "StoreNameLabel": "Store / Bookstore Name *",
-    "StoreNamePlaceholder": "Ex: The Olive Bookstore",
+    "StoreNameLabel": "Store name *",
+    "StoreNamePlaceholder": "Example: Atlas Tech",
     "ManagerNameLabel": "Manager Name *",
     "ManagerNamePlaceholder": "Your first and last name",
     "EmailLabel": "Email Address *",
@@ -1991,7 +1991,7 @@
     "DescPlaceholder": "Talk a bit about the product or why you liked it...",
     "Category": "Category",
     "CatPlaceholder": "Select a category",
-    "CatRomans": "Novels & Fiction",
+    "CatRomans": "Phones and accessories",
     "CatDev": "Personal Development",
     "CatReligion": "Religion & Spirituality",
     "CatBusiness": "Business",
@@ -2106,7 +2106,7 @@
     "b3_title": "Fast Delivery",
     "b3_desc": "Express delivery everywhere in Morocco.",
     "b4_title": "Product Exchange",
-    "b4_desc": "Exchange your products with a community of readers.",
+    "b4_desc": "Exchange your products with a community of customers.",
     "b5_title": "Economical Packs",
     "b5_desc": "Take advantage of our exclusive offers on product packs."
   },

@@ -95,7 +95,7 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
 
     const handleLaunchBot = async () => {
         if (selectedBookIds.length === 0) {
-            setMessage({ type: 'error', text: 'Veuillez sélectionner au moins un livre à publier.' })
+            setMessage({ type: 'error', text: 'Veuillez sélectionner au moins un produit à publier.' })
             return
         }
 
@@ -122,7 +122,7 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
 
             setMessage({
                 type: 'success',
-                text: `Bot lancé avec succès pour ${selectedBookIds.length} livre(s) ! Chrome s'ouvre sur votre machine.`
+                text: `Bot lancé avec succès pour ${selectedBookIds.length} produit(s) ! Chrome s'ouvre sur votre machine.`
             })
         } catch (error: any) {
             console.error(error)
@@ -204,9 +204,9 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
                         <div>
                             <h2 className="text-lg font-black text-slate-900 flex items-center gap-2">
                                 <Layers className="w-5 h-5 text-blue-600" />
-                                Sélection des livres par lot
+                                Sélection des produits par lot
                             </h2>
-                            <p className="text-xs text-slate-500 font-medium">Cochez les livres que le bot doit publier à la chaîne</p>
+                            <p className="text-xs text-slate-500 font-medium">Cochez les produits que le bot doit publier à la chaîne</p>
                         </div>
 
                         <div className="flex items-center gap-2">
@@ -265,7 +265,7 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
                     <div className="max-h-[580px] overflow-y-auto space-y-2 pr-1 custom-scrollbar">
                         {filteredBooks.length === 0 ? (
                             <div className="text-center py-12 text-slate-400 font-medium text-sm">
-                                Aucun livre ne correspond à votre recherche.
+                                Aucun produit ne correspond à votre recherche.
                             </div>
                         ) : (
                             filteredBooks.map(book => {
@@ -447,7 +447,7 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
                                         </div>
                                         <h4 className="text-sm font-bold text-slate-800 line-clamp-1">{previewBook.title}</h4>
                                         <div className="text-xs text-slate-500 line-clamp-2">
-                                            {previewBook.description ? previewBook.description.replace(/<[^>]*>?/gm, '') : 'Livre en stock chez Tekno Store Store Maroc.'}
+                                            {previewBook.description ? previewBook.description.replace(/<[^>]*>?/gm, '') : 'Produit en stock chez Tekno Store Store Maroc.'}
                                         </div>
                                     </div>
                                 </div>
@@ -464,7 +464,7 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
                             </div>
                         ) : (
                             <div className="p-8 text-center text-slate-400 text-sm">
-                                Aucun livre sélectionné
+                                Aucun produit sélectionné
                             </div>
                         )}
                     </div>
@@ -592,7 +592,7 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
                         <div className="flex items-center justify-between">
                             <span className="text-xs text-slate-400 font-medium">Prêt pour le déploiement</span>
                             <span className="text-xs font-black text-emerald-400">
-                                {selectedBookIds.length} livre(s) dans le lot
+                                {selectedBookIds.length} produit(s) dans le lot
                             </span>
                         </div>
 
@@ -609,7 +609,7 @@ export default function FacebookBotClient({ books }: { books: BookItem[] }) {
                             ) : (
                                 <>
                                     <Play className="w-5 h-5 fill-current" />
-                                    <span>Publier le lot ({selectedBookIds.length} livres)</span>
+                                    <span>Publier le lot ({selectedBookIds.length} produits)</span>
                                 </>
                             )}
                         </button>

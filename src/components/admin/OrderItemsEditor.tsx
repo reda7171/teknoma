@@ -336,7 +336,7 @@ export default function OrderItemsEditor({
                         <Search className="w-4 h-4 text-gray-400 absolute left-3 top-1/2 -translate-y-1/2" />
                         <input 
                             type="text"
-                            placeholder="Rechercher un livre, jeu ou pack à ajouter..."
+                            placeholder="Rechercher un produit, jeu ou pack à ajouter..."
                             value={searchQuery}
                             onChange={handleSearch}
                             className="w-full pl-9 pr-4 py-2 border border-gray-200 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
@@ -360,7 +360,7 @@ export default function OrderItemsEditor({
                                         <p className="text-sm font-bold text-gray-900 truncate">{res.title}</p>
                                         <div className="flex items-center gap-2 mt-1">
                                             <span className="text-xs font-medium bg-blue-100 text-blue-800 px-1.5 py-0.5 rounded">
-                                                {res.type === 'PACK' ? 'Pack' : res.type === 'ACCESSORY' ? 'Jeu / Accessoire' : 'Livre'}
+                                                {res.type === 'PACK' ? 'Pack' : res.type === 'ACCESSORY' ? 'Jeu / Accessoire' : 'Produit'}
                                             </span>
                                             <span className="text-xs text-gray-500">{res.price} درهم</span>
                                         </div>

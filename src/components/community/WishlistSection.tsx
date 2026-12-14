@@ -119,7 +119,7 @@ export default function WishlistSection({ wishlist }: WishlistSectionProps) {
                             className="text-xs font-bold px-4 py-2 bg-[#f39c12]/10 text-[#f39c12] rounded-xl hover:bg-[#f39c12]/20 transition-colors flex items-center gap-2"
                         >
                             <Search className="w-4 h-4" />
-                            Rechercher un livre avec l'IA
+                            Rechercher un produit avec l'IA
                         </button>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">

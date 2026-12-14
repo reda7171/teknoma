@@ -262,7 +262,7 @@ export default function QRScannerModal({ isOpen, onClose }: QRScannerModalProps)
                                                     </div>
                                                     <div className="flex-1 min-w-0">
                                                         <p className="text-sm font-bold text-gray-900 truncate">{item.pack.name}</p>
-                                                        <p className="text-xs text-gray-500 font-medium">Quantité: {item.quantity} ({item.pack.books?.length || 0} livres)</p>
+                                                        <p className="text-xs text-gray-500 font-medium">Quantité: {item.quantity} ({item.pack.books?.length || 0} produits)</p>
                                                     </div>
                                                 </>
                                             )}

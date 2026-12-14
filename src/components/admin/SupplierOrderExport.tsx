@@ -10,7 +10,7 @@ export default function SupplierOrderExport({
 }) {
   const handleExportExcel = () => {
     const headers = [
-      'Titre du livre', 'Auteur', 'Catégorie', 'Stock actuel', 'Ventes (30j)',
+      'Produit', 'Marque', 'Catégorie', 'Stock actuel', 'Ventes (30j)',
       'Ventes/jour', 'Jours de stock', 'Statut', 'Qté recommandée',
       'Prix vente (MAD)', 'Prix revient (MAD)', 'Revenu estimé (MAD)', 'Coût estimé (MAD)'
     ]

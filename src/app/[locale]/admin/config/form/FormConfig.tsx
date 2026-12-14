@@ -2,38 +2,36 @@
 
 import { useState } from 'react'
 import { updateMultipleSettings } from '@/lib/actions/site-settings'
-import { Save, CheckCircle2, AlertCircle } from 'lucide-react'
+import { checkoutFields, checkoutSections, sectionKeys, type CheckoutFields, type CheckoutSections } from '@/lib/checkout-fields'
 
-interface FormConfigProps {
-    initialData: Record<string, string>
-}
-
-export default function FormConfig({ initialData }: FormConfigProps) {
-    const d = initialData
-    const [form, setForm] = useState({
-        form_show_email: d['form_show_email'] || 'false',
-        form_require_email: d['form_require_email'] || 'false',
-        form_show_address: d['form_show_address'] || 'true',
-        form_require_address: d['form_require_address'] || 'true',
-        form_show_city: d['form_show_city'] || 'true',
-        form_require_city: d['form_require_city'] || 'true',
-        form_show_note: d['form_show_note'] || 'true',
-    })
-
+export default function FormConfig({ initialData, initialSections, initialShowPayment, codEnabled }: {
+    initialData: CheckoutFields
+    initialSections: CheckoutSections
+    initialShowPayment: boolean
+    codEnabled: boolean
+}) {
+    const [showPayment, setShowPayment] = useState(initialShowPayment)
+    const [sections, setSections] = useState(initialSections)
+    const [fields, setFields] = useState(initialData)
     const [loading, setLoading] = useState(false)
     const [message, setMessage] = useState('')
-
-    const update = (key: string, value: string) => setForm(prev => ({ ...prev, [key]: value }))
 
     async function handleSubmit(e: React.FormEvent) {
         e.preventDefault()
         setLoading(true)
         setMessage('')
         try {
-            await updateMultipleSettings(
-                Object.entries(form).map(([key, value]) => ({ key, value, category: 'form' }))
-            )
-            setMessage('Configuration sauvegardée avec succès !')
+            const settings = checkoutFields.flatMap(([field, key]) => [
+                { key: `form_show_${key}`, value: String(fields[field].show), category: 'form' },
+                { key: `form_require_${key}`, value: String(fields[field].required), category: 'form' },
+            ])
+            settings.push({ key: 'form_show_payment', value: String(showPayment), category: 'form' })
+            for (const key of sectionKeys) {
+                settings.push({ key: `form_show_${key}`, value: String(sections[key]), category: 'form' })
+            }
+            const result = await updateMultipleSettings(settings)
+            if (!result.success) throw new Error()
+            setMessage('Configuration enregistrée.')
         } catch {
             setMessage('Erreur lors de la sauvegarde.')
         } finally {
@@ -41,76 +39,81 @@ export default function FormConfig({ initialData }: FormConfigProps) {
         }
     }
 
-    const toggleField = (label: string, showKey: keyof typeof form, requireKey?: keyof typeof form) => (
-        <div className="flex items-center justify-between py-4 border-b border-gray-100 last:border-0">
-            <div>
-                <p className="text-sm font-bold text-gray-800">{label}</p>
-            </div>
-            <div className="flex items-center gap-6">
-                <label className="flex items-center gap-2 cursor-pointer">
-                    <input
-                        type="checkbox"
-                        checked={form[showKey] === 'true'}
-                        onChange={e => update(showKey, e.target.checked ? 'true' : 'false')}
-                        className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500"
-                    />
-                    <span className="text-sm text-gray-600">Afficher</span>
-                </label>
-                
-                {requireKey && (
-                    <label className="flex items-center gap-2 cursor-pointer">
-                        <input
-                            type="checkbox"
-                            checked={form[requireKey] === 'true'}
-                            onChange={e => update(requireKey, e.target.checked ? 'true' : 'false')}
-                            disabled={form[showKey] !== 'true'}
-                            className="w-4 h-4 text-blue-600 rounded border-gray-300 focus:ring-blue-500 disabled:opacity-50"
-                        />
-                        <span className={`text-sm ${form[showKey] === 'true' ? 'text-gray-600' : 'text-gray-400'}`}>Obligatoire</span>
-                    </label>
-                )}
-            </div>
-        </div>
-    )
-
     return (
         <form onSubmit={handleSubmit} className="space-y-6">
-            {message && (
-                <div className={`flex items-center gap-3 p-4 rounded-xl text-sm font-medium ${message.includes('succès') ? 'bg-green-50 text-green-700 border border-green-200' : 'bg-red-50 text-red-700 border border-red-200'}`}>
-                    {message.includes('succès') ? <CheckCircle2 className="w-5 h-5" /> : <AlertCircle className="w-5 h-5" />}
-                    {message}
+            <fieldset disabled={loading} className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-6">
+                <legend className="sr-only">Champs du checkout</legend>
+                <div className="grid grid-cols-[1fr_auto_auto] items-center gap-x-3 sm:gap-x-8 text-sm text-gray-800">
+                    <strong>Champ</strong><strong>Afficher</strong><strong>Obligatoire</strong>
+                    {checkoutFields.map(([field, , label]) => (
+                        <div key={field} className="col-span-3 grid grid-cols-subgrid items-center border-t border-gray-200 py-4 first-of-type:mt-4">
+                            <span className="font-semibold">{label}</span>
+                            {(['show', 'required'] as const).map(option => (
+                                <input key={option} type="checkbox" className="mx-auto size-5 cursor-pointer disabled:opacity-30"
+                                    aria-label={label + (option === 'show' ? ' — Afficher' : ' — Obligatoire')}
+                                    checked={fields[field][option]} disabled={option === 'required' && !fields[field].show}
+                                    onChange={event => {
+                                        const checked = event.target.checked
+                                        setMessage('')
+                                        setFields(prev => ({
+                                            ...prev,
+                                            [field]: option === 'show'
+                                                ? { show: checked, required: checked && prev[field].required }
+                                                : { ...prev[field], required: checked },
+                                        }))
+                                    }} />
+                            ))}
+                        </div>
+                    ))}
                 </div>
-            )}
-
-            <div className="bg-gray-50 rounded-xl border border-gray-200 p-6">
-                <h2 className="text-lg font-black text-gray-900 mb-4">Champs du Checkout (Commande COD)</h2>
-                
-                <div className="space-y-2">
-                    <div className="flex justify-between py-4 border-b border-gray-200">
-                        <p className="text-sm font-bold text-gray-800">Nom & Prénom</p>
-                        <p className="text-sm text-gray-500 italic">Toujours affiché et obligatoire</p>
-                    </div>
-                    
-                    <div className="flex justify-between py-4 border-b border-gray-200">
-                        <p className="text-sm font-bold text-gray-800">Téléphone</p>
-                        <p className="text-sm text-gray-500 italic">Toujours affiché et obligatoire</p>
-                    </div>
-
-                    {toggleField('Adresse Email', 'form_show_email', 'form_require_email')}
-                    {toggleField('Adresse de Livraison', 'form_show_address', 'form_require_address')}
-                    {toggleField('Ville', 'form_show_city', 'form_require_city')}
-                    {toggleField('Note / Commentaire', 'form_show_note')}
+                {!fields.phone.required && !fields.email.required && (
+                    <p className="text-sm text-amber-800">Une commande pourra être passée sans téléphone ni email.</p>
+                )}
+            </fieldset>
+            <fieldset disabled={loading} className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-6">
+                <legend className="sr-only">Sections du checkout</legend>
+                <div className="flex justify-between pb-3 text-sm font-bold text-gray-900">
+                    <span>Sections du checkout</span><span>Afficher</span>
                 </div>
+                {sectionKeys.map(key => (
+                    <label key={key} className="flex cursor-pointer items-center justify-between gap-4 border-t border-gray-200 py-4 text-sm font-semibold text-gray-800">
+                        <span>{checkoutSections[key]}
+                            {key === 'coupon' && <span className="mt-1 block font-normal text-gray-600">
+                                Masquer la saisie du code conserve les remises automatiques.
+                            </span>}
+                        </span>
+                        <input type="checkbox" className="mx-3 size-5 shrink-0" checked={sections[key]}
+                            onChange={event => {
+                                const checked = event.target.checked
+                                setSections(prev => ({ ...prev, [key]: checked }))
+                                setMessage('')
+                            }} />
+                    </label>
+                ))}
+            </fieldset>
+            <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 sm:p-6">
+                <label className="flex cursor-pointer items-center justify-between gap-3 font-semibold text-gray-900">
+                    Afficher la section Paiement
+                    <input type="checkbox" className="size-5" checked={showPayment} disabled={loading}
+                        onChange={event => {
+                            setShowPayment(event.target.checked)
+                            setMessage('')
+                        }} />
+                </label>
+                <p className="mt-2 text-sm text-gray-600">
+                    Si vous masquez cette section, le paiement à la livraison sera sélectionné automatiquement.
+                    Les commandes entièrement numériques conservent le paiement à distance.
+                </p>
+                {!codEnabled && !showPayment && (
+                    <p className="mt-2 text-sm text-amber-800">
+                        La section restera visible tant que le paiement à la livraison est désactivé.
+                    </p>
+                )}
             </div>
-
-            <button
-                type="submit"
-                disabled={loading}
-                className="w-full sm:w-auto px-8 py-3 bg-black text-white text-sm font-black uppercase tracking-widest rounded-xl hover:bg-gray-800 transition-colors flex items-center justify-center gap-2"
-            >
-                <Save className="w-4 h-4" />
-                {loading ? 'Enregistrement...' : 'Enregistrer'}
+            <button type="submit" disabled={loading} className="rounded-xl bg-black px-8 py-3 font-bold text-white">
+                {loading ? 'Enregistrement…' : 'Enregistrer'}
             </button>
+            <p role="status">{message}</p>
         </form>
     )
 }

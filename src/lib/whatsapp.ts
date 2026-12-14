@@ -35,18 +35,18 @@ export function getWhatsAppStatusMessage(payload: WhatsAppNotificationPayload): 
     if (status === 'SHIPPED') {
         const carrierInfo = shippingCompanyName ? ` via ${shippingCompanyName}` : ''
         const trackingInfo = trackingID ? ` (N° suivi: ${trackingID})` : ''
-        return `Salam ${fullName} ! 📦\n\nBonne nouvelle ! Votre colis Tekno Store #${shortId} vient d'être expédié${carrierInfo}${trackingInfo}.\n\nLe livreur vous contactera par téléphone pour la livraison à domicile (Paiement à la livraison 💵).\n\nVous pouvez suivre votre livraison en direct : ${trackingLink}\n\nMerci infiniment de votre confiance ! 📚✨\nL'équipe tekno.ma`
+        return `Salam ${fullName} ! 📦\n\nBonne nouvelle ! Votre colis Tekno Store #${shortId} vient d'être expédié${carrierInfo}${trackingInfo}.\n\nLe livreur vous contactera par téléphone pour la livraison à domicile (Paiement à la livraison 💵).\n\nVous pouvez suivre votre livraison en direct : ${trackingLink}\n\nMerci infiniment de votre confiance ! ✨\nL'équipe tekno.ma`
     }
 
     if (status === 'DELIVERED') {
-        return `Salam ${fullName} ! 🎉\n\nVotre commande Tekno Store #${shortId} a été livrée avec succès !\n\nToute l'équipe Tekno Store vous remercie chaleureusement pour votre confiance. Nous espérons que vos livres vous apporteront beaucoup de plaisir et d'inspiration 📖✨.\n\nN'hésitez pas à nous laisser votre avis sur le site : https://tekno.ma\n\nMerci de votre confiance et à très bientôt pour de nouvelles lectures ! 📚`
+        return `Salam ${fullName} ! 🎉\n\nVotre commande Tekno Store #${shortId} a été livrée avec succès !\n\nToute l'équipe Tekno Store vous remercie chaleureusement pour votre confiance. Nous espérons que votre commande vous donne entière satisfaction.\n\nN'hésitez pas à nous laisser votre avis sur le site : https://tekno.ma\n\nÀ bientôt sur Tekno Store !`
     }
 
     if (status === 'CONFIRMED') {
-        return `Salam ${fullName} !\n\nVotre commande Tekno Store #${shortId} est confirmée et en cours de préparation dans notre dépôt 📦.\n\nSuivi de commande : ${trackingLink}\nMerci de votre confiance ! 📚✨`
+        return `Salam ${fullName} !\n\nVotre commande Tekno Store #${shortId} est confirmée et en cours de préparation dans notre dépôt 📦.\n\nSuivi de commande : ${trackingLink}\nMerci de votre confiance ! ✨`
     }
 
-    return `Salam ${fullName} !\n\nLe statut de votre commande Tekno Store #${shortId} a été mis à jour : ${status}.\nSuivi : ${trackingLink}\nMerci de votre confiance ! 📚`
+    return `Salam ${fullName} !\n\nLe statut de votre commande Tekno Store #${shortId} a été mis à jour : ${status}.\nSuivi : ${trackingLink}\nMerci de votre confiance !`
 }
 
 /**

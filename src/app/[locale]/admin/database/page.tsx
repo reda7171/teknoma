@@ -327,7 +327,7 @@ export default function DatabasePage() {
                 <div className="space-y-6">
                     {/* Snippets for Book Table */}
                     <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-hide">
-                        <span className="text-sm font-bold text-gray-500 whitespace-nowrap bg-white px-3 py-1.5 rounded-lg border border-gray-200">Table Livre (Book) :</span>
+                        <span className="text-sm font-bold text-gray-500 whitespace-nowrap bg-white px-3 py-1.5 rounded-lg border border-gray-200">Table Produit (Book) :</span>
                         <button
                             onClick={() => setSqlQuery("SELECT * FROM books ORDER BY createdAt DESC LIMIT 50;")}
                             className="px-3 py-1.5 bg-gray-100 hover:bg-indigo-50 text-gray-700 hover:text-indigo-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap border border-transparent hover:border-indigo-100"
@@ -386,7 +386,7 @@ export default function DatabasePage() {
                             onClick={() => setSqlQuery("DELETE FROM books WHERE id = 'ID_ICI';")}
                             className="px-3 py-1.5 bg-gray-100 hover:bg-red-50 text-gray-700 hover:text-red-700 text-xs font-bold rounded-lg transition-colors whitespace-nowrap border border-transparent hover:border-red-100"
                         >
-                            Supprimer un livre
+                            Supprimer un produit
                         </button>
                     </div>
 

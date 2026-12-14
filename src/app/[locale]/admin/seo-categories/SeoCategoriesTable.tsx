@@ -109,10 +109,10 @@ export default function SeoCategoriesTable({ categories }: { categories: any[] }
                         <option value="shown">Affichées</option>
                         <option value="hidden">Masquées</option>
                     </select>
-                    <select aria-label="Filtrer par livres" value={booksFilter} onChange={(event) => setBooksFilter(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium">
-                        <option value="all">Livres : tout</option>
-                        <option value="assigned">Avec livres</option>
-                        <option value="empty">Sans livre</option>
+                    <select aria-label="Filtrer par produits" value={booksFilter} onChange={(event) => setBooksFilter(event.target.value)} className="rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm font-medium">
+                        <option value="all">Produits : tout</option>
+                        <option value="assigned">Avec produits</option>
+                        <option value="empty">Sans produit</option>
                     </select>
                     <button type="button" onClick={resetFilters} disabled={!hasActiveFilters} className="inline-flex items-center justify-center gap-2 rounded-lg border border-gray-300 px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-40">
                         <RotateCcw className="h-4 w-4" /> Réinitialiser
@@ -128,7 +128,7 @@ export default function SeoCategoriesTable({ categories }: { categories: any[] }
                         <tr>
                             <th className="px-6 py-4">Catégorie</th>
                             <th className="px-6 py-4">Locale</th>
-                            <th className="px-6 py-4">Livres</th>
+                            <th className="px-6 py-4">Produits</th>
                             <th className="px-6 py-4">Mots-clés (Auto)</th>
                             <th className="px-6 py-4">Statut</th>
                             <th className="px-6 py-4">Page d&apos;accueil</th>

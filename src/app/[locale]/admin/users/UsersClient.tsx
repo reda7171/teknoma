@@ -80,8 +80,8 @@ export default function UsersClient({ initialUsers, initialPermissions }: { init
     const AVAILABLE_MENUS = [
         { id: 'dashboard', label: 'Dashboard' },
         { id: 'posts', label: 'Articles' },
-        { id: 'books', label: 'Livres' },
-        { id: 'digital-products', label: 'Livres Numériques' },
+        { id: 'books', label: 'Produits' },
+        { id: 'digital-products', label: 'Produits Numériques' },
         { id: 'authors', label: 'Auteurs' },
         { id: 'packs', label: 'Packs' },
         { id: 'orders', label: 'Commandes' },

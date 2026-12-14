@@ -34,7 +34,7 @@ export default function BookMemberships({ locale, packs, collections }: BookMemb
             {hasNone ? (
                 <div className="flex items-center gap-2.5 p-3 bg-gray-50 rounded-xl text-sm text-gray-500">
                     <AlertCircle className="w-4 h-4 text-gray-400 flex-shrink-0" />
-                    Ce livre n'appartient à aucun pack ni collection SEO.
+                    Ce produit n'appartient à aucun pack ni collection SEO.
                 </div>
             ) : (
                 <div className="space-y-4">

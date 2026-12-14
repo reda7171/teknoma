@@ -16,9 +16,9 @@ const SECTIONS = [
     fields: [
       { key: 'hero_badge', label: 'Badge (petite étiquette)', type: 'text', placeholder: 'Livraison 24-48h au Maroc' },
       { key: 'hero_title_part1', label: 'Titre — Partie 1', type: 'text', placeholder: 'Tekno Store' },
-      { key: 'hero_title_part2', label: 'Titre — Partie 2 (gris)', type: 'text', placeholder: 'Librairie.' },
+      { key: 'hero_title_part2', label: 'Titre — Partie 2 (gris)', type: 'text', placeholder: 'High-tech.' },
       { key: 'hero_description', label: 'Description', type: 'textarea', placeholder: 'Découvrez notre sélection...' },
-      { key: 'hero_btn_shop', label: 'Bouton Explorer', type: 'text', placeholder: 'Explorer la librairie' },
+      { key: 'hero_btn_shop', label: 'Bouton Explorer', type: 'text', placeholder: 'Explorer la boutique' },
       { key: 'hero_btn_google', label: 'Bouton Google', type: 'text', placeholder: 'Continuer avec Google' },
       { key: 'hero_btn_google_bonus', label: 'Badge Bonus Google', type: 'text', placeholder: '+10 DH Offerts' },
     ]
@@ -47,9 +47,9 @@ const SECTIONS = [
     fields: [
       { key: 'bestsellers_subtitle', label: 'Sous-titre', type: 'text', placeholder: 'Top Ventes' },
       { key: 'bestsellers_title', label: 'Titre principal', type: 'text', placeholder: 'Best Sellers' },
-      { key: 'bestsellers_description', label: 'Description', type: 'textarea', placeholder: 'Les livres les plus appréciés...' },
-      { key: 'bestsellers_view_all', label: 'Bouton Voir tout', type: 'text', placeholder: 'Voir tous les livres' },
-      { key: 'bestsellers_soon', label: 'Texte si aucun livre', type: 'text', placeholder: 'Bientôt disponible' },
+      { key: 'bestsellers_description', label: 'Description', type: 'textarea', placeholder: 'Les produits les plus appréciés...' },
+      { key: 'bestsellers_view_all', label: 'Bouton Voir tout', type: 'text', placeholder: 'Voir tous les produits' },
+      { key: 'bestsellers_soon', label: 'Texte si aucun produit', type: 'text', placeholder: 'Bientôt disponible' },
     ]
   },
   {
@@ -73,7 +73,7 @@ const SECTIONS = [
       { key: 'authors_subtitle', label: 'Sous-titre (badge)', type: 'text', placeholder: 'Nos Auteurs' },
       { key: 'authors_title', label: 'Titre', type: 'text', placeholder: 'Les Meilleurs' },
       { key: 'authors_description', label: 'Description', type: 'textarea', placeholder: 'Découvrez les auteurs...' },
-      { key: 'authors_view_books', label: 'Bouton voir livres', type: 'text', placeholder: 'Voir les livres' },
+      { key: 'authors_view_books', label: 'Bouton voir produits', type: 'text', placeholder: 'Voir les produits' },
       { key: 'authors_no_data', label: 'Texte si aucun auteur', type: 'text', placeholder: 'Bientôt disponible' },
     ]
   },
@@ -102,28 +102,28 @@ const SECTIONS = [
   },
   {
     id: 'exchange',
-    label: 'Section Échange de Livres',
+    label: 'Section Échange de produits',
     icon: RefreshCw,
     color: 'text-green-600',
     bg: 'bg-green-50',
     fields: [
       { key: 'exchange_subtitle', label: 'Sous-titre (badge)', type: 'text', placeholder: 'Communauté' },
-      { key: 'exchange_title', label: 'Titre', type: 'text', placeholder: 'Échangez vos Livres' },
+      { key: 'exchange_title', label: 'Titre', type: 'text', placeholder: 'Échangez vos produits' },
       { key: 'exchange_description', label: 'Description', type: 'textarea', placeholder: 'Donnez une seconde vie...' },
       { key: 'exchange_view_all', label: 'Bouton voir marché', type: 'text', placeholder: 'Voir le marché' },
       { key: 'exchange_view_more', label: 'Bouton explorer', type: 'text', placeholder: 'Explorer le marché' },
-      { key: 'exchange_no_data', label: 'Texte si aucun livre', type: 'text', placeholder: 'Aucun livre disponible' },
+      { key: 'exchange_no_data', label: 'Texte si aucun produit', type: 'text', placeholder: 'Aucun produit disponible' },
       { key: 'exchange_join', label: 'Bouton rejoindre', type: 'text', placeholder: 'Rejoindre la communauté' },
     ]
   },
   {
     id: 'digital',
-    label: 'Section Livres Numériques',
+    label: 'Section Produits numériques',
     icon: Zap,
     color: 'text-amber-500',
     bg: 'bg-amber-50',
     fields: [
-      { key: 'digital_badge', label: 'Badge', type: 'text', placeholder: 'Livres Numériques' },
+      { key: 'digital_badge', label: 'Badge', type: 'text', placeholder: 'Produits numériques' },
       { key: 'digital_title', label: 'Titre', type: 'text', placeholder: 'Lisez Partout' },
       { key: 'digital_description', label: 'Description', type: 'textarea', placeholder: 'Accédez à notre bibliothèque...' },
       { key: 'digital_feature_1', label: 'Fonctionnalité 1', type: 'text', placeholder: 'Téléchargement instantané PDF' },
@@ -155,7 +155,7 @@ const SECTIONS = [
     fields: [
       { key: 'cta_title_part1', label: 'Titre — Partie 1', type: 'text', placeholder: 'Prêt à lire' },
       { key: 'cta_title_part2', label: 'Titre — Partie 2 (gris)', type: 'text', placeholder: 'quelque chose de nouveau ?' },
-      { key: 'cta_button', label: 'Texte du bouton', type: 'text', placeholder: 'Découvrir la librairie' },
+      { key: 'cta_button', label: 'Texte du bouton', type: 'text', placeholder: 'Découvrir la boutique' },
     ]
   },
 ]

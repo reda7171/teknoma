@@ -33,7 +33,7 @@ export async function notifyOrderStatus(orderId: string, newStatus: string) {
     CONFIRMED:  'Votre commande a été confirmée ! Nous préparons votre colis.',
     PROCESSING: 'Votre commande est en cours de préparation.',
     SHIPPED:    'Votre commande est en route ! Le livreur est en chemin.',
-    DELIVERED:  'Votre commande a été livrée. Bonne lecture !',
+    DELIVERED:  'Votre commande a été livrée. Merci de votre confiance !',
     CANCELLED:  'Votre commande a été annulée. Contactez-nous pour plus d\'infos.',
   };
 

@@ -180,10 +180,10 @@ export default function FooterClient({ features = {}, siteLogo = null, socials =
                         <h3 className="text-[11px] rtl:text-base font-black uppercase tracking-[0.3em] rtl:tracking-normal text-white/50 mb-4 md:mb-8">{t('Navigation')}</h3>
                         <ul className="space-y-4" suppressHydrationWarning>
                             <li suppressHydrationWarning>
-                                <Link href="/books" title="Découvrir tous nos livres" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>{tNav('Books')}</Link>
+                                <Link href="/books" title="Découvrir tous nos produits" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>{tNav('Books')}</Link>
                             </li>
                             <li suppressHydrationWarning>
-                                <Link href="/books?usedOnly=true" title="Livres d'occasion à petits prix" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>
+                                <Link href="/books?usedOnly=true" title="Produits d'occasion à petits prix" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>
                                     {tNav('UsedBooks')}
                                 </Link>
                             </li>
@@ -193,19 +193,19 @@ export default function FooterClient({ features = {}, siteLogo = null, socials =
                                 </Link>
                             </li>
                             <li suppressHydrationWarning>
-                                <Link href="/mon-enfant" title="Livres et activités pour enfants" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>
+                                <Link href="/mon-enfant" title="Produits pour enfants" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>
                                     {tNav('KidsWorld')}
                                 </Link>
                             </li>
                             <li suppressHydrationWarning>
-                                <Link href="/packs" title="Packs de livres économiques" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>{tNav('Packs')}</Link>
+                                <Link href="/packs" title="Packs de produits" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>{tNav('Packs')}</Link>
                             </li>
                             <li suppressHydrationWarning>
                                 <Link href="/about" title="En savoir plus sur notre histoire" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>{t('About')}</Link>
                             </li>
                             {features.exchange === true && (
                                 <li suppressHydrationWarning>
-                                    <Link href="/community/market" title="Échanger vos livres entre lecteurs au Maroc" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>{tNav('Community')}</Link>
+                                    <Link href="/community/market" title="Échanger des produits au Maroc" className="text-gray-300 hover:text-white transition-colors text-sm rtl:text-base rtl:tracking-normal font-bold tracking-tight" suppressHydrationWarning>{tNav('Community')}</Link>
                                 </li>
                             )}
                             <li suppressHydrationWarning>

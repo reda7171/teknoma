@@ -28,10 +28,10 @@ export function PackJsonLd({ pack, locale, baseUrl = 'https://tekno.ma' }: PackJ
   // Description auto si absente
   const description = pack.description ||
     (locale === 'ar'
-      ? `باقة ${pack.name} تحتوي على ${pack.books?.length || 'عدة'} كتب من مكتبة Tekno Store. الدفع عند الاستلام، توصيل في المغرب.`
+      ? `باقة ${pack.name} تحتوي على ${pack.books?.length || 'عدة'} منتجات من متجر Tekno Store. الدفع عند الاستلام، توصيل في المغرب.`
       : locale === 'en'
-        ? `Pack ${pack.name} includes ${pack.books?.length || 'several'} books from Tekno Store bookstore. Cash on delivery, shipping across Morocco.`
-        : `Le pack ${pack.name} contient ${pack.books?.length || 'plusieurs'} livres de la librairie Tekno Store. Paiement à la livraison, livraison partout au Maroc.`
+        ? `Pack ${pack.name} includes ${pack.books?.length || 'several'} products from Tekno Store. Cash on delivery, shipping across Morocco.`
+        : `Le pack ${pack.name} contient ${pack.books?.length || 'plusieurs'} produits de Tekno Store. Paiement à la livraison, livraison partout au Maroc.`
     );
 
   // FAQ dynamique sur le pack
@@ -39,10 +39,10 @@ export function PackJsonLd({ pack, locale, baseUrl = 'https://tekno.ma' }: PackJ
     {
       "@type": "Question",
       "name": locale === 'ar'
-        ? `ما هي الكتب المتضمنة في باقة ${pack.name}؟`
+        ? `ما هي المنتجات المتضمنة في باقة ${pack.name}؟`
         : locale === 'en'
-          ? `What books are included in the ${pack.name} pack?`
-          : `Quels livres sont inclus dans le pack ${pack.name} ?`,
+          ? `What products are included in the ${pack.name} pack?`
+          : `Quels produits sont inclus dans le pack ${pack.name} ?`,
       "acceptedAnswer": {
         "@type": "Answer",
         "text": pack.books && pack.books.length > 0

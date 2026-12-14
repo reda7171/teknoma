@@ -45,7 +45,7 @@ export default async function InfluencerDashboard() {
                         <div className="w-12 h-12 bg-green-50 rounded-2xl flex items-center justify-center mb-4">
                             <TrendingUp className="w-6 h-6 text-green-600" />
                         </div>
-                        <p className="text-sm font-black text-gray-400 uppercase tracking-wider">Livres Vendus</p>
+                        <p className="text-sm font-black text-gray-400 uppercase tracking-wider">Produits vendus</p>
                         <h3 className="text-3xl font-black text-gray-900 mt-1">{totalItems}</h3>
                     </div>
 
@@ -114,7 +114,7 @@ export default async function InfluencerDashboard() {
                                 <thead>
                                     <tr className="text-left border-b border-gray-100 bg-white">
                                         <th className="px-8 py-5 text-xs font-black text-gray-400 uppercase tracking-widest">Client / Ville</th>
-                                        <th className="px-8 py-5 text-xs font-black text-gray-400 uppercase tracking-widest">Livres</th>
+                                        <th className="px-8 py-5 text-xs font-black text-gray-400 uppercase tracking-widest">Produits</th>
                                         <th className="px-8 py-5 text-right text-xs font-black text-gray-400 uppercase tracking-widest">Total</th>
                                     </tr>
                                 </thead>

@@ -83,12 +83,12 @@ export default function AddToReadingListButton({ bookId, title, author, cover, t
         const result = await removeFromReadingListByBookId(bookId)
 
         if (result.success) {
-            showNotification(t('Common.RemovedFromReadingList') || 'Retiré de mes lectures', 'success')
+            showNotification(t('Common.RemovedFromReadingList') || 'Retiré de ma sélection', 'success')
             removeItem(bookId)
         } else {
             if (result.error === 'Non autorisé' || result.error === 'Vous devez être connecté') {
                 removeItem(bookId)
-                showNotification(t('Common.RemovedFromReadingList') || 'Retiré de mes lectures', 'success')
+                showNotification(t('Common.RemovedFromReadingList') || 'Retiré de ma sélection', 'success')
             } else {
                 showNotification(result.error || 'Erreur', 'error')
             }
@@ -104,7 +104,7 @@ export default function AddToReadingListButton({ bookId, title, author, cover, t
                 onClick={handleRemove}
                 disabled={loading} 
                 className={cn("p-2 text-emerald-600 bg-emerald-50 hover:bg-red-50 hover:text-red-500 rounded-full transition group", className)}
-                title={t('Common.RemovedFromReadingList') || "Retirer des lectures"}
+                title={t('Common.RemovedFromReadingList') || "Retirer de ma sélection"}
             >
                 {loading ? <BookOpen className="w-5 h-5 animate-pulse" /> : (
                     <>

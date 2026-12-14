@@ -14,17 +14,17 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
     const cityName = decodedCity.charAt(0).toUpperCase() + decodedCity.slice(1).toLowerCase();
 
     return {
-        title: `Livraison de Livres à ${cityName} - Achat en Ligne | Tekno Store`,
-        description: `Achetez vos livres en ligne et profitez d'une livraison express à ${cityName}. Paiement à la livraison, large choix de romans et développement personnel au Maroc.`,
-        keywords: `librairie ${cityName}, acheter livre ${cityName}, livraison livre ${cityName}, book store ${cityName}, romans ${cityName}, développement personnel ${cityName}`,
+        title: `Livraison de produits high-tech à ${cityName} - Achat en Ligne | Tekno Store`,
+        description: `Achetez vos produits en ligne et profitez d'une livraison express à ${cityName}. Paiement à la livraison, smartphones, ordinateurs et accessoires au Maroc.`,
+        keywords: `électronique ${cityName}, acheter smartphone ${cityName}, livraison high-tech ${cityName}`,
         alternates: {
             canonical: city.toLowerCase() === 'rabat'
                 ? `https://tekno.ma/${locale}/livraison-1h-rabat`
                 : `https://tekno.ma/${locale}/livraison/${city}`,
         },
         openGraph: {
-            title: `Livraison de Livres à ${cityName} - Achat en Ligne | Tekno Store`,
-            description: `Achetez vos livres en ligne et profitez d'une livraison express à ${cityName}. Paiement à la livraison, large choix de romans et développement personnel au Maroc.`,
+            title: `Livraison de produits high-tech à ${cityName} - Achat en Ligne | Tekno Store`,
+            description: `Achetez vos produits en ligne et profitez d'une livraison express à ${cityName}. Paiement à la livraison, smartphones, ordinateurs et accessoires au Maroc.`,
             images: ['/og-image.jpg'],
         }
     }
@@ -57,7 +57,7 @@ export default async function DeliveryCityPage({ params }: { params: Promise<{ l
             {
                 '@type': 'LocalBusiness',
                 '@id': `${baseUrl}/#organization`,
-                name: 'Librairie Tekno Store',
+                name: 'Tekno Store',
                 url: baseUrl,
                 image: `${baseUrl}/logo.png`,
                 areaServed: {
@@ -72,7 +72,7 @@ export default async function DeliveryCityPage({ params }: { params: Promise<{ l
                     '@type': 'Offer',
                     itemOffered: {
                         '@type': 'Service',
-                        name: `Livraison de livres à ${cityName}`
+                        name: `Livraison de produits high-tech à ${cityName}`
                     }
                 }
             },
@@ -110,11 +110,11 @@ export default async function DeliveryCityPage({ params }: { params: Promise<{ l
                         <span>Zone de couverture active</span>
                     </div>
                     <h1 className="text-5xl md:text-7xl font-black text-black tracking-tighter mb-6">
-                        Livraison de livres à <br className="hidden md:block"/>
+                        Livraison de produits high-tech à <br className="hidden md:block"/>
                         <span className="text-emerald-500 italic">{cityName}.</span>
                     </h1>
                     <p className="text-gray-500 max-w-2xl mx-auto text-lg font-medium">
-                        Tekno Store expédie vos livres favoris directement chez vous à {cityName}.
+                        Tekno Store expédie vos produits favoris directement chez vous à {cityName}.
                         Commandez aujourd'hui et payez à la réception en toute sécurité.
                     </p>
                 </div>
@@ -143,7 +143,7 @@ export default async function DeliveryCityPage({ params }: { params: Promise<{ l
                                 <Package className="w-8 h-8" />
                             </div>
                             <h3 className="text-lg font-black text-black uppercase tracking-tight">Grand Choix</h3>
-                            <p className="text-sm text-gray-500 font-medium">Découvrez notre vaste catalogue de romans, livres islamiques et de développement personnel.</p>
+                            <p className="text-sm text-gray-500 font-medium">Découvrez notre vaste catalogue de smartphones, ordinateurs et accessoires.</p>
                         </div>
                     </div>
                 </div>
@@ -154,7 +154,7 @@ export default async function DeliveryCityPage({ params }: { params: Promise<{ l
                 <div className="flex justify-between items-end mb-12">
                     <div>
                         <h2 className="text-3xl md:text-5xl font-black text-black tracking-tighter">
-                            Livres recommandés <br/><span className="text-gray-400">pour vous.</span>
+                            Produits recommandés <br/><span className="text-gray-400">pour vous.</span>
                         </h2>
                     </div>
                     <Link href="/books" className="hidden md:inline-flex items-center justify-center px-8 py-4 bg-black text-white font-black text-[10px] uppercase tracking-[0.2em] rounded-full hover:bg-gray-900 transition-colors">

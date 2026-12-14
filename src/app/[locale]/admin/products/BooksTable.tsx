@@ -812,35 +812,35 @@ export default function BooksTable({
 - SKU Vendeur: ${b.sellerSku || 'N/A'}`
         }).join('\n\n')
 
-        const prompt = `Act as an expert e-commerce copywriter & bookseller for Tekno Store bookstore & Jumia marketplace.
-I have ${selectedBooksData.length} book(s) to optimize.
+        const prompt = `Act as an expert e-commerce copywriter for Tekno Store electronics & Jumia marketplace.
+I have ${selectedBooksData.length} product(s) to optimize.
 
-=== BOOKS LIST TO PROCESS ===
+=== PRODUCTS TO PROCESS ===
 ${booksListText}
 
 CRITICAL INSTRUCTIONS:
-1. TITLES TRANSLITERATION:
-   For title_fr and title_en, DO NOT translate Arabic titles literally. You MUST use the phonetic transcription (transliteration) in Latin characters.
-   Example: "سلسلة روايات بساتين عربستان" MUST become "Silsilat teknot basatin arabistan" (NOT "Série de romans...").
+1. PRODUCT TITLES:
+   Write clear product names in French and English, preserving the official brand and model.
+   Keep model numbers, capacities and units unchanged. Do not invent specifications.
 2. STRICT ZERO PRICE / NO DISCOUNT POLICY:
    NEVER mention or include any price, currency, discount or promo in descriptions, titles, keywords, highlights or package content (ABSOLUTELY NO 'prix', 'price', 'سعر', 'ثمن', 'DH', 'MAD', 'درهم', 'gratuit', 'free', 'off', 'promo', '%', 'remise', 'solde'). Jumia strictly rejects listings containing price mentions in the description!
 3. MULTILINGUAL CONTENT & SEMANTIC SEO STRUCTURE:
-   - For "longDescription_ar", "longDescription_fr", and "longDescription_en", use semantic <h2> headings to capture high-intent long-tail and voice search queries in Morocco (e.g. <h2>Pourquoi lire ce produit ?</h2>, <h2>Résumé et thèmes principaux</h2>, <h2>À qui s'adresse ce produit ?</h2> / <h2>لماذا يجب قراءة هذا الكتاب؟</h2>, <h2>ملخص وأهم المحاور</h2>).
-   - "description_ar", "description_fr", "description_en": 2 to 3 engaging hook paragraphs highlighting the reading experience and book value.
-   - "category": Recommended main category (e.g. Romans & Littérature, Développement Personnel, Histoire, etc.).
+   - Use semantic <h2> headings for long descriptions. Focus on verified features, compatibility and practical uses.
+   - Keep short descriptions focused on the features that help a customer choose.
+   - "category": Recommend a relevant category such as Smartphones, Informatique, Audio or Accessoires.
    - "subCategory": Recommended subcategory.
-   - "seoKeywords": High-volume search keywords separated by commas (author name, title transliteration, genre, book in Morocco).
+   - "seoKeywords": Include the brand, model, product type and relevant searches in Morocco.
    - "jumiaHighlights": Clean HTML bullet points (<ul><li>...</li></ul>) with 3-4 key selling points WITHOUT any price.
    - "jumiaPackageContent": e.g. "1 x Produit : [Titre du produit]"
 
 STRICT JSON OUTPUT REQUIREMENT:
-You MUST return ONLY a valid JSON array of objects (one object per book), preserving the EXACT "id" for each book:
+You MUST return ONLY a valid JSON array of objects (one object per product), preserving the EXACT "id" for each product:
 [
   {
     "id": "EXACT_BOOK_ID",
     "title_ar": "العنوان بالعربية",
-    "title_fr": "Titre phonétique en français",
-    "title_en": "Phonetic title in English",
+    "title_fr": "Nom du produit en français",
+    "title_en": "Product name in English",
     "description_ar": "الوصف المختصر بالعربية",
     "description_fr": "Description courte et engageante en français",
     "description_en": "Engaging short description in English",

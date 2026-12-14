@@ -74,7 +74,7 @@ export default function EditBookForm({ book }: { book: any }) {
     }
 
     async function handleDelete() {
-        if (!confirm(t('ConfirmDelete') || 'Êtes-vous sûr de vouloir supprimer ce livre ?')) return
+        if (!confirm(t('ConfirmDelete') || 'Êtes-vous sûr de vouloir supprimer ce produit ?')) return
         
         setDeleteLoading(true)
         setError(null)
@@ -97,7 +97,7 @@ export default function EditBookForm({ book }: { book: any }) {
             </Link>
 
             <div className="text-center mb-10">
-                <h1 className="text-3xl font-black text-black tracking-tighter mb-2">{t('EditFormTitle') || 'Modifier le livre'}</h1>
+                <h1 className="text-3xl font-black text-black tracking-tighter mb-2">{t('EditFormTitle') || 'Modifier le produit'}</h1>
             </div>
 
             <form onSubmit={onSubmit} className="space-y-6">

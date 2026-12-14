@@ -6,6 +6,7 @@ import { useRouter } from '@/i18n/routing'
 import { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 import { createOrder } from '@/lib/actions/orders'
+import { visibleValues, type CheckoutFields, type CheckoutSections } from '@/lib/checkout-fields'
 import { ArrowLeft, CheckCircle, Package, Truck, Wallet, Ticket, Loader2, ArrowRight, Gift, ShieldCheck, Headset, X, Building2, QrCode, Zap } from 'lucide-react'
 import { Link } from '@/i18n/routing'
 import CouponInput from '@/components/CouponInput'
@@ -31,6 +32,9 @@ interface CheckoutForm {
 
 export default function CheckoutClient({
     user,
+    fields,
+    sections,
+    showPayment,
     minOrderAmount = 0,
     paymentSettings,
     is3For4Active,
@@ -38,6 +42,9 @@ export default function CheckoutClient({
     freeShippingThreshold = 500,
 }: {
     user?: { fullName?: string | null; email: string; image?: string | null; credits?: number } | null;
+    fields: CheckoutFields
+    sections: CheckoutSections
+    showPayment: boolean
     minOrderAmount?: number;
     paymentSettings?: { stripeEnabled?: boolean; codEnabled?: boolean; paypalEnabled?: boolean; cmiEnabled?: boolean; bankTransferEnabled?: boolean; bankTransferAccounts?: { bankName: string; accountName: string; rib: string; logo?: string; qrCode?: string }[] }
     is3For4Active?: boolean;
@@ -45,6 +52,8 @@ export default function CheckoutClient({
     freeShippingThreshold?: number;
 }) {
     const router = useRouter()
+    const canRemember = sections.profile && fields.fullName.show && fields.phone.show && fields.city.show && fields.address.show
+    const hasFields = Object.values(fields).some(field => field.show)
     const { items, getTotalPrice, clearCart, discount: instantOfferDiscount, sessionId } = useCartStore()
     const { showNotification } = useUIStore()
     const [mounted, setMounted] = useState(false)
@@ -96,7 +105,7 @@ export default function CheckoutClient({
     const [abandonedCartId, setAbandonedCartId] = useState<string | null>(null)
 
     const saveAbandonedCart = async () => {
-        const data = getValues()
+        const data = visibleValues(getValues(), fields)
         if (!data.phone && !data.email) return
 
         try {
@@ -156,7 +165,7 @@ export default function CheckoutClient({
             }
         }
         // Charger le profil de livraison sauvegardé
-        const profile = getSavedDeliveryProfile()
+        const profile = canRemember ? getSavedDeliveryProfile() : null
         if (profile) {
             setSavedProfile(profile)
             if (!getValues('fullName') && !getValues('phone')) {
@@ -276,7 +285,7 @@ export default function CheckoutClient({
     const totalDiscountAmount = discountAmount + instantDiscount + promo3for4Discount
 
     const finalTotalBeforeCredits = Math.max(0, subtotal - totalDiscountAmount + shippingFee)
-    const creditsToUse = useCredits && user?.credits ? Math.min(user.credits, finalTotalBeforeCredits) : 0
+    const creditsToUse = sections.credits && useCredits && user?.credits ? Math.min(user.credits, finalTotalBeforeCredits) : 0
     const finalTotal = Math.max(0, finalTotalBeforeCredits - creditsToUse)
 
     // Sélectionner le meilleur cadeau éligible
@@ -284,7 +293,8 @@ export default function CheckoutClient({
         .filter(g => g.minAmount <= subtotal)
         .sort((a, b) => b.minAmount - a.minAmount)[0]
 
-    const onSubmit = async (data: CheckoutForm) => {
+    const onSubmit = async (raw: CheckoutForm) => {
+        const data = visibleValues(raw, fields)
         setIsSubmitting(true)
         setError(null)
         fbPixelEvents.addPaymentInfo()
@@ -335,7 +345,7 @@ export default function CheckoutClient({
                     items: orderItems,
                     couponCode: coupon?.code,
                     discount: totalDiscountAmount,
-                    useCredits: useCredits,
+                    useCredits: sections.credits && useCredits,
                     utmSource: localStorage.getItem('utm_source') || undefined,
                     utmMedium: localStorage.getItem('utm_medium') || undefined,
                     utmCampaign: localStorage.getItem('utm_campaign') || undefined,
@@ -383,7 +393,7 @@ export default function CheckoutClient({
                 }
 
                 // Sauvegarder les coordonnées pour le prochain passage
-                if (rememberDetails) {
+                if (rememberDetails && canRemember) {
                     saveDeliveryProfile({
                         fullName: data.fullName,
                         phone: data.phone,
@@ -470,13 +480,13 @@ export default function CheckoutClient({
                 {/* Formulaire Principal */}
                 <div className="lg:col-span-2 space-y-6 sm:space-y-10 lg:space-y-12">
                     <form id="checkout-form" onSubmit={handleSubmit(onSubmit)} className="space-y-6 sm:space-y-10 lg:space-y-12">
-                        <div className="bg-white rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-sm border border-gray-100">
+                        {hasFields && <div className="bg-white rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-sm border border-gray-100">
                             <h2 className="text-xl sm:text-2xl font-black text-black mb-6 sm:mb-10 flex items-center gap-3 sm:gap-4">
                                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-black text-white rounded-xl sm:rounded-2xl flex items-center justify-center text-xs sm:text-sm shadow-xl">01</div>
                                 {t('ShippingInfo')}
                             </h2>
 
-                            {savedProfile && (
+                            {canRemember && savedProfile && (
                                 <div className="mb-8 p-4 sm:p-5 bg-gradient-to-r from-emerald-50 via-white to-emerald-50 rounded-2xl border border-emerald-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 shadow-sm">
                                     <div className="flex items-center gap-3">
                                         <div className="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-black text-xs shrink-0 shadow-md">
@@ -510,28 +520,31 @@ export default function CheckoutClient({
                                 </div>
                             )}
 
-                            <div className="space-y-3 mb-8">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('FullName')}</label>
+                            {fields.fullName.show && <div className="space-y-3 mb-8">
+                                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('FullName')}{fields.fullName.required && ' *'}</label>
                                 <input
-                                    {...registerWithTracker('fullName', { required: t('Errors.FullNameRequired') })}
+                                    {...registerWithTracker('fullName', { required: fields.fullName.required && t('Errors.FullNameRequired') })}
                                     className="w-full px-6 py-5 bg-pixio-cream/50 border-2 border-transparent rounded-[1.5rem] focus:bg-white focus:border-black outline-none transition-all font-black text-black"
                                 />
                                 {errors.fullName && <p className="text-red-500 text-[10px] font-black uppercase mt-1 ml-1">{errors.fullName.message}</p>}
-                            </div>
+                            </div>}
 
-                            <div className="hidden">
-                                <input
-                                    {...register('email')}
-                                    type="hidden"
+                            {fields.email.show && <div className="space-y-3 mb-8">
+                                <label htmlFor="checkout-email" className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">
+                                    {locale === 'ar' ? 'البريد الإلكتروني' : 'Email'}{fields.email.required && ' *'}
+                                </label>
+                                <input id="checkout-email" type="email" autoComplete="email" required={fields.email.required}
+                                    {...registerWithTracker('email', { required: fields.email.required })}
+                                    className="w-full px-6 py-5 bg-pixio-cream/50 border-2 border-transparent rounded-[1.5rem] focus:bg-white focus:border-black outline-none transition-all font-black text-black"
                                 />
-                            </div>
+                            </div>}
 
-                            <div className="space-y-3 mb-8">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('MobileNumber')}</label>
+                            {fields.phone.show && <div className="space-y-3 mb-8">
+                                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('MobileNumber')}{fields.phone.required && ' *'}</label>
                                 <input
                                     {...(() => {
                                         const reg = registerWithTracker('phone', {
-                                            required: t('Errors.PhoneRequired'),
+                                            required: fields.phone.required && t('Errors.PhoneRequired'),
                                             pattern: {
                                                 value: /^\s*(?:(?:\+|00)212|0)\s*[5-7](?:\s*\d){8}\s*$/,
                                                 message: t('Errors.PhoneInvalid')
@@ -560,13 +573,13 @@ export default function CheckoutClient({
                                     className="w-full px-6 py-5 bg-pixio-cream/50 border-2 border-transparent rounded-[1.5rem] focus:bg-white focus:border-black outline-none transition-all font-black text-black"
                                 />
                                 {errors.phone && <p className="text-red-500 text-[10px] font-black uppercase mt-1 ml-1">{errors.phone.message}</p>}
-                            </div>
+                            </div>}
 
-                            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                                <div className="space-y-3 relative city-suggestion-container">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('City')}</label>
+                            {(fields.city.show || fields.address.show) && <div className={`${fields.city.show && fields.address.show ? 'md:grid-cols-2' : ''} grid grid-cols-1  gap-8 mb-8`}>
+                                {fields.city.show && <div className="space-y-3 relative city-suggestion-container">
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('City')}{fields.city.required && ' *'}</label>
                                     <input
-                                        {...registerWithTracker('city', { required: t('Errors.CityRequired') })}
+                                        {...registerWithTracker('city', { required: fields.city.required && t('Errors.CityRequired') })}
                                         placeholder={t('ChooseCity')}
                                         autoComplete="off"
                                         onFocus={() => {
@@ -596,26 +609,26 @@ export default function CheckoutClient({
                                     )}
 
                                     {errors.city && <p className="text-red-500 text-[10px] font-black uppercase mt-1 ml-1">{errors.city.message}</p>}
-                                </div>
-                                <div className="space-y-3">
-                                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('FullAddress')}</label>
+                                </div>}
+                                {fields.address.show && <div className="space-y-3">
+                                    <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('FullAddress')}{fields.address.required && ' *'}</label>
                                     <input
-                                        {...register('address', { required: t('Errors.AddressRequired') })}
+                                        {...register('address', { required: fields.address.required && t('Errors.AddressRequired') })}
                                         className="w-full px-6 py-5 bg-pixio-cream/50 border-2 border-transparent rounded-[1.5rem] focus:bg-white focus:border-black outline-none transition-all font-black text-black"
                                     />
                                     {errors.address && <p className="text-red-500 text-[10px] font-black uppercase mt-1 ml-1">{errors.address.message}</p>}
-                                </div>
-                            </div>
+                                </div>}
+                            </div>}
 
-                            <div className="space-y-3">
-                                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{t('NoteOptional')}</label>
+                            {fields.comment.show && <div className="space-y-3">
+                                <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 ml-1">{fields.comment.required ? (locale === 'ar' ? 'ملاحظة' : 'Note') : t('NoteOptional')}{fields.comment.required && ' *'}</label>
                                 <textarea
-                                    {...register('comment')}
+                                    required={fields.comment.required} maxLength={1000} {...register('comment', { required: fields.comment.required })}
                                     className="w-full px-6 py-5 bg-pixio-cream/50 border-2 border-transparent rounded-[1.5rem] focus:bg-white focus:border-black outline-none transition-all font-black text-black min-h-[120px]"
                                 />
-                            </div>
+                            </div>}
 
-                            <label className="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100 text-xs font-black text-gray-700 cursor-pointer select-none">
+                            {canRemember && <label className="flex items-center gap-3 mt-6 pt-4 border-t border-gray-100 text-xs font-black text-gray-700 cursor-pointer select-none">
                                 <input
                                     type="checkbox"
                                     checked={rememberDetails}
@@ -623,10 +636,10 @@ export default function CheckoutClient({
                                     className="w-4 h-4 rounded text-black focus:ring-black accent-black cursor-pointer"
                                 />
                                 <span>{t('RememberDeliveryInfo')}</span>
-                            </label>
-                        </div>
+                            </label>}
+                        </div>}
 
-                        <div className="bg-white rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-sm border border-gray-100">
+                        {showPayment ? <div className="bg-white rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-sm border border-gray-100">
                             <h2 className="text-xl sm:text-2xl font-black text-black mb-6 sm:mb-10 flex items-center gap-3 sm:gap-4">
                                 <div className="w-10 h-10 sm:w-12 sm:h-12 bg-black text-white rounded-xl sm:rounded-2xl flex items-center justify-center text-xs sm:text-sm shadow-xl">02</div>
                                 {t('PaymentMethod')}
@@ -778,14 +791,16 @@ export default function CheckoutClient({
                                 </div>
                             )}
                             </div>
-                        </div>
+                        </div> : (
+                            <input type="hidden" {...register('paymentMethod')} value="COD" />
+                        )}
                     </form>
                 </div>
 
                 {/* Résumé Panier & Code Promo */}
                 <div className="lg:col-span-1">
                     <div className="bg-white rounded-2xl sm:rounded-[2.5rem] p-5 sm:p-8 lg:p-10 shadow-xl border border-gray-100 lg:sticky lg:top-24 space-y-6 sm:space-y-10">
-                        <div>
+                        {sections.products && <div>
                             <h2 className="text-xl font-black text-black tracking-tight mb-4 sm:mb-8">{t('SelectionSummary')}</h2>
                             <div className="space-y-6 max-h-[300px] overflow-y-auto pr-2 custom-scrollbar">
                                 {items.map((item) => (
@@ -838,10 +853,10 @@ export default function CheckoutClient({
                                     </div>
                                 )}
                             </div>
-                        </div>
+                        </div>}
 
                         {/* Section Coupon */}
-                        <div className="pt-6 sm:pt-10 border-t border-gray-50">
+                        <div hidden={!sections.coupon} className="pt-6 sm:pt-10 border-t border-gray-50">
                             <p className="text-[10px] rtl:text-sm font-black uppercase text-gray-400 tracking-[0.2em] rtl:tracking-normal mb-4 sm:mb-6">{t('PromotionalCode')}</p>
                             <CouponInput
                                 cartTotal={subtotal}
@@ -875,7 +890,7 @@ export default function CheckoutClient({
                             {promo3for4Discount > 0 && (
                                 <div className="flex justify-between items-center text-[11px] rtl:text-sm font-black uppercase tracking-widest rtl:tracking-normal text-rose-800 bg-rose-100 px-4 py-3 rounded-2xl">
                                     <span className="flex items-center gap-2">
-                                        <Ticket className="w-4 h-4" /> {locale === 'ar' ? 'الكتاب الرابع مجاناً' : '4ème Livre Offert'}
+                                        <Ticket className="w-4 h-4" /> {locale === 'ar' ? 'المنتج الرابع مجاناً' : locale === 'en' ? '4th product free' : '4ᵉ produit offert'}
                                     </span>
                                     <span>-{promo3for4Discount.toFixed(0)} {locale === 'ar' ? 'درهم' : 'MAD'}</span>
                                 </div>
@@ -889,7 +904,7 @@ export default function CheckoutClient({
                                 )}
                             </div>
 
-                            {user?.credits && user.credits > 0 ? (
+                            {sections.credits && user?.credits && user.credits > 0 ? (
                                     <div className="flex items-center justify-between p-4 bg-amber-50 rounded-2xl border border-amber-100 mt-4">
                                         <div className="flex items-center gap-3">
                                             <Wallet className="w-6 h-6 text-amber-500" />
@@ -956,7 +971,7 @@ export default function CheckoutClient({
                             )}
                         </button>
 
-                        <div className="space-y-4 mt-6">
+                        {sections.benefits && <div className="space-y-4 mt-6">
                             <div className="flex items-center gap-5 p-5 bg-pixio-cream/50 rounded-2xl border border-gray-50">
                                 <Truck className="w-8 h-8 text-black shrink-0" />
                                 <div>
@@ -978,13 +993,13 @@ export default function CheckoutClient({
                                     <p className="text-xs text-gray-500 mt-1">{t('WhatsAppSupport')}</p>
                                 </div>
                             </div>
-                        </div>
+                        </div>}
                     </div>
                 </div>
             </div>
 
             {/* Barre flottante mobile pour valider la commande immédiatement */}
-            <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 p-4 shadow-[0_-10px_25px_rgba(0,0,0,0.1)] flex items-center justify-between gap-4">
+            {sections.mobile && <div className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 p-4 shadow-[0_-10px_25px_rgba(0,0,0,0.1)] flex items-center justify-between gap-4">
                 <div>
                     <span className="text-[10px] font-black uppercase text-gray-400 tracking-wider block">{t('TotalAmount')}</span>
                     <span className="text-xl font-black text-black">{finalTotal.toFixed(0)} {locale === 'ar' ? 'درهم' : 'MAD'}</span>
@@ -1015,7 +1030,7 @@ export default function CheckoutClient({
                         </>
                     )}
                 </button>
-            </div>
+            </div>}
 
             {/* Modal Banque Sélectionnée */}
             {selectedBankIndex !== null && paymentSettings?.bankTransferAccounts && (

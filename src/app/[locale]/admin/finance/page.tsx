@@ -88,7 +88,7 @@ export default async function FinancePage(props: { params: Promise<{ locale: str
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
                 {[
                     { label: "Chiffre d'Affaire", value: grossRevenue, icon: TrendingUp, color: "bg-black text-white", sub: "Ventes totales" },
-                    { label: "Coût Vente", value: -stats.totalCostOfGoodsSold, icon: Wallet, color: "bg-orange-50 text-orange-600", sub: "Livres + Frais Fixes" },
+                    { label: "Coût Vente", value: -stats.totalCostOfGoodsSold, icon: Wallet, color: "bg-orange-50 text-orange-600", sub: "Produits + Frais Fixes" },
                     { label: "Dépenses", value: -operatingExpenses, icon: TrendingDown, color: "bg-red-50 text-red-600", sub: "Hors achat stock" },
                     { label: "Bénéfice Net", value: netProfit, icon: TrendingUp, color: netProfit >= 0 ? "bg-emerald-600 text-white shadow-xl shadow-emerald-200" : "bg-red-600 text-white shadow-xl shadow-red-200", sub: "Rentabilité réelle" }
                 ].map((stat, i) => (

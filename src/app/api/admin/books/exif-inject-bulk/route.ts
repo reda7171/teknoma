@@ -47,8 +47,8 @@ export async function POST(req: Request) {
                     XPAuthor: `${book.author} | Tekno Store`,
                     Artist: `${book.author} | Tekno Store`,
                     Creator: `${book.author} | Tekno Store`,
-                    XPComment: `Acheter ${book.title} de ${book.author} sur la librairie Tekno Store Maroc`,
-                    Description: `Acheter ${book.title} de ${book.author} sur la librairie Tekno Store Maroc`,
+                    XPComment: `Acheter ${book.title} de ${book.author} sur Tekno Store Maroc`,
+                    Description: `Acheter ${book.title} de ${book.author} sur Tekno Store Maroc`,
                     Copyright: 'Tekno Store',
                     Software: 'Tekno Store',
                 })

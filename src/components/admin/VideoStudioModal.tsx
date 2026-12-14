@@ -67,14 +67,14 @@ export default function VideoStudioModal({ isOpen, onClose, book }: VideoStudioM
     const [positions, setPositions] = useState({ ...DEFAULTS })
 
     // Textes
-    const [title, setTitle] = useState('Titre du Livre')
+    const [title, setTitle] = useState('Titre du Produit')
     const [author, setAuthor] = useState('par Auteur')
     const [price, setPrice] = useState('0 درهم')
     const [oldPrice, setOldPrice] = useState('')
     const [whatsapp, setWhatsapp] = useState('+212 600 00 00 00')
     const [badge, setBadge] = useState('Nouveau')
     const [caption, setCaption] = useState('')
-    const [hashtags, setHashtags] = useState('#tekno #lecture #livre #maroc')
+    const [hashtags, setHashtags] = useState('#tekno #hightech #electronique #maroc')
     const [musicLabel, setMusicLabel] = useState('Son original - Tekno Store')
     const [socialHandle, setSocialHandle] = useState('@tekno.book')
 
@@ -136,7 +136,7 @@ export default function VideoStudioModal({ isOpen, onClose, book }: VideoStudioM
                 return img;
             };
             setImages(book.image ? [getProxyUrl(book.image)] : [])
-            setTitle(book.title || 'Titre du Livre')
+            setTitle(book.title || 'Titre du Produit')
             setAuthor(`par ${book.author || 'Auteur'}`)
             setPrice(book.price ? `${book.price} درهم` : '0 درهم')
             setOldPrice(book.price ? `${Math.round(book.price * 1.3)} درهم` : '')

@@ -268,7 +268,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                             "about": {
                                 "@type": "Thing",
                                 "name": post.category || "Littérature",
-                                "description": "Article publié par Tekno Store, la 1ère plateforme de livres au Maroc."
+                                "description": "Article publié par Tekno Store, boutique high-tech au Maroc."
                             },
                             "inLanguage": locale === 'ar' ? 'ar-MA' : locale === 'en' ? 'en-MA' : 'fr-MA',
                             "wordCount": post.content ? post.content.trim().split(/\s+/).length : 0,
@@ -352,14 +352,14 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                 },
                                 {
                                     "@type": "Question",
-                                    "name": locale === 'ar' ? `أين يمكنني شراء الكتب الموصى بها في هذا المقال؟` : locale === 'en' ? `Where can I buy books recommended in this article?` : `Où puis-je acheter les livres recommandés dans cet article ?`,
+                                    "name": locale === 'ar' ? `أين يمكنني شراء المنتجات الموصى بها في هذا المقال؟` : locale === 'en' ? `Where can I buy products recommended in this article?` : `Où puis-je acheter les produits recommandés dans cet article ?`,
                                     "acceptedAnswer": {
                                         "@type": "Answer",
                                         "text": locale === 'ar'
-                                            ? `يمكنك العثور على جميع الكتب الموصى بها في مكتبة Tekno Store الإلكترونية على tekno.ma. الدفع عند الاستلام، توصيل سريع في المغرب.`
+                                            ? `يمكنك العثور على جميع المنتجات الموصى بها على tekno.ma. الدفع عند الاستلام، توصيل سريع في المغرب.`
                                             : locale === 'en'
-                                                ? `You can find all recommended books at the Tekno Store online bookstore on tekno.ma. Cash on delivery, fast shipping in Morocco.`
-                                                : `Vous trouverez tous les livres recommandés sur la librairie en ligne Tekno Store sur tekno.ma. Paiement à la livraison, livraison rapide au Maroc.`
+                                                ? `You can find all recommended products on tekno.ma. Cash on delivery, fast shipping in Morocco.`
+                                                : `Vous trouverez tous les produits recommandés sur tekno.ma. Paiement à la livraison, livraison rapide au Maroc.`
                                     }
                                 }
                             ]
@@ -406,7 +406,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                         <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] sm:text-xs font-black uppercase tracking-wider bg-amber-50 text-amber-900 border border-amber-200 mb-1.5">
                                             <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
                                             <span className="truncate">
-                                                {locale === 'ar' ? 'الكتاب موضوع هذا المقال' : locale === 'en' ? 'Book featured in this article' : 'Livre présenté dans cet article'}
+                                                {locale === 'ar' ? 'المنتج موضوع هذا المقال' : locale === 'en' ? 'Featured product' : 'Produit présenté dans cet article'}
                                             </span>
                                         </div>
                                         <h3 className="text-lg sm:text-xl font-black text-slate-900 line-clamp-2 w-full">
@@ -432,7 +432,7 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                     >
                                         <ShoppingBag className="w-4 h-4 text-amber-400 shrink-0" />
                                         <span>
-                                            {locale === 'ar' ? 'اطلب نسختك الآن' : locale === 'en' ? 'Order your copy' : 'Commander le livre'}
+                                            {locale === 'ar' ? 'اطلب المنتج الآن' : locale === 'en' ? 'Order this product' : 'Commander le produit'}
                                         </span>
                                         <ArrowRight className="w-4 h-4 rtl:rotate-180 shrink-0" />
                                     </Link>
@@ -642,10 +642,10 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                                                                 {locale === 'ar' ? 'تشكيلة مميزة' : locale === 'en' ? 'Special Selection' : 'Sélection Spéciale'}
                                                             </div>
                                                             <h4 className="text-2xl md:text-3xl font-black text-white leading-tight">
-                                                                {locale === 'ar' ? 'اكتشف تشكيلتنا من الكتب' : locale === 'en' ? 'Discover our book selection' : 'Découvrez notre sélection de livres'}
+                                                                {locale === 'ar' ? 'اكتشف تشكيلتنا من المنتجات' : locale === 'en' ? 'Discover our selection' : 'Découvrez notre sélection de produits'}
                                                             </h4>
                                                             <p className="text-slate-300/90 text-sm md:text-base font-medium max-w-lg">
-                                                                {locale === 'ar' ? 'كتب مختارة بعناية لتناسب جميع الأذواق وبأفضل الأسعار.' : locale === 'en' ? 'Carefully selected books for all tastes at the best prices.' : 'Des livres soigneusement sélectionnés pour tous les goûts aux meilleurs prix.'}
+                                                                {locale === 'ar' ? 'منتجات مختارة بعناية لتناسب جميع الأذواق وبأفضل الأسعار.' : locale === 'en' ? 'Carefully selected products for all tastes at the best prices.' : 'Des produits soigneusement sélectionnés pour tous les goûts aux meilleurs prix.'}
                                                             </p>
                                                         </div>
                                                         <a

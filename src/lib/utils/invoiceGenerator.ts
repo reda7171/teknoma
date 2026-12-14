@@ -366,7 +366,7 @@ export function generateInvoiceHtml(order: OrderInvoiceData, locale: string = 'f
                                 <img src="${logoSrc}" alt="Tekno Store Logo" style="height: 44px; width: auto; object-fit: contain; display: inline-block; vertical-align: middle;" />
                                 <div style="display: inline-block; vertical-align: middle;">
                                     <div class="company-title" style="margin: 0; line-height: 1.1;">Tekno Store BOOKS</div>
-                                    <div class="company-sub" style="margin-top: 2px;">Librairie & Édition • Maroc</div>
+                                    <div class="company-sub" style="margin-top: 2px;">Électronique et high-tech • Maroc</div>
                                 </div>
                             </div>
                             <div class="company-sub">Contact.tekno.ma@gmail.com | ${escapeHtml(phone)}</div>

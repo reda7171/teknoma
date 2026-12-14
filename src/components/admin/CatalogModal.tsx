@@ -138,7 +138,7 @@ export default function CatalogModal({ isOpen: initialIsOpen, onClose, triggerEv
 
     const handleGenerate = async () => {
         if (sortedBooks.length === 0) {
-            alert('Aucun livre trouvé.')
+            alert('Aucun produit trouvé.')
             return
         }
         setIsGenerating(true)
@@ -354,16 +354,16 @@ export default function CatalogModal({ isOpen: initialIsOpen, onClose, triggerEv
 
                             <div className="space-y-3">
                                 <h3 className="font-semibold text-gray-900 border-b pb-2 flex items-center gap-2 text-sm">
-                                    <LayoutList className="w-4 h-4 text-blue-600" /> Livres par page
+                                    <LayoutList className="w-4 h-4 text-blue-600" /> Produits par page
                                 </h3>
                                 <select aria-label="Champ de sélection"
                                     value={config.booksPerPage}
                                     onChange={(e) => setConfig({...config, booksPerPage: Number(e.target.value)})}
                                     className="w-full px-4 py-2.5 border rounded-xl text-sm bg-white font-medium"
                                 >
-                                    <option value="6">6 livres / page</option>
-                                    <option value="12">12 livres / page</option>
-                                    <option value="18">18 livres / page</option>
+                                    <option value="6">6 produits / page</option>
+                                    <option value="12">12 produits / page</option>
+                                    <option value="18">18 produits / page</option>
                                 </select>
                             </div>
 

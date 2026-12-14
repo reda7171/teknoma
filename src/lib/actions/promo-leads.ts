@@ -92,7 +92,7 @@ export async function submitPromoLead(data: SubmitPromoLeadInput) {
                         }).catch(() => null)
 
                         const template = templateSetting?.value ||
-                            "Salam ! Merci pour votre intérêt pour nos livres sur Tekno Store.\nVoici votre code promo de -{discount}% immédiat : *{promoCode}*.\nUtilisez-le dès maintenant pour finaliser votre commande : {siteUrl}/fr/cart"
+                            "Salam ! Merci pour votre intérêt pour nos produits sur Tekno Store.\nVoici votre code promo de -{discount}% immédiat : *{promoCode}*.\nUtilisez-le dès maintenant pour finaliser votre commande : {siteUrl}/fr/cart"
 
                         const siteUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tekno.ma'
                         const message = template

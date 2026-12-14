@@ -47,7 +47,7 @@ function parseCartData(rawJson?: string | null): CartProductItem[] {
         if (Array.isArray(parsed)) {
             return parsed.map((it: any) => ({
                 id: String(it.id || Math.random()),
-                title: it.title || it.name || 'Livre',
+                title: it.title || it.name || 'Produit',
                 price: Number(it.price) || 0,
                 quantity: Number(it.quantity) || 1,
                 image: it.image || undefined,

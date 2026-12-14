@@ -99,7 +99,7 @@ export default function CreateExchangeForm() {
 
                     {type === 'DIRECT' && (
                         <div>
-                            <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Livre à proposer (Offered)</label>
+                            <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Produit à proposer (Offered)</label>
                             <select aria-label="Champ de sélection"
                                 value={bookOfferedId}
                                 onChange={(e) => setBookOfferedId(e.target.value)}
@@ -113,7 +113,7 @@ export default function CreateExchangeForm() {
                                 ))}
                             </select>
                             {!requesterId && <p className="text-[10px] text-gray-400 mt-1">Sélectionnez d'abord un demandeur</p>}
-                            {requesterId && requesterBooks.length === 0 && <p className="text-[10px] text-orange-500 mt-1">Aucun livre disponible pour cet utilisateur</p>}
+                            {requesterId && requesterBooks.length === 0 && <p className="text-[10px] text-orange-500 mt-1">Aucun produit disponible pour cet utilisateur</p>}
                         </div>
                     )}
 
@@ -156,7 +156,7 @@ export default function CreateExchangeForm() {
                     </div>
 
                     <div>
-                        <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Livre demandé</label>
+                        <label className="block text-xs font-bold text-gray-500 uppercase mb-1">Produit demandé</label>
                         <select aria-label="Champ de sélection"
                             value={bookRequestedId}
                             onChange={(e) => setBookRequestedId(e.target.value)}
@@ -184,7 +184,7 @@ export default function CreateExchangeForm() {
                             onClick={() => setType('DIRECT')}
                             className={`flex-1 py-4 rounded-xl border-2 font-black text-xs uppercase tracking-widest transition-all ${type === 'DIRECT' ? 'border-black bg-black text-white' : 'border-gray-100 text-gray-400 hover:border-gray-200'}`}
                         >
-                            Échange Direct (Livre contre Livre)
+                            Échange Direct (Produit contre Produit)
                         </button>
                         <button
                             type="button"

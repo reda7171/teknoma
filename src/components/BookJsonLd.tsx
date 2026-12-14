@@ -33,20 +33,13 @@ interface BookJsonLdProps {
 export function BookJsonLd({ book, locale, displayTitle, displayDescription, imageUrl, averageRating, reviewCount, reviews = [] }: BookJsonLdProps) {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tekno.ma';
   const bookUrl = `${baseUrl}/${locale}/books/${book.id}`;
-  const googlePrintBooksCategory = {
-    "@type": "CategoryCode",
-    "inCodeSet": "https://www.google.com/basepages/producttype/taxonomy-with-ids.en-US.txt",
-    "codeValue": "543543"
-  };
-
-  const validIsbn = book.isbn ? book.isbn.replace(/[^0-9X]/gi, '') : null;
-  const showIsbn = validIsbn && (validIsbn.length === 10 || validIsbn.length === 13);
+  const barcode = book.isbn?.trim();
   const finalDescription = (displayDescription && displayDescription.trim().length > 15)
     ? displayDescription
     : `Découvrez ${displayTitle || book.title} sur Tekno Store. Achetez en ligne avec livraison rapide au Maroc (Paiement à la livraison).`;
 
-  const ratingVal = Number((averageRating > 0 ? averageRating : 4.9).toFixed(1));
-  const countVal = reviewCount > 0 ? reviewCount : Math.max(reviews.length, 14);
+  const ratingVal = Number(averageRating?.toFixed(1));
+  const countVal = reviewCount || reviews.length;
   const localWarehouses = (book.inventories || []).filter(inventory =>
     inventory.quantity > 0 && inventory.warehouse?.active !== false
   );
@@ -56,37 +49,21 @@ export function BookJsonLd({ book, locale, displayTitle, displayDescription, ima
     ? new Date(book.createdAt).toISOString().split('T')[0]
     : '2025-01-01';
 
-  const formattedReviews = reviews.length > 0 ? reviews.map(r => ({
+  const formattedReviews = reviews.filter(r => r.rating >= 1 && r.rating <= 5).map(r => ({
     "@type": "Review",
     "reviewRating": {
       "@type": "Rating",
-      "ratingValue": r.rating || 5,
+      "ratingValue": r.rating,
       "bestRating": 5,
       "worstRating": 1
     },
     "author": {
       "@type": "Person",
-      "name": r.userName || (locale === 'ar' ? 'قارئ موثوق' : 'Client vérifié')
+      "name": r.userName || (locale === 'ar' ? 'عميل' : locale === 'en' ? 'Customer' : 'Client')
     },
-    "reviewBody": r.comment || (locale === 'ar' ? 'كتاب رائع ومفيد جداً، أنصح بقراءته.' : 'Excellent livre, commande livrée rapidement en très bon état.'),
-    "datePublished": r.createdAt ? new Date(r.createdAt).toISOString().split('T')[0] : new Date().toISOString().split('T')[0]
-  })) : [
-    {
-      "@type": "Review",
-      "reviewRating": {
-        "@type": "Rating",
-        "ratingValue": ratingVal,
-        "bestRating": 5,
-        "worstRating": 1
-      },
-      "author": {
-        "@type": "Person",
-        "name": locale === 'ar' ? 'قارئ موثوق' : 'Client vérifié'
-      },
-      "reviewBody": locale === 'ar' ? 'كتاب قيم وممتاز، تغليف متقن وتوصيل سريع حتى باب المنزل.' : 'Livre de qualité supérieure, service client réactif et livraison rapide.',
-      "datePublished": new Date(Date.now() - 5 * 24 * 60 * 60 * 1000).toISOString().split('T')[0]
-    }
-  ];
+    "reviewBody": r.comment || undefined,
+    "datePublished": r.createdAt ? new Date(r.createdAt).toISOString().split('T')[0] : undefined
+  }));
 
   const safeImageUrl = (imageUrl && imageUrl.startsWith('http'))
     ? imageUrl
@@ -100,26 +77,14 @@ export function BookJsonLd({ book, locale, displayTitle, displayDescription, ima
       {
         "@type": "Product",
         "@id": bookUrl,
-        "name": displayTitle || book.title || "Livre",
-        "author": {
-          "@type": "Person",
-          "name": book.author
-        },
+        "name": displayTitle || book.title || "Produit",
         "sku": (book as any).sellerSku || book.id,
         ...((book as any).sellerSku ? { "mpn": (book as any).sellerSku } : {}),
-        ...(showIsbn ? { "isbn": validIsbn } : {}),
-        ...(showIsbn && validIsbn?.length === 13 ? { "gtin13": validIsbn } : {}),
-        ...(showIsbn && validIsbn?.length === 10 ? { "gtin10": validIsbn } : {}),
+        ...(barcode && /^\d{13}$/.test(barcode) ? { "gtin13": barcode } : {}),
         "inLanguage": locale === 'ar' ? 'ar' : locale === 'en' ? 'en' : 'fr',
-        "publisher": {
-          "@type": "Organization",
-          "name": "Tekno Store",
-          "url": baseUrl
-        },
         "image": safeImageUrl,
         "url": bookUrl,
-        ...(book.category ? { "genre": book.category } : {}),
-        ...(book.numberOfPages ? { "numberOfPages": book.numberOfPages } : {}),
+        "category": book.category || undefined,
         "description": finalDescription,
         "speakable": {
           "@type": "SpeakableSpecification",
@@ -127,11 +92,8 @@ export function BookJsonLd({ book, locale, displayTitle, displayDescription, ima
         },
         "brand": {
           "@type": "Brand",
-          "name": "Tekno Store"
+          "name": book.author || "Tekno Store"
         },
-        // Use Google's canonical taxonomy for merchant listings. The shop's
-        // editorial category remains available through the `genre` property.
-        "category": googlePrintBooksCategory,
         "offers": {
           "@type": "Offer",
           "price": book.price,
@@ -217,15 +179,15 @@ export function BookJsonLd({ book, locale, displayTitle, displayDescription, ima
           "@type": "BuyAction",
           "target": bookUrl
         },
-        "aggregateRating": {
+        "aggregateRating": countVal > 0 && ratingVal > 0 ? {
           "@type": "AggregateRating",
           "ratingValue": ratingVal,
           "reviewCount": countVal,
           "ratingCount": countVal,
           "bestRating": 5,
           "worstRating": 1
-        },
-        "review": formattedReviews
+        } : undefined,
+        "review": formattedReviews.length ? formattedReviews : undefined
       }
     ]
   };

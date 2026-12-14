@@ -94,7 +94,7 @@ export default function PackCreativeModal({ isOpen, onClose, pack, format = 'pos
         badge: 'Pack Spécial',
         logo: 'Tekno Store',
         name: pack?.name || 'Nom du Pack',
-        description: pack?.description || (pack?.books ? `${pack.books.length} Livres exceptionnels` : 'Livres exceptionnels'),
+        description: pack?.description || (pack?.books ? `${pack.books.length} produits sélectionnés` : 'produits sélectionnés'),
         limited: 'Offre Limitée',
         delivery_line1: 'Livraison',
         delivery_line2: 'Gratuite',
@@ -377,7 +377,7 @@ export default function PackCreativeModal({ isOpen, onClose, pack, format = 'pos
     useEffect(() => {
         if (isOpen && pack?.books) {
             setLayerOrder(pack.books.map(b => b.id))
-            const description = pack.description || `${pack.books.length} Livres exceptionnels`
+            const description = pack.description || `${pack.books.length} produits sélectionnés`
             setEditableTexts(prev => ({
                 ...prev,
                 name: pack.name,
@@ -409,10 +409,10 @@ export default function PackCreativeModal({ isOpen, onClose, pack, format = 'pos
             setCaption(
                 `🎁 ${pack.name}\n\n` +
                 `${description}\n\n` +
-                `Livres inclus :\n${titles}\n\n` +
+                `Produits inclus :\n${titles}\n\n` +
                 `💰 ${pack.price} درهم\n\n` +
                 `اطلب الآن 🛒 ${packUrl}\n\n` +
-                `#tekno #livres #packs #maroc #lecture #livresaddict #casablanca #rabat #booktokmaroc #culturemaroc #bibliophile #offre_speciale`
+                `#tekno #hightech #packs #maroc #offre_speciale`
             )
         }
     }, [isOpen, pack?.name, pack?.books?.length, pack?.price, pack?.description, pack?.id])
@@ -536,7 +536,7 @@ export default function PackCreativeModal({ isOpen, onClose, pack, format = 'pos
             const baseUrl = window.location.origin
             const productUrl = `${baseUrl}/fr/packs`
             const text = caption || `${editableTexts.name}\n${editableTexts.description}`
-            const tags = `#tekno #pack #lecture #maroc #culture #promo`
+            const tags = `#tekno #pack #hightech #maroc #electronique #promo`
 
             const newWindow = window.open()
             if (newWindow) {
@@ -946,7 +946,7 @@ export default function PackCreativeModal({ isOpen, onClose, pack, format = 'pos
             const authors = Array.from(new Set(pack.books.map(b => b.author))).filter(Boolean).join(', ');
 
             const prompt = lang === 'fr'
-                ? `Propose un nom très court et accrocheur (2 à 4 mots maximum) pour un pack de livres qui contient: ${titles}. Auteurs: ${authors}. Ne donne que le nom, pas de guillemets, pas de point.`
+                ? `Propose un nom très court et accrocheur (2 à 4 mots maximum) pour un pack de produits qui contient: ${titles}. Marques: ${authors}. Ne donne que le nom, pas de guillemets, pas de point.`
                 : `اقترح اسماً قصيراً جداً وجذاباً (من كلمتين إلى 4 كلمات كحد أقصى) لمجموعة كتب تحتوي على: ${titles}. المؤلفون: ${authors}. أعطني الاسم فقط دون أي مقدمات أو علامات تنصيص.`;
 
             const res = await fetch('/api/ai/generate', {
@@ -970,7 +970,7 @@ export default function PackCreativeModal({ isOpen, onClose, pack, format = 'pos
         try {
             const titles = pack.books.map(b => b.title).join(', ');
             const prompt = lang === 'fr'
-                ? `Rédige une phrase très courte et ultra-accrocheuse (maximum 8 à 12 mots) pour faire la promotion d'un pack de livres contenant: ${titles}. N'utilise pas d'emojis, ne mets pas de guillemets, et donne juste la phrase.`
+                ? `Rédige une phrase très courte et ultra-accrocheuse (maximum 8 à 12 mots) pour faire la promotion d'un pack de produits contenant: ${titles}. N'utilise pas d'emojis, ne mets pas de guillemets, et donne juste la phrase.`
                 : `اكتب جملة قصيرة جداً وجذابة (من 8 إلى 12 كلمة كحد أقصى) للترويج لـمجموعة من هذه الكتب: ${titles}. لا تستخدم إيموجي ولا علامات تنصيص وأعطني الجملة فقط.`;
 
             const res = await fetch('/api/ai/generate', {
@@ -1615,7 +1615,7 @@ export default function PackCreativeModal({ isOpen, onClose, pack, format = 'pos
                         {/* Dispositions */}
                         <div>
                             <label className="text-[10px] font-black uppercase tracking-widest text-gray-400 mb-4 block ml-1">
-                                Disposition des Livres
+                                Disposition des produits
                             </label>
                             <div className="grid grid-cols-5 gap-2">
                                 {LAYOUTS.map((layout, idx) => (

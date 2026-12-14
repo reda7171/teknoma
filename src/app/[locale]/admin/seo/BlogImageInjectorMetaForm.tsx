@@ -336,7 +336,7 @@ export default function BlogImageInjectorMetaForm({ posts }: BlogImageInjectorMe
     function autoGenerateAll() {
         const updated: Record<string, { alt: string; title: string; keywords: string }> = {}
 
-        const frKeywords = "blog lecture, articles sur les livres, conseils lecture, tekno blog, actualité littéraire maroc, chroniques littéraires";
+        const frKeywords = "blog high-tech, guides d’achat, conseils informatique, Tekno Store, actualité tech Maroc";
         const arKeywords = "مدونة القراءة, مقالات عن الكتب, نصائح للقراءة, مدونة Tekno Store, أخبار الأدب المغرب, مراجعات الكتب";
         const enKeywords = "reading blog, book articles, reading tips, tekno blog, literary news morocco, book reviews";
 

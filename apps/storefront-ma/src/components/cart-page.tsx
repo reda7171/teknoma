@@ -6,9 +6,9 @@ import type { Locale } from '@/lib/i18n'
 import { useCart } from './cart-provider'
 
 const labels = {
-  fr: { title: 'Votre panier', empty: 'Votre panier attend son premier livre.', browse: 'Découvrir les livres', remove: 'Supprimer', subtotal: 'Sous-total', shipping: 'Livraison', free: 'Offerte', total: 'Total estimé', checkout: 'Continuer vers la livraison', secure: 'Paiement à la réception · commande sécurisée' },
-  ar: { title: 'سلة المشتريات', empty: 'سلتك تنتظر كتابها الأول.', browse: 'اكتشف الكتب', remove: 'حذف', subtotal: 'المجموع المؤقت', shipping: 'التوصيل', free: 'مجاني', total: 'المجموع المتوقع', checkout: 'متابعة معلومات التوصيل', secure: 'الدفع عند الاستلام · طلب آمن' },
-  en: { title: 'Your cart', empty: 'Your cart is waiting for its first book.', browse: 'Explore books', remove: 'Remove', subtotal: 'Subtotal', shipping: 'Delivery', free: 'Free', total: 'Estimated total', checkout: 'Continue to delivery', secure: 'Cash on delivery · secure order' },
+  fr: { title: 'Votre panier', empty: 'Votre panier est vide.', browse: 'Découvrir les produits', remove: 'Supprimer', subtotal: 'Sous-total', shipping: 'Livraison', free: 'Offerte', total: 'Total estimé', checkout: 'Continuer vers la livraison', secure: 'Paiement à la réception · commande sécurisée' },
+  ar: { title: 'سلة المشتريات', empty: 'سلتك فارغة.', browse: 'اكتشف المنتجات', remove: 'حذف', subtotal: 'المجموع المؤقت', shipping: 'التوصيل', free: 'مجاني', total: 'المجموع المتوقع', checkout: 'متابعة معلومات التوصيل', secure: 'الدفع عند الاستلام · طلب آمن' },
+  en: { title: 'Your cart', empty: 'Your cart is empty.', browse: 'Explore products', remove: 'Remove', subtotal: 'Subtotal', shipping: 'Delivery', free: 'Free', total: 'Estimated total', checkout: 'Continue to delivery', secure: 'Cash on delivery · secure order' },
 } as const
 
 export function CartPage({ locale }: { locale: Locale }) {

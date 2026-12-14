@@ -32,7 +32,7 @@ export default async function MarketSeoContent({ locale }: { locale: string }) {
 
     return (
         <section
-            aria-label="Informations échange de livres d'occasion"
+            aria-label="Informations échange de produits d'occasion"
             className="w-full bg-white border-t border-gray-100 py-12 sm:py-16 mt-8"
         >
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -40,7 +40,7 @@ export default async function MarketSeoContent({ locale }: { locale: string }) {
                 <div className="max-w-3xl mb-12">
                     <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 text-amber-700 text-xs font-bold uppercase tracking-wider mb-3">
                         <RefreshCw className="w-3.5 h-3.5" />
-                        Troc & Bourse aux Livres
+                        Échange de produits
                     </div>
                     <h2 className="text-2xl sm:text-3xl lg:text-4xl font-black text-black tracking-tight mb-4">
                         {t('Heading')}
@@ -121,7 +121,7 @@ export default async function MarketSeoContent({ locale }: { locale: string }) {
                                 key={cityName}
                                 href={`/community/market?city=${encodeURIComponent(cityName)}` as any}
                                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white hover:bg-black hover:text-white border border-gray-200 text-xs font-bold text-gray-700 transition-all shadow-xs"
-                                title={`Échange de livres d'occasion à ${cityName}`}
+                                title={`Échange de produits d'occasion à ${cityName}`}
                             >
                                 <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                                 {cityName}

@@ -11,7 +11,7 @@ export default async function AdminReservationsPage() {
                     Réservations<span className="text-blue-600">.</span>
                 </h1>
                 <p className="mt-2 text-sm text-gray-500 font-bold uppercase tracking-widest leading-loose">
-                    Gérez les demandes de réservation pour les livres en rupture de stock
+                    Gérez les demandes de réservation pour les produits en rupture de stock
                 </p>
             </div>
 

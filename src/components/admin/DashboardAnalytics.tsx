@@ -69,7 +69,7 @@ export default function DashboardAnalytics() {
                         </div>
                         <div>
                             <p className="text-sm text-gray-500 font-medium">Alertes Stock</p>
-                            <h3 className="text-xl font-bold">{data.lowStockBooks.length} livres</h3>
+                            <h3 className="text-xl font-bold">{data.lowStockBooks.length} produits</h3>
                         </div>
                     </div>
                 </div>

@@ -504,7 +504,7 @@ export default function MarketingPage() {
                     <div className="grid grid-cols-3 gap-4">
                         <button onClick={() => setActiveMediaTab('books')} className={`p-6 rounded-3xl border shadow-sm flex flex-col items-center justify-center transition-all ${activeMediaTab === 'books' ? 'border-indigo-500 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'bg-white border-slate-100 hover:border-slate-300'}`}>
                             <div className="text-3xl mb-2">📚</div>
-                            <h3 className="font-bold text-slate-600 text-sm">Livres</h3>
+                            <h3 className="font-bold text-slate-600 text-sm">Produits</h3>
                             <p className="text-3xl font-black text-slate-900 mt-2">{mediaItems.books.length}</p>
                         </button>
                         <button onClick={() => setActiveMediaTab('authors')} className={`p-6 rounded-3xl border shadow-sm flex flex-col items-center justify-center transition-all ${activeMediaTab === 'authors' ? 'border-indigo-500 ring-2 ring-indigo-500/20 bg-indigo-50/30' : 'bg-white border-slate-100 hover:border-slate-300'}`}>
@@ -523,7 +523,7 @@ export default function MarketingPage() {
                     {activeMediaTab === 'books' && mediaItems.books.length > 0 && (
                         <div>
                             <h2 className="text-2xl font-black text-slate-900 mb-6 flex items-center gap-3">
-                                <span>📚</span> Couvertures de Livres
+                                <span>🛍️</span> Images des produits
                             </h2>
                             <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
                                 {mediaItems.books.map(book => {
@@ -636,7 +636,7 @@ export default function MarketingPage() {
                     </div>
                     <h3 className="text-xl font-bold text-slate-900">Aucune image trouvée</h3>
                     <p className="text-slate-500 mt-2 max-w-sm">
-                        Générez des créatives depuis la page des livres ou des packs pour les voir apparaître ici.
+                        Générez des créatives depuis la page des produits ou des packs pour les voir apparaître ici.
                     </p>
                 </div>
             ) : (

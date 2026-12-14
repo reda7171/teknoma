@@ -118,7 +118,7 @@ const ALL_COLUMNS: ColumnDefinition[] = [
             const items = order.items || []
             const text = items.map((item: any) => {
                 const title = item.type === 'BOOK'
-                    ? (item.book?.title || 'Livre')
+                    ? (item.book?.title || 'Produit')
                     : item.type === 'PACK'
                     ? (item.pack?.name || 'Pack')
                     : (item.extraProduct?.name || 'Article')

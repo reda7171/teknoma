@@ -206,16 +206,16 @@ function getPackKeywords(
     const authors = Array.from(new Set(items.map(b => b.author?.trim()).filter(Boolean)))
     
     if (locale === 'ar') {
-        const baseTags = ['باقة كتب', 'روايات', 'كتب للقراءة', 'شراء كتب في المغرب', 'توصيل كتب المغرب']
+        const baseTags = ['باقة إلكترونيات', 'عروض المغرب']
         const allKeywords = Array.from(new Set([packName, ...titles, ...authors, ...baseTags].filter(Boolean)))
         return allKeywords.join(', ')
     }
     if (locale === 'en') {
-        const baseTags = ['book pack', 'book bundle', 'novels', 'reading', 'books in Morocco', 'bestseller books']
+        const baseTags = ['electronics bundle', 'tech deals Morocco']
         const allKeywords = Array.from(new Set([packName, ...titles, ...authors, ...baseTags].filter(Boolean)))
         return allKeywords.join(', ')
     }
-    const baseTags = ['pack de livres', 'lot de livres', 'romans', 'lecture', 'achat livres Maroc', 'meilleurs livres']
+    const baseTags = ['pack high-tech', 'électronique Maroc']
     const allKeywords = Array.from(new Set([packName, ...titles, ...authors, ...baseTags].filter(Boolean)))
     return allKeywords.join(', ')
 }
@@ -397,9 +397,9 @@ export default function PackForm({ books, whatsappPhone }: PackFormProps) {
 
     const handleAddKeywords = (allLangs = false) => {
         const selectedBooksData = books.filter(b => selectedBooks.includes(b.id))
-        const pNameAr = name || 'باقة كتب'
-        const pNameFr = nameFr || name || 'Pack de livres'
-        const pNameEn = nameEn || name || 'Book pack'
+        const pNameAr = name || 'باقة منتجات'
+        const pNameFr = nameFr || name || 'Pack de produits'
+        const pNameEn = nameEn || name || 'Product bundle'
 
         const kwAr = getPackKeywords(pNameAr, selectedBooksData, 'ar')
         const kwFr = getPackKeywords(pNameFr, selectedBooksData, 'fr')
@@ -469,13 +469,13 @@ export default function PackForm({ books, whatsappPhone }: PackFormProps) {
             const lis = selectedBooksData.map(b => `<li>${getBookDisplayTitle(b)}</li>`).join('');
             let defaultText = '';
             if (currentLang === 'ar') {
-                defaultText = `<ul><li>العنوان: ${packName}</li><li>النوع: باقة كتب</li>${lis ? `<li>الكتب المتضمنة:</li>${lis}` : ''}</ul>`;
+                defaultText = `<ul><li>العنوان: ${packName}</li><li>النوع: باقة منتجات</li>${lis ? `<li>الكتب المتضمنة:</li>${lis}` : ''}</ul>`;
                 setJumiaHighlightsAr(defaultText);
             } else if (currentLang === 'en') {
-                defaultText = `<ul><li>Title: ${packName}</li><li>Type: Book Pack</li>${lis ? `<li>Included books:</li>${lis}` : ''}</ul>`;
+                defaultText = `<ul><li>Title: ${packName}</li><li>Type: Product Bundle</li>${lis ? `<li>Included books:</li>${lis}` : ''}</ul>`;
                 setJumiaHighlightsEn(defaultText);
             } else {
-                defaultText = `<ul><li>Titre: ${packName}</li><li>Type: Pack de Livres</li>${lis ? `<li>Contient:</li>${lis}` : ''}</ul>`;
+                defaultText = `<ul><li>Titre: ${packName}</li><li>Type: Pack de Produits</li>${lis ? `<li>Contient:</li>${lis}` : ''}</ul>`;
                 setJumiaHighlightsFr(defaultText);
             }
             return;
@@ -515,13 +515,13 @@ export default function PackForm({ books, whatsappPhone }: PackFormProps) {
             const booksTitles = selectedBooksData.map(getBookDisplayTitle).join(', ');
             let defaultText = '';
             if (currentLang === 'ar') {
-                defaultText = `1 x باقة كتب : ${packName}${booksTitles ? ` (${booksTitles})` : ''}`;
+                defaultText = `1 x باقة منتجات : ${packName}${booksTitles ? ` (${booksTitles})` : ''}`;
                 setJumiaPackageContentAr(defaultText);
             } else if (currentLang === 'en') {
-                defaultText = `1 x Book pack : ${packName}${booksTitles ? ` (${booksTitles})` : ''}`;
+                defaultText = `1 x Product bundle : ${packName}${booksTitles ? ` (${booksTitles})` : ''}`;
                 setJumiaPackageContentEn(defaultText);
             } else {
-                defaultText = `1 x Pack de livres : ${packName}${booksTitles ? ` (${booksTitles})` : ''}`;
+                defaultText = `1 x Pack de produits : ${packName}${booksTitles ? ` (${booksTitles})` : ''}`;
                 setJumiaPackageContentFr(defaultText);
             }
             return;
@@ -677,7 +677,7 @@ AT THE VERY END OF EACH DESCRIPTION, YOU MUST ADD A HIGH-IMPACT SEO KEYWORDS BLO
 - In "description_ar", end with:
   الكلمات المفتاحية: [قائمة كلمات مفتاحية غنية بالبحث مفصولة بفواصل، تشمل اسم الكاتب، عناوين الروايات، تصنيف الروايات، شراء كتب في المغرب، باقة روايات]
 - In "description_fr", end with:
-  Mots-clés SEO : [liste de mots-clés riches en recherche séparés par des virgules, incluant auteur, titres des livres, genre littéraire, achat livres Maroc, pack de livres]
+  Mots-clés SEO : [liste de mots-clés riches en recherche séparés par des virgules, incluant marque, modèles des produits, catégorie, achat high-tech Maroc, pack de produits]
 - In "description_en", end with:
   Keywords: [list of high-volume search keywords separated by commas, including author name, book titles, genre, books in Morocco, book bundle]
 
@@ -692,14 +692,14 @@ Please provide the following information in strict JSON format:
   "keywords_ar": "[قائمة الكلمات المفتاحية بالعربية]",
   "keywords_fr": "[liste des mots-clés en français]",
   "keywords_en": "[list of keywords in English]",
-  "jumiaHighlights_ar": "<ul><li>العنوان: [اسم الحزمة بالعربية]</li><li>النوع: باقة كتب</li>${selectedTitles ? `<li>الكتب: ${selectedTitles}</li>` : ''}</ul>",
-  "jumiaHighlights_fr": "<ul><li>Titre: [Nom du pack en français]</li><li>Type: Pack de Livres</li>${selectedTitles ? `<li>Contient: ${selectedTitles}</li>` : ''}</ul>",
-  "jumiaHighlights_en": "<ul><li>Title: [Pack name in English]</li><li>Type: Book Pack</li>${selectedTitles ? `<li>Contains: ${selectedTitles}</li>` : ''}</ul>",
-  "jumiaPackageContent_ar": "1 x باقة كتب : [اسم الحزمة بالعربية ${arSuffix}]",
-  "jumiaPackageContent_fr": "1 x Pack de livres : [Nom du pack en français ${frSuffix}]",
-  "jumiaPackageContent_en": "1 x Book pack : [Pack name in English ${enSuffix}]",
-  "jumiaHighlights": "<ul><li>Titre: [Nom du pack en français]</li><li>Type: Pack de Livres</li>${selectedTitles ? `<li>Contient: ${selectedTitles}</li>` : ''}</ul>",
-  "jumiaPackageContent": "1 x Pack de livres : [Nom du pack en français ${frSuffix}]",
+  "jumiaHighlights_ar": "<ul><li>العنوان: [اسم الحزمة بالعربية]</li><li>النوع: باقة منتجات</li>${selectedTitles ? `<li>الكتب: ${selectedTitles}</li>` : ''}</ul>",
+  "jumiaHighlights_fr": "<ul><li>Titre: [Nom du pack en français]</li><li>Type: Pack de Produits</li>${selectedTitles ? `<li>Contient: ${selectedTitles}</li>` : ''}</ul>",
+  "jumiaHighlights_en": "<ul><li>Title: [Pack name in English]</li><li>Type: Product Bundle</li>${selectedTitles ? `<li>Contains: ${selectedTitles}</li>` : ''}</ul>",
+  "jumiaPackageContent_ar": "1 x باقة منتجات : [اسم الحزمة بالعربية ${arSuffix}]",
+  "jumiaPackageContent_fr": "1 x Pack de produits : [Nom du pack en français ${frSuffix}]",
+  "jumiaPackageContent_en": "1 x Product bundle : [Pack name in English ${enSuffix}]",
+  "jumiaHighlights": "<ul><li>Titre: [Nom du pack en français]</li><li>Type: Pack de Produits</li>${selectedTitles ? `<li>Contient: ${selectedTitles}</li>` : ''}</ul>",
+  "jumiaPackageContent": "1 x Pack de produits : [Nom du pack en français ${frSuffix}]",
   "originalPrice": ${totalOriginalPrice},
   "price": "[Prix promotionnel proposé en MAD, nombre entier inférieur à ${totalOriginalPrice}]",
   "sellerSku": "[SKU Jumia unique, par exemple RIW-PACK-XXXX]"
@@ -778,15 +778,15 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
 
             // Fallback automatique si aucun mot-clé n'a été inséré
             if (dAr && !dAr.includes('الكلمات المفتاحية') && !dAr.includes('كلمات مفتاحية')) {
-                const kw = getPackKeywords(nAr || name || 'باقة كتب', selectedBooksData, 'ar')
+                const kw = getPackKeywords(nAr || name || 'باقة منتجات', selectedBooksData, 'ar')
                 dAr = appendKeywordsToDescription(dAr, kw, 'ar')
             }
             if (dFr && !dFr.toLowerCase().includes('mots-clés') && !dFr.toLowerCase().includes('mots clés')) {
-                const kw = getPackKeywords(nFr || nameFr || name || 'Pack de livres', selectedBooksData, 'fr')
+                const kw = getPackKeywords(nFr || nameFr || name || 'Pack de produits', selectedBooksData, 'fr')
                 dFr = appendKeywordsToDescription(dFr, kw, 'fr')
             }
             if (dEn && !dEn.toLowerCase().includes('keywords:')) {
-                const kw = getPackKeywords(nEn || nameEn || name || 'Book pack', selectedBooksData, 'en')
+                const kw = getPackKeywords(nEn || nameEn || name || 'Product bundle', selectedBooksData, 'en')
                 dEn = appendKeywordsToDescription(dEn, kw, 'en')
             }
 
@@ -861,7 +861,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                 </div>
                 <div className="flex items-center justify-between mt-2">
                     <p className="text-sm text-gray-600">
-                        Créez une offre groupée de livres et accessoires
+                        Créez une offre groupée de produits et accessoires
                     </p>
                     <div className="flex flex-col sm:flex-row items-center gap-2">
                         <button
@@ -906,7 +906,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                             <Zap className="w-4 h-4" />
                         </span>
                         <h2 className="text-sm font-bold text-gray-900 uppercase tracking-wider">
-                            Saisie Rapide (Nom du Pack + Livres)
+                            Saisie Rapide (Nom du Pack + Produits)
                         </h2>
                         <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 bg-blue-100 text-blue-700 rounded-full">
                             Auto-remplissage
@@ -928,7 +928,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                 </div>
 
                 <p className="text-xs text-gray-600 mb-3">
-                    Collez ou saisissez votre ligne au format : <code className="bg-white/80 px-1.5 py-0.5 rounded text-blue-700 font-mono text-[11px] border border-blue-100">Nom du pack [TAB ou :] Livre 1 + Livre 2 + Livre 3</code>
+                    Collez ou saisissez votre ligne au format : <code className="bg-white/80 px-1.5 py-0.5 rounded text-blue-700 font-mono text-[11px] border border-blue-100">Nom du pack [TAB ou :] Produit 1 + Produit 2 + Produit 3</code>
                 </p>
 
                 <div className="flex flex-col sm:flex-row gap-2">
@@ -973,7 +973,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                         {quickInputResult.matched.length > 0 && (
                             <div>
                                 <span className="font-semibold text-green-800">
-                                    Livres sélectionnés ({quickInputResult.matched.length}) :
+                                    Produits sélectionnés ({quickInputResult.matched.length}) :
                                 </span>
                                 <div className="flex flex-wrap gap-1.5 mt-1">
                                     {quickInputResult.matched.map(m => (
@@ -1359,10 +1359,10 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                                         else setJumiaHighlightsEn(e.target.value)
                                     }}
                                     placeholder={currentLang === 'ar' 
-                                        ? `<ul><li>العنوان: ${name || 'اسم الحزمة'}</li><li>النوع: باقة كتب</li></ul>`
+                                        ? `<ul><li>العنوان: ${name || 'اسم الحزمة'}</li><li>النوع: باقة منتجات</li></ul>`
                                         : currentLang === 'en'
-                                        ? `<ul><li>Title: ${nameEn || name || 'Pack Name'}</li><li>Type: Book Pack</li></ul>`
-                                        : `<ul><li>Titre: ${nameFr || name || 'Nom du pack'}</li><li>Type: Pack de Livres</li></ul>`}
+                                        ? `<ul><li>Title: ${nameEn || name || 'Pack Name'}</li><li>Type: Product Bundle</li></ul>`
+                                        : `<ul><li>Titre: ${nameFr || name || 'Nom du pack'}</li><li>Type: Pack de Produits</li></ul>`}
                                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent font-mono text-xs"
                                 />
                                 <p className="mt-1 text-sm text-gray-500">
@@ -1392,14 +1392,14 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                                         else setJumiaPackageContentEn(e.target.value)
                                     }}
                                     placeholder={currentLang === 'ar' 
-                                        ? `1 x باقة كتب : ${name || 'اسم الحزمة'}`
+                                        ? `1 x باقة منتجات : ${name || 'اسم الحزمة'}`
                                         : currentLang === 'en'
-                                        ? `1 x Book pack : ${nameEn || name || 'Pack Name'}`
-                                        : `1 x Pack de livres : ${nameFr || name || 'Nom du pack'}`}
+                                        ? `1 x Product bundle : ${nameEn || name || 'Pack Name'}`
+                                        : `1 x Pack de produits : ${nameFr || name || 'Nom du pack'}`}
                                     className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                                 />
                                 <p className="mt-1 text-sm text-gray-500">
-                                    Exemple: "3 x Livres". Laisser vide pour la valeur par défaut.
+                                    Exemple: "3 x Produits". Laisser vide pour la valeur par défaut.
                                 </p>
                             </div>
 
@@ -1522,7 +1522,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                                                         <span>{jumiaPackageContentAr}</span>
                                                     ) : (
                                                         <span className="inline-block text-[10px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                                                            1 x باقة كتب : {name || '...'}
+                                                            1 x باقة منتجات : {name || '...'}
                                                         </span>
                                                     )}
                                                 </td>
@@ -1531,7 +1531,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                                                         <span>{jumiaPackageContentFr}</span>
                                                     ) : (
                                                         <span className="inline-block text-[10px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                                                            1 x Pack de livres : {nameFr || name || '...'}
+                                                            1 x Pack de produits : {nameFr || name || '...'}
                                                         </span>
                                                     )}
                                                 </td>
@@ -1540,7 +1540,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                                                         <span>{jumiaPackageContentEn}</span>
                                                     ) : (
                                                         <span className="inline-block text-[10px] font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded">
-                                                            1 x Book pack : {nameEn || name || '...'}
+                                                            1 x Product bundle : {nameEn || name || '...'}
                                                         </span>
                                                     )}
                                                 </td>
@@ -1624,7 +1624,7 @@ Ensure all descriptions and highlights are provided in Arabic, French and Englis
                                                         <p className="text-sm font-black text-gray-900 leading-tight">
                                                             {getBookDisplayTitle(book)}
                                                             <span className={`ml-2 px-1.5 py-0.5 text-[8px] font-black uppercase rounded ${book.itemType === 'BOOK' ? 'bg-blue-100 text-blue-700' : 'bg-amber-100 text-amber-700'}`}>
-                                                                {book.itemType === 'BOOK' ? 'Livre' : 'Accessoire'}
+                                                                {book.itemType === 'BOOK' ? 'Produit' : 'Accessoire'}
                                                             </span>
                                                             {!book.active && <span className="ml-2 px-1.5 py-0.5 bg-red-100 text-red-600 text-[8px] font-black uppercase rounded">Inactif</span>}
                                                         </p>

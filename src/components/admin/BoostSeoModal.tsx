@@ -74,23 +74,23 @@ export default function BoostSeoModal({
     if (!isOpen) return null
 
     const title = book?.title || 'Titre inconnu'
-    const author = currentAuthor || book?.author || 'Auteur inconnu'
+    const author = currentAuthor || book?.author || 'Marque inconnue'
     const isbn = book?.isbn || ''
     const category = book?.category || ''
 
     // Construction du prompt calibré pour 100% de score SEO
-    const promptText = `Act as an elite e-commerce book SEO expert for the online bookstore "Tekno Store".
-Optimize the metadata and descriptions for this book to guarantee a 100% SEO Score based on the following strict rules:
+    const promptText = `Act as an product SEO specialist for the electronics store "Tekno Store".
+Optimize the metadata and descriptions for this product based on the following strict rules:
 
 TARGET 100% SEO CHECKLIST:
 1. Arabic Title (title_ar): Catchy, searchable, between 5 and 70 characters.
-2. French Title (title_fr): Minimum 5 characters. CRITICAL: Use the phonetic transcription (transliteration) in Latin characters if original is Arabic (e.g., "سلسلة روايات بساتين عربستان" -> "Silsilat teknot basatin arabistan").
+2. French Title (title_fr): Minimum 5 characters. Keep the official brand, model and technical units unchanged.
 3. English Title (title_en): Minimum 5 characters.
-4. Author (author): Full verified name (min 2 chars).
+4. Brand (author): Verified brand name (min 2 chars).
 5. Short Arabic Description (description_ar): Minimum 100 characters (compelling, rich in natural search terms).
 6. Short French Description (description_fr): Minimum 100 characters.
 7. Short English Description (description_en): Minimum 100 characters.
-8. Long Arabic Description (longDescription_ar): Minimum 250 characters (themes, summary, author bio, historical/cultural context).
+8. Long Arabic Description (longDescription_ar): Minimum 250 characters (verified features, compatibility and practical uses).
 9. Long French Description (longDescription_fr): Minimum 250 characters.
 10. Long English Description (longDescription_en): Minimum 250 characters.
 11. SEO Keywords (seoKeywords): Minimum 6 to 10 high-intent keywords separated by commas (mix of Arabic, French, and English).
@@ -124,8 +124,8 @@ Matching format:
   "category": "${category || 'Romans & Littérature'}",
   "subCategory": "Roman",
   "isbn": "${isbn || ''}",
-  "jumiaHighlights": "<ul><li>Édition intégrale de haute qualité</li><li>Style d'écriture captivant</li><li>Idéal pour passionnés de lecture</li></ul>",
-  "jumiaPackageContent": "1 x Livre papier"
+  "jumiaHighlights": "<ul><li>[Fonction principale]</li><li>[Caractéristique vérifiée]</li><li>[Compatibilité confirmée]</li></ul>",
+  "jumiaPackageContent": "1 x [Modèle du produit]"
 }`
 
     const handleCopyPrompt = async () => {
