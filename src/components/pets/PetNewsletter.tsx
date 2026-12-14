@@ -88,6 +88,7 @@ export default function PetNewsletter() {
             />
             <button
               type="submit"
+              aria-label={submitText}
               disabled={loading || !email.trim()}
               className="inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#75C300] px-4 py-2.5 text-xs font-bold text-[#1A1C1F] hover:bg-[#68ad00] active:scale-95 transition-all disabled:opacity-50 shrink-0"
             >

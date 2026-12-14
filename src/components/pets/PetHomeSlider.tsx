@@ -375,7 +375,7 @@ export default function PetHomeSlider({
                   <ChevronRight className="h-5 w-5 rtl:rotate-180" />
                 </button>
 
-                <div className="absolute inset-x-0 bottom-3 z-20 flex items-center justify-center gap-2">
+                <div className="absolute inset-x-0 bottom-1 z-20 flex items-center justify-center">
                   {activeCustomSlides.map((s, idx) => (
                     <button
                       key={s.id}
@@ -383,10 +383,12 @@ export default function PetHomeSlider({
                       onClick={() => setActive(idx)}
                       aria-label={`Slide ${idx + 1}`}
                       aria-current={idx === safeIndex ? 'true' : undefined}
-                      className={`h-2 rounded-full transition-all ${
-                        idx === safeIndex ? 'w-7 bg-[#75C300]' : 'w-2 bg-white/50 hover:bg-white/80'
-                      }`}
-                    />
+                      className="group grid size-7 place-items-center rounded-full"
+                    >
+                      <span className={`h-2 rounded-full transition-all ${
+                        idx === safeIndex ? 'w-7 bg-[#75C300]' : 'w-2 bg-white/50 group-hover:bg-white/80'
+                      }`} />
+                    </button>
                   ))}
                 </div>
               </>
@@ -534,7 +536,7 @@ export default function PetHomeSlider({
           </button>
 
           {/* Indicateurs (dots) */}
-          <div className="relative z-20 flex items-center justify-center gap-2 pb-4">
+          <div className="relative z-20 flex items-center justify-center pb-2">
             {slides.map((s, idx) => (
               <button
                 key={s.id}
@@ -542,10 +544,12 @@ export default function PetHomeSlider({
                 onClick={() => setActive(idx)}
                 aria-label={`Slide ${idx + 1}: ${s.badge}`}
                 aria-current={idx === active ? 'true' : undefined}
-                className={`h-2 rounded-full transition-all ${
-                  idx === active ? 'w-7 bg-[#75C300]' : 'w-2 bg-white/35 hover:bg-white/60'
-                }`}
-              />
+                className="group grid size-7 place-items-center rounded-full"
+              >
+                <span className={`h-2 rounded-full transition-all ${
+                  idx === active ? 'w-7 bg-[#75C300]' : 'w-2 bg-white/35 group-hover:bg-white/60'
+                }`} />
+              </button>
             ))}
           </div>
         </div>
