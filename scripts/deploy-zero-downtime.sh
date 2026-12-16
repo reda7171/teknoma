@@ -25,7 +25,7 @@ cp -f "$APP_DIR/.env" "$BUILD_DIR/.env"
 if [ ! -d "$BUILD_DIR/node_modules" ]; then
   if [ -d "$APP_DIR/node_modules" ] && cmp -s "$APP_DIR/package-lock.json" "$BUILD_DIR/package-lock.json" 2>/dev/null; then
     echo "📦 Copie de node_modules depuis $APP_DIR (package-lock identique)..."
-    cp -a "$APP_DIR/node_modules" "$BUILD_DIR/node_modules"
+    cp -al "$APP_DIR/node_modules" "$BUILD_DIR/node_modules"
   else
     echo "📦 Installation des dépendances..."
     npm ci --legacy-peer-deps || npm install --legacy-peer-deps
@@ -43,7 +43,7 @@ if [ ! -d "$BUILD_DIR/.next/cache" ] && [ -d "$APP_DIR/.next/cache" ]; then
 fi
 rm -rf "$BUILD_DIR/.next/standalone" "$BUILD_DIR/.next/static" "$BUILD_DIR/.next/server"
 npx prisma generate
-NEXT_BUILD_CPUS=1 RAYON_NUM_THREADS=2 UV_THREADPOOL_SIZE=2 NODE_OPTIONS="--max-old-space-size=1024" npm run build
+MALLOC_ARENA_MAX=2 NEXT_BUILD_CPUS=1 RAYON_NUM_THREADS=1 UV_THREADPOOL_SIZE=1 NODE_OPTIONS="--max-old-space-size=1536" DEPLOYMENT_VERSION=$(git rev-parse HEAD) npm run build
 
 echo "📁 [3/5] Préparation du bundle standalone..."
 # Récupérer tout éventuel upload qui aurait été écrit dans l'ancien standalone/public (sécurité anti-perte)
