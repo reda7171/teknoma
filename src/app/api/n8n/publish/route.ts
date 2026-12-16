@@ -6,6 +6,7 @@ import { sendTelegramMessage, sendTelegramPhoto } from '@/lib/telegram'
 import { verifyAdmin } from '@/lib/actions/auth'
 import { rateLimit, getIpIdentifier } from '@/lib/rate-limit'
 import { publishPin } from '@/lib/pinterest'
+import { resolvePublicDir, resolveUploadsDir } from '@/lib/uploads-path'
 
 export async function POST(req: NextRequest) {
     try {
@@ -108,7 +109,7 @@ export async function POST(req: NextRequest) {
                     const ext = matches[1].includes('png') ? 'png' : 'jpg'
                     const buffer = Buffer.from(matches[2], 'base64')
                     const fileName = `creative_${randomBytes(8).toString('hex')}.${ext}`
-                    const uploadDir = path.default.join(process.cwd(), 'public', 'uploads', 'creatives')
+                    const uploadDir = resolveUploadsDir('creatives')
                     await mkdir(uploadDir, { recursive: true })
                     await writeFile(path.default.join(uploadDir, fileName), buffer)
                     const pubUrl = process.env.NEXT_PUBLIC_APP_URL || 'https://tekno.ma'
@@ -142,10 +143,10 @@ export async function POST(req: NextRequest) {
                 const path = await import('path');
                 const { copyFile, mkdir } = await import('fs/promises');
 
-                const localPath = path.default.join(process.cwd(), 'public', decodeURIComponent(urlObj.pathname).replace('/api/uploads/', '/uploads/'));
+                const localPath = path.default.join(resolvePublicDir(), decodeURIComponent(urlObj.pathname).replace('/api/uploads/', '/uploads/'));
                 const ext = path.default.extname(localPath) || '.jpg';
                 const safeFileName = `safe_${Date.now()}_${Math.random().toString(36).substring(7)}${ext}`;
-                const safeUploadDir = path.default.join(process.cwd(), 'public', 'uploads', 'creatives');
+                const safeUploadDir = resolveUploadsDir('creatives');
 
                 await mkdir(safeUploadDir, { recursive: true });
                 await copyFile(localPath, path.default.join(safeUploadDir, safeFileName));
@@ -265,10 +266,10 @@ export async function POST(req: NextRequest) {
                                 const pathname = decodeURIComponent(urlObj.pathname)
                                 // Gérer /api/uploads/... → public/uploads/...
                                 localPath = pathname.startsWith('/api/uploads/')
-                                    ? pathMod.default.join(process.cwd(), 'public', pathname.replace('/api/uploads/', '/uploads/'))
-                                    : pathMod.default.join(process.cwd(), 'public', pathname)
+                                    ? pathMod.default.join(resolvePublicDir(), pathname.replace('/api/uploads/', '/uploads/'))
+                                    : pathMod.default.join(resolvePublicDir(), pathname)
                             } else {
-                                localPath = pathMod.default.join(process.cwd(), 'public', imageUrl.startsWith('/') ? imageUrl : `/${imageUrl}`)
+                                localPath = pathMod.default.join(resolvePublicDir(), imageUrl.startsWith('/') ? imageUrl : `/${imageUrl}`)
                             }
                             const fileBuffer = await fsPromises.readFile(localPath)
                             const ext = pathMod.default.extname(localPath).toLowerCase().replace('.', '') || 'jpeg'

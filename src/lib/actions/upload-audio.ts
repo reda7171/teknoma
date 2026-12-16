@@ -6,6 +6,7 @@ import { existsSync } from 'fs'
 import { verifyAdmin } from './auth'
 import { sanitizeFilename } from '@/lib/security'
 import { createHash } from 'crypto'
+import { resolvePublicDir, resolveUploadsDir } from '@/lib/uploads-path'
 
 const ALLOWED_AUDIO_TYPES: Record<string, string[]> = {
     'audio/mpeg': ['494433', 'fffb', 'fffa', 'fff3', 'fff2'], // mp3
@@ -40,7 +41,7 @@ async function handleSecureAudioUpload(file: File, subDir: string, prefix: strin
     
     const filename = `${prefix}_${hash}_${baseName}${extension}`
 
-    const uploadDir = join(process.cwd(), 'public', 'uploads', subDir)
+    const uploadDir = resolveUploadsDir(subDir)
     if (!existsSync(uploadDir)) {
         await mkdir(uploadDir, { recursive: true })
     }
@@ -76,7 +77,7 @@ export async function deleteAudioFile(audioUrl: string) {
             return { success: false, error: "URL audio invalide" }
         }
 
-        const publicDir = join(process.cwd(), 'public')
+        const publicDir = resolvePublicDir()
         const filepath = normalize(join(publicDir, audioUrl))
 
         if (!filepath.startsWith(join(publicDir, 'uploads', 'audios'))) {

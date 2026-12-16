@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { prisma } from '@/lib/prisma'
 import { rateLimit, getIpIdentifier } from '@/lib/rate-limit'
 import { sanitizeFilename } from '@/lib/security'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 import { createHash } from 'crypto'
 import sharp from 'sharp'
 import { writeFile, mkdir } from 'fs/promises'
@@ -86,7 +87,7 @@ export async function POST(request: NextRequest) {
         const hash = createHash('sha256').update(processedBuffer).update(Date.now().toString()).digest('hex').substring(0, 8)
         const fileName = `user_${hash}_${sanitizedName}.jpg`
 
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'books')
+        const uploadDir = resolveUploadsDir('books')
         await mkdir(uploadDir, { recursive: true })
         const filePath = path.join(uploadDir, fileName)
         

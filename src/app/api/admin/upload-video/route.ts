@@ -4,6 +4,7 @@ import path from 'path'
 import { verifyAdmin } from '@/lib/actions/auth'
 import { rateLimit, getIpIdentifier } from '@/lib/rate-limit'
 import { sanitizeFilename } from '@/lib/security'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 import { createHash } from 'crypto'
 
 const ALLOWED_MIME_TYPES = ['video/mp4','video/webm','video/quicktime','video/x-msvideo','video/mpeg']
@@ -35,7 +36,7 @@ export async function POST(request: NextRequest) {
         const hash = createHash('sha256').update(buffer.slice(0, 1024)).update(Date.now().toString()).digest('hex').substring(0, 12)
         const fileName = `${hash}-${sanitized}`
 
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'videos')
+        const uploadDir = resolveUploadsDir('videos')
         await mkdir(uploadDir, { recursive: true })
 
         const filePath = path.join(uploadDir, fileName)

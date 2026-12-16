@@ -7,6 +7,7 @@ import path from 'path'
 import { isAuthorizedTelegramWebhook } from '@/lib/telegram-webhook-auth'
 import { getCronSecret } from '@/lib/cron-auth'
 import { getJumiaOrderStatus, isJumiaRevenueOrder, summarizeJumiaOrders, type JumiaReportOrder } from '@/lib/jumia-reporting'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 
 const STATUS_LABELS: Record<string, string> = {
     PENDING: 'En attente',
@@ -1307,7 +1308,7 @@ export async function POST(req: Request) {
                     } else if (itemId && itemId !== 'manual') {
                         const fs = require('fs').promises
                         const path = require('path')
-                        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'books')
+                        const uploadDir = resolveUploadsDir('books')
                         try {
                             const files = await fs.readdir(uploadDir)
                             const matchedFile = files.find((f: string) => f.startsWith(itemId))
@@ -1454,7 +1455,7 @@ export async function POST(req: Request) {
                     } else if (itemId && itemId !== 'manual') {
                         const fs = require('fs').promises
                         const path = require('path')
-                        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'books')
+                        const uploadDir = resolveUploadsDir('books')
                         try {
                             const files = await fs.readdir(uploadDir)
                             const matchedFile = files.find((f: string) => f.startsWith(itemId))
@@ -2752,7 +2753,7 @@ export async function POST(req: Request) {
                     let creatives: any[] = []
 
                     // 1. Scanner le disque (Priorité car l'utilisateur dit qu'elles sont là)
-                    const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'books')
+                    const uploadDir = resolveUploadsDir('books')
                     void(`[TELEGRAM] Scanning directory: ${uploadDir}`)
 
                     try {
@@ -2811,7 +2812,7 @@ export async function POST(req: Request) {
                         const path = await import('path')
                         const album = creatives.slice(0, 3).map(c => ({
                             type: 'photo' as const,
-                            media: path.join(process.cwd(), 'public', 'uploads', 'books', c.name),
+                            media: resolveUploadsDir('books', c.name),
                             caption: `📸 Aperçu : ${c.name}`
                         }))
                         await sendTelegramMediaGroup(album, chatId.toString(), token)

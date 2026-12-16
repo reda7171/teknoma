@@ -4,6 +4,7 @@ import path from 'path'
 import { verifyAdmin } from '@/lib/actions/auth'
 import { rateLimit, getIpIdentifier } from '@/lib/rate-limit'
 import { sanitizeFilename } from '@/lib/security'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 import { createHash } from 'crypto'
 
 // Liste blanche des types MIME autorisés pour les PDF
@@ -97,7 +98,7 @@ export async function POST(request: NextRequest) {
         const fileName = `${hash}-${sanitizedName}`
 
         // Créer le répertoire s'il n'existe pas (stockage sécurisé dans public/uploads/digital)
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'digital')
+        const uploadDir = resolveUploadsDir('digital')
         await mkdir(uploadDir, { recursive: true })
 
         const filePath = path.join(uploadDir, fileName)

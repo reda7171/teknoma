@@ -8,6 +8,7 @@ import { writeFile, mkdir, unlink } from 'fs/promises'
 import { join, normalize } from 'path'
 import { existsSync } from 'fs'
 import { sanitizeFilename } from '@/lib/security'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 import { createHash } from 'crypto'
 import sharp from 'sharp'
 
@@ -56,7 +57,7 @@ async function handleSecureImageUpload(file: File, subDir: string, prefix: strin
     const hash = createHash('sha256').update(processedBuffer).update(Date.now().toString()).digest('hex').substring(0, 12)
     const filename = `${prefix}_${hash}_${baseName}.jpg`
 
-    const uploadDir = join(process.cwd(), 'public', 'uploads', subDir)
+    const uploadDir = resolveUploadsDir(subDir)
     if (!existsSync(uploadDir)) {
         await mkdir(uploadDir, { recursive: true })
     }

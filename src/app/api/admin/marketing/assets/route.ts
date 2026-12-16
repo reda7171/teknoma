@@ -3,6 +3,7 @@ import { verifyAdmin } from '@/lib/actions/auth'
 import { prisma } from '@/lib/prisma'
 import fs from 'fs/promises'
 import path from 'path'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 
 export async function GET() {
     try {
@@ -60,7 +61,7 @@ export async function GET() {
 
         // Si la table n'existe pas ou qu'elle est vide, on scanne le disque
         if (!tableExists || assets.length === 0) {
-            const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'books')
+            const uploadDir = resolveUploadsDir('books')
             try {
                 const files = await fs.readdir(uploadDir)
                 const marketingFiles = files.filter(file =>

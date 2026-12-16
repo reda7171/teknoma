@@ -7,6 +7,7 @@ import { z } from 'zod'
 import { prisma } from '@/lib/prisma'
 import { getCommunityUser } from './community-auth'
 import { revalidatePath } from 'next/cache'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 
 const ProfileSchema = z.object({
     fullName: z.string().min(2, 'Le nom doit contenir au moins 2 caractères'),
@@ -52,7 +53,7 @@ export async function updateProfile(formData: FormData) {
                     return { success: false, error: 'Format d\'image non supporté' }
                 }
 
-                const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'profiles')
+                const uploadDir = resolveUploadsDir('profiles')
                 await mkdir(uploadDir, { recursive: true })
 
                 // --- OPTIMISATION SHARP ---

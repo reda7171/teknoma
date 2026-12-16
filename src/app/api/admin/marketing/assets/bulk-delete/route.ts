@@ -3,6 +3,7 @@ import { verifyAdmin } from '@/lib/actions/auth'
 import { prisma } from '@/lib/prisma'
 import fs from 'fs/promises'
 import path from 'path'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 
 export async function POST(req: NextRequest) {
     try {
@@ -17,7 +18,7 @@ export async function POST(req: NextRequest) {
 
         // Supprimer du système de fichiers
         for (const safeFilename of safeFilenames) {
-            const filePath = path.join(process.cwd(), 'public', 'uploads', 'books', safeFilename)
+            const filePath = resolveUploadsDir('books', safeFilename)
             try {
                 await fs.unlink(filePath)
             } catch (e) {

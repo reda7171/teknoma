@@ -5,6 +5,7 @@ import path from 'path'
 import { createHash } from 'crypto'
 import { prisma } from '@/lib/prisma'
 import { verifyAdmin } from '@/lib/actions/auth'
+import { resolvePublicDir, resolveUploadsDir } from '@/lib/uploads-path'
 
 export interface CoverCacheEntry {
     fingerprint: string
@@ -22,7 +23,7 @@ export interface CoverCacheStats {
     entries: CoverCacheEntry[]
 }
 
-const CACHE_FILE_PATH = path.join(process.cwd(), 'public', 'uploads', 'cache', 'cover_fingerprints.json')
+const CACHE_FILE_PATH = resolveUploadsDir('cache', 'cover_fingerprints.json')
 
 const coverFingerprintCache = new Map<string, { title: string; author?: string; timestamp: number; hitCount: number }>()
 
@@ -153,7 +154,7 @@ export async function getImageBuffer(imagePathOrUrl: string): Promise<Buffer | n
 
     if (imagePathOrUrl.startsWith('/') || (!imagePathOrUrl.startsWith('http://') && !imagePathOrUrl.startsWith('https://'))) {
         const cleanPath = imagePathOrUrl.startsWith('/') ? imagePathOrUrl.slice(1) : imagePathOrUrl
-        const localPath = path.join(process.cwd(), 'public', cleanPath)
+        const localPath = path.join(resolvePublicDir(), cleanPath)
         try {
             return await fs.readFile(localPath)
         } catch {

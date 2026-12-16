@@ -3,6 +3,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import path from 'path'
 import { rateLimit, getIpIdentifier } from '@/lib/rate-limit'
 import { sanitizeFilename } from '@/lib/security'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 import { createHash } from 'crypto'
 import jwt from 'jsonwebtoken'
 
@@ -77,7 +78,7 @@ export async function POST(request: NextRequest) {
         
         const finalFilename = `${hash}-${safeBaseName}_${timestamp}${ext}`
 
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'avatars')
+        const uploadDir = resolveUploadsDir('avatars')
         
         try {
             await mkdir(uploadDir, { recursive: true })

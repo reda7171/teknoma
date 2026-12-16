@@ -4,6 +4,7 @@ import path from 'path'
 import { verifyAdmin } from '@/lib/actions/auth'
 import { rateLimit, getIpIdentifier } from '@/lib/rate-limit'
 import { sanitizeFilename } from '@/lib/security'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 import { createHash } from 'crypto'
 
 // Types MIME autorisés (images uniquement)
@@ -80,7 +81,7 @@ export async function POST(request: NextRequest) {
 
         const fileName = `${hash}-${sanitized}`
 
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'images')
+        const uploadDir = resolveUploadsDir('images')
         await mkdir(uploadDir, { recursive: true })
 
         const filePath = path.join(uploadDir, fileName)

@@ -4,6 +4,7 @@ import { prisma } from '@/lib/prisma'
 import path from 'path'
 import fs from 'fs/promises'
 import sharp from 'sharp'
+import { resolvePublicDir } from '@/lib/uploads-path'
 
 export async function POST(req: NextRequest) {
     try {
@@ -15,7 +16,7 @@ export async function POST(req: NextRequest) {
         }
 
         // URL comes as relative to public, e.g., /uploads/books/...
-        const publicDir = path.join(process.cwd(), 'public')
+        const publicDir = resolvePublicDir()
         const baseImagePath = path.join(publicDir, imageUrl.replace(/^\/+/, ''))
         const logoPath = path.join(publicDir, 'logo.png')
 

@@ -4,6 +4,7 @@ import { sendTelegramMessage } from '@/lib/telegram'
 import { isAuthorizedCronRequest } from '@/lib/cron-auth'
 import fs from 'fs'
 import path from 'path'
+import { resolvePublicDir } from '@/lib/uploads-path'
 
 export const dynamic = 'force-dynamic'
 
@@ -31,8 +32,8 @@ function isOrphanLocalImage(imageUrl: string | null | undefined): boolean {
     const normalizedRelPath = cleanPath.startsWith('/') ? cleanPath.slice(1) : cleanPath
     const decodedRelPath = decodeURIComponent(normalizedRelPath)
 
-    const fullPath1 = path.join(process.cwd(), 'public', normalizedRelPath)
-    const fullPath2 = path.join(process.cwd(), 'public', decodedRelPath)
+    const fullPath1 = path.join(resolvePublicDir(), normalizedRelPath)
+    const fullPath2 = path.join(resolvePublicDir(), decodedRelPath)
 
     try {
         const exists1 = fs.existsSync(fullPath1)

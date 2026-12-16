@@ -2,6 +2,7 @@ import path from 'path'
 import fs from 'fs'
 import fsPromises from 'fs/promises'
 import sharp from 'sharp'
+import { resolvePublicDir } from '@/lib/uploads-path'
 
 export interface FacebookWatermarkConfig {
     enabled: boolean
@@ -66,7 +67,7 @@ export async function generateFacebookWatermarkedImage(
 ): Promise<{ success: boolean, relativeUrl: string, absolutePath: string } | null> {
     if (!book.image) return null
 
-    const publicDir = path.join(process.cwd(), 'public')
+    const publicDir = resolvePublicDir()
     const sourceImage = await loadBookImage(book.image, publicDir)
     if (!sourceImage) return null
 

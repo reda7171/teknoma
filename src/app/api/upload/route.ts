@@ -5,6 +5,7 @@ import { verifyAdmin } from '@/lib/actions/auth'
 import { prisma } from '@/lib/prisma'
 import { rateLimit, getIpIdentifier } from '@/lib/rate-limit'
 import { sanitizeFilename } from '@/lib/security'
+import { resolveUploadsDir } from '@/lib/uploads-path'
 import { createHash } from 'crypto'
 import sharp from 'sharp'
 
@@ -174,8 +175,8 @@ export async function POST(request: NextRequest) {
             fileName = `${prefix}${hash}_${finalName}${targetExtension}`
         }
 
-        // Créer le répertoire s'il n'existe pas
-        const uploadDir = path.join(process.cwd(), 'public', 'uploads', 'books')
+        // Créer le répertoire persistant (hors .next/standalone) s'il n'existe pas
+        const uploadDir = resolveUploadsDir('books')
         await mkdir(uploadDir, { recursive: true })
 
         // Vérifier que le chemin final est bien dans le répertoire autorisé (anti path traversal)

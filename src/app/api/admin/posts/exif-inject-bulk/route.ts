@@ -4,6 +4,7 @@ import { verifyAdmin } from '@/lib/actions/auth'
 import { exiftool } from 'exiftool-vendored'
 import path from 'path'
 import fs from 'fs'
+import { resolvePublicFile } from '@/lib/uploads-path'
 
 export async function POST(req: Request) {
     try {
@@ -17,7 +18,7 @@ export async function POST(req: Request) {
             })
 
             if (post?.coverImage && post.coverImage.startsWith('/uploads/')) {
-                const filePath = path.join(process.cwd(), 'public', post.coverImage)
+                const filePath = resolvePublicFile(post.coverImage)
 
                 if (fs.existsSync(filePath)) {
                     const kwArray = data.keywords ? data.keywords.split(',').map((k: string) => k.trim()).filter(Boolean) : []

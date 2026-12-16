@@ -6,6 +6,7 @@ import { existsSync } from 'fs'
 import { verifyAdmin } from './auth'
 import { sanitizeFilename } from '@/lib/security'
 import { createHash } from 'crypto'
+import { resolvePublicDir, resolveUploadsDir } from '@/lib/uploads-path'
 
 // Liste blanche des types MIME et signatures (magic bytes) autorisés
 const ALLOWED_FILES: Record<string, string[]> = {
@@ -68,7 +69,7 @@ async function handleSecureUpload(file: File, subDir: string, prefix: string) {
     const filename = `${prefix}_${hash}_${baseName}.jpg`
 
     // 5. Préparation du chemin
-    const uploadDir = join(process.cwd(), 'public', 'uploads', subDir)
+    const uploadDir = resolveUploadsDir(subDir)
     if (!existsSync(uploadDir)) {
         await mkdir(uploadDir, { recursive: true })
     }
@@ -157,7 +158,7 @@ export async function deleteBookImage(imageUrl: string) {
             return { success: false, error: "URL d'image invalide" }
         }
 
-        const publicDir = join(process.cwd(), 'public')
+        const publicDir = resolvePublicDir()
         const filepath = normalize(join(publicDir, imageUrl))
 
         // Empêcher la suppression hors du dossier public/uploads

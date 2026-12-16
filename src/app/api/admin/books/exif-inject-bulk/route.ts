@@ -4,6 +4,7 @@ import { verifyAdmin } from '@/lib/actions/auth'
 import { exiftool } from 'exiftool-vendored'
 import path from 'path'
 import fs from 'fs'
+import { resolvePublicFile } from '@/lib/uploads-path'
 
 export async function POST(req: Request) {
     try {
@@ -24,7 +25,7 @@ export async function POST(req: Request) {
         for (const book of books) {
             if (!book.image || !book.image.startsWith('/uploads/')) continue
 
-            const filePath = path.join(process.cwd(), 'public', book.image)
+            const filePath = resolvePublicFile(book.image)
             if (!fs.existsSync(filePath)) continue
 
             const edit = edits[book.id]

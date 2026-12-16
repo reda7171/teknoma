@@ -46,22 +46,33 @@ npx prisma generate
 NEXT_BUILD_CPUS=1 RAYON_NUM_THREADS=2 UV_THREADPOOL_SIZE=2 NODE_OPTIONS="--max-old-space-size=1024" npm run build
 
 echo "📁 [3/5] Préparation du bundle standalone..."
-rm -rf "$BUILD_DIR/.next/standalone/public" "$BUILD_DIR/.next/standalone/.next/static"
-cp -r "$BUILD_DIR/public" "$BUILD_DIR/.next/standalone/public"
-mkdir -p "$BUILD_DIR/.next/standalone/.next"
-cp -r "$BUILD_DIR/.next/static" "$BUILD_DIR/.next/standalone/.next/static"
-cp -f "$APP_DIR/.env" "$BUILD_DIR/.next/standalone/.env"
-
-# Préserver les fichiers uploadés en production dans standalone/public/uploads si présents
-if [ -d "$APP_DIR/public/uploads" ]; then
-  mkdir -p "$BUILD_DIR/.next/standalone/public/uploads"
-  cp -rn "$APP_DIR/public/uploads/." "$BUILD_DIR/.next/standalone/public/uploads/" 2>/dev/null || true
+# Récupérer tout éventuel upload qui aurait été écrit dans l'ancien standalone/public (sécurité anti-perte)
+if [ -d "$APP_DIR/.next/standalone/public/uploads" ] && [ ! -L "$APP_DIR/.next/standalone/public" ]; then
+  echo "🛟 Sauvegarde des uploads présents dans l'ancien standalone vers $APP_DIR/public/uploads..."
+  mkdir -p "$APP_DIR/public/uploads"
+  cp -rn "$APP_DIR/.next/standalone/public/uploads/." "$APP_DIR/public/uploads/" 2>/dev/null || true
 fi
+
+# Snapshot léger de sauvegarde avant déploiement (conserve les 2 dernières archives)
+BACKUP_DIR="/var/www/tekno-backups"
+mkdir -p "$BACKUP_DIR"
+if [ -d "$APP_DIR/public/uploads" ]; then
+  tar -czf "$BACKUP_DIR/uploads_$(date +%Y%m%d_%H%M%S).tar.gz" -C "$APP_DIR/public" uploads 2>/dev/null || true
+  ls -1t "$BACKUP_DIR"/uploads_*.tar.gz 2>/dev/null | tail -n +3 | xargs -r rm -f
+fi
+
+# Lier public vers le dossier persistant $APP_DIR/public (jamais de copie isolée)
+rm -rf "$BUILD_DIR/.next/standalone/public" "$BUILD_DIR/.next/standalone/.next/static"
+ln -sfn "$APP_DIR/public" "$BUILD_DIR/.next/standalone/public"
+mkdir -p "$BUILD_DIR/.next/standalone/.next"
+cp -a "$BUILD_DIR/.next/static" "$BUILD_DIR/.next/standalone/.next/static"
+cp -f "$APP_DIR/.env" "$BUILD_DIR/.next/standalone/.env"
 
 echo "🔄 [4/5] Bascule atomique vers $APP_DIR et redémarrage PM2..."
 cd "$APP_DIR"
 git fetch "$REPO_URL" "$BRANCH"
 git reset --hard FETCH_HEAD
+ln -sfn "$APP_DIR/public" "$BUILD_DIR/.next/standalone/public"
 
 rm -rf "$APP_DIR/.next.old"
 if [ -d "$APP_DIR/.next" ]; then

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { join } from 'path'
 import { readFile } from 'fs/promises'
 import { existsSync } from 'fs'
+import { resolvePublicDir, resolveUploadsDir } from '@/lib/uploads-path'
 
 // Headers CORS pour permettre à Instagram/Facebook de télécharger les images
 const CORS_HEADERS = {
@@ -17,12 +18,13 @@ export async function OPTIONS() {
 }
 
 // Handle HEAD requests: return headers without body, useful for social platforms validation
-export async function HEAD(req: NextRequest, { params }: { params: { path: string[] } }) {
-    const pathArray = params.path || []
+export async function HEAD(req: NextRequest, { params }: { params: Promise<{ path: string[] }> | { path: string[] } }) {
+    const resolved = await Promise.resolve(params)
+    const pathArray = resolved.path || []
     if (pathArray.some(segment => segment.includes('..'))) {
         return new NextResponse('Forbidden', { status: 403 })
     }
-    const filePath = join(process.cwd(), 'public', 'uploads', ...pathArray)
+    const filePath = resolveUploadsDir(...pathArray)
     if (!existsSync(filePath)) {
         return new NextResponse('Not found', { status: 404 })
     }
@@ -42,18 +44,19 @@ export async function HEAD(req: NextRequest, { params }: { params: { path: strin
     })
 }
 
-export async function GET(req: NextRequest, { params }: { params: { path: string[] } }) {
-    const pathArray = params.path || []
+export async function GET(req: NextRequest, { params }: { params: Promise<{ path: string[] }> | { path: string[] } }) {
+    const resolved = await Promise.resolve(params)
+    const pathArray = resolved.path || []
     
     // Sécurité: Empêcher de remonter dans les dossiers (Path Traversal)
     if (pathArray.some(segment => segment.includes('..'))) {
         return new NextResponse('Forbidden', { status: 403 })
     }
 
-    const filePath = join(process.cwd(), 'public', 'uploads', ...pathArray)
+    const filePath = resolveUploadsDir(...pathArray)
     
     if (!existsSync(filePath)) {
-        const placeholderPath = join(process.cwd(), 'public', 'book-placeholder.png')
+        const placeholderPath = join(resolvePublicDir(), 'book-placeholder.png')
         if (existsSync(placeholderPath)) {
             const buf = await readFile(placeholderPath)
             return new NextResponse(buf, {

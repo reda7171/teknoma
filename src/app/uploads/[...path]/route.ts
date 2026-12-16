@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server'
 import { join } from 'path'
 import { readFile } from 'fs/promises'
 import { existsSync } from 'fs'
+import { resolvePublicDir, resolveUploadsDir } from '@/lib/uploads-path'
 
 const CORS_HEADERS = {
     'Access-Control-Allow-Origin': '*',
@@ -34,7 +35,7 @@ export async function HEAD(req: NextRequest, { params }: { params: Promise<{ pat
         return new NextResponse('Forbidden', { status: 403 })
     }
 
-    const localPath = join(process.cwd(), 'public', 'uploads', ...pathArray)
+    const localPath = resolveUploadsDir(...pathArray)
     if (existsSync(localPath)) {
         return new NextResponse(null, {
             headers: {
@@ -64,7 +65,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ path
         return new NextResponse('Forbidden', { status: 403 })
     }
 
-    const localPath = join(process.cwd(), 'public', 'uploads', ...pathArray)
+    const localPath = resolveUploadsDir(...pathArray)
 
     // 1. Si le fichier existe localement sur le disque
     if (existsSync(localPath)) {
@@ -107,7 +108,7 @@ export async function GET(req: NextRequest, { params }: { params: Promise<{ path
 
     // 3. Fallback: Renvoyer le placeholder local pour ne jamais faire planter next/image
     try {
-        const placeholderPath = join(process.cwd(), 'public', 'book-placeholder.png')
+        const placeholderPath = join(resolvePublicDir(), 'book-placeholder.png')
         if (existsSync(placeholderPath)) {
             const placeholderBuffer = await readFile(placeholderPath)
             return new NextResponse(placeholderBuffer, {
