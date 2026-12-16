@@ -2,7 +2,7 @@
 set -eu
 
 CONTAINER_NAME="${TEKNO_DB_CONTAINER:-tekno_db}"
-BACKUP_DIR="${TEKNO_BACKUP_DIR:-/var/www/tekno/backups}"
+BACKUP_DIR="${TEKNO_BACKUP_DIR:-/opt/tekno/backups}"
 DATE="$(date +'%Y-%m-%d_%H-%M-%S')"
 FILENAME="backup_tekno_db_${DATE}.sql"
 TEMP_FILE="${BACKUP_DIR}/.${FILENAME}.part"

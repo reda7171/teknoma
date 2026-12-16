@@ -109,12 +109,12 @@ jobs:
           host: ${{ secrets.VPS_HOST }}
           username: ${{ secrets.VPS_USERNAME }}
           password: ${{ secrets.VPS_PASSWORD }}
-          port: 2222
+          port: 49222
           command_timeout: 60m
           script: |
             # Aller dans le dossier
-            echo "${{ secrets.VPS_PASSWORD }}" | sudo -S mkdir -p /var/www/tekno
-            cd /var/www/tekno
+            echo "${{ secrets.VPS_PASSWORD }}" | sudo -S mkdir -p /opt/tekno
+            cd /opt/tekno
 
             # Initialisation robuste de Git si absente
             if [ ! -d ".git" ]; then
@@ -124,7 +124,7 @@ jobs:
             fi
 
             echo "${{ secrets.VPS_PASSWORD }}" | sudo -S git remote set-url origin https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/reda7171/tekno.git
-            echo "${{ secrets.VPS_PASSWORD }}" | sudo -S git config --global --add safe.directory /var/www/tekno
+            echo "${{ secrets.VPS_PASSWORD }}" | sudo -S git config --global --add safe.directory /opt/tekno
 
             # Synchronisation
             echo "Recuperation du code..."
@@ -135,14 +135,14 @@ jobs:
             # Permissions et Cron
             if [ -d "scripts" ]; then
               echo "${{ secrets.VPS_PASSWORD }}" | sudo -S chmod +x scripts/backup-db.sh
-              (crontab -l 2>/dev/null | grep -q "backup-db.sh") || (crontab -l 2>/dev/null; echo "0 3 * * * /var/www/tekno/scripts/backup-db.sh >> /var/www/tekno/backups/backup.log 2>&1") | crontab -
+              (crontab -l 2>/dev/null | grep -q "backup-db.sh") || (crontab -l 2>/dev/null; echo "0 3 * * * /opt/tekno/scripts/backup-db.sh >> /opt/tekno/backups/backup.log 2>&1") | crontab -
               echo "${{ secrets.VPS_PASSWORD }}" | sudo -S chmod +x scripts/vps-clean-cache.sh
-              (crontab -l 2>/dev/null | grep -q "vps-clean-cache.sh") || (crontab -l 2>/dev/null; echo "0 4 * * * /var/www/tekno/scripts/vps-clean-cache.sh >> /var/www/tekno/backups/cache-clean.log 2>&1") | crontab -
+              (crontab -l 2>/dev/null | grep -q "vps-clean-cache.sh") || (crontab -l 2>/dev/null; echo "0 4 * * * /opt/tekno/scripts/vps-clean-cache.sh >> /opt/tekno/backups/cache-clean.log 2>&1") | crontab -
               (crontab -l 2>/dev/null | grep -q "vps-status") || (crontab -l 2>/dev/null; echo "*/10 * * * * curl -s 'https://tekno.ma/api/cron/vps-status?alert_only=true' > /dev/null 2>&1") | crontab -
               echo "${{ secrets.VPS_PASSWORD }}" | sudo -S chmod +x scripts/jumia-status-cron.sh
               echo "${{ secrets.VPS_PASSWORD }}" | sudo -S mkdir -p /var/log/tekno
               echo "${{ secrets.VPS_PASSWORD }}" | sudo -S touch /var/log/tekno/jumia-status-cron.log
-              (crontab -l 2>/dev/null | grep -q "jumia-status-cron.sh") || (crontab -l 2>/dev/null; echo "*/10 * * * * flock -n /tmp/tekno-jumia-status.lock /var/www/tekno/scripts/jumia-status-cron.sh >> /var/log/tekno/jumia-status-cron.log 2>&1") | crontab -
+              (crontab -l 2>/dev/null | grep -q "jumia-status-cron.sh") || (crontab -l 2>/dev/null; echo "*/10 * * * * flock -n /tmp/tekno-jumia-status.lock /opt/tekno/scripts/jumia-status-cron.sh >> /var/log/tekno/jumia-status-cron.log 2>&1") | crontab -
               (crontab -l 2>/dev/null | grep -q "abandoned-cart-reminder") || (crontab -l 2>/dev/null; echo "*/15 * * * * curl -s 'https://tekno.ma/api/cron/abandoned-cart-reminder?key=une_cle_secrete_pour_cron_2026' > /dev/null 2>&1") | crontab -
             fi
 

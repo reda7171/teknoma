@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-ENV_FILE="${TEKNO_ENV_FILE:-/var/www/tekno/.env}"
+ENV_FILE="${TEKNO_ENV_FILE:-/opt/tekno/.env}"
 APP_URL="${TEKNO_APP_URL:-https://tekno.ma}"
 
 if [[ ! -f "$ENV_FILE" ]]; then

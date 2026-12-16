@@ -4,12 +4,12 @@ set -e
 DATE=$(date '+%Y-%m-%d %H:%M:%S')
 echo "=== [$DATE] Redémarrage / Vérification du conteneur WAHA ==="
 
-ENV_FILE="/var/www/tekno/.env"
+ENV_FILE="/opt/tekno/.env"
 if [ -f "$ENV_FILE" ]; then
     export $(grep -E '^(TELEGRAM_BOT_TOKEN|TELEGRAM_CHAT_ID|WAHA_API_KEY)=' "$ENV_FILE" | xargs 2>/dev/null || true)
 fi
 
-cd /var/www/tekno
+cd /opt/tekno
 
 echo "Lancement ou rechargement du service WAHA..."
 if command -v docker &> /dev/null; then

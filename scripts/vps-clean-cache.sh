@@ -4,7 +4,7 @@ set -e
 DATE=$(date '+%Y-%m-%d %H:%M:%S')
 echo "=== [$DATE] Début du contrôle nocturne VPS Tekno Store ==="
 
-ENV_FILE="/var/www/tekno/.env"
+ENV_FILE="/opt/tekno/.env"
 if [ -f "$ENV_FILE" ]; then
     export $(grep -E '^(TELEGRAM_BOT_TOKEN|TELEGRAM_CHAT_ID)=' "$ENV_FILE" | xargs)
 fi
@@ -16,8 +16,8 @@ echo "Utilisation RAM : ${MEM_PERCENT}% (${USED_MEM}Mo / ${TOTAL_MEM}Mo)"
 
 # Nettoyer uniquement le cache de build local. Le cache du conteneur actif ne
 # doit pas être supprimé pendant que Next.js traite des requêtes.
-if [ -d "/var/www/tekno/.next/cache" ]; then
-    rm -rf /var/www/tekno/.next/cache
+if [ -d "/opt/tekno/.next/cache" ]; then
+    rm -rf /opt/tekno/.next/cache
     echo "Cache de build local supprimé."
 fi
 
