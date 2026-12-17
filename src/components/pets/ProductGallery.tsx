@@ -99,7 +99,9 @@ export default function ProductGallery({ images, title, locale }: ProductGallery
                     tabIndex={safeImages.length > 1 ? 0 : undefined}
                     role="group"
                     aria-label={labels.gallery}
-                    className="flex snap-x snap-mandatory overflow-x-auto overscroll-x-contain no-scrollbar touch-pan-x"
+                    className={`flex snap-x snap-mandatory overscroll-x-contain no-scrollbar touch-auto ${
+                        safeImages.length > 1 ? 'overflow-x-auto' : 'overflow-x-hidden'
+                    }`}
                     style={{ scrollbarWidth: 'none' }}
                 >
                     {safeImages.map((src, idx) => (
