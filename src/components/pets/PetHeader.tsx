@@ -20,6 +20,7 @@ import {
   Headphones,
   HardDrive,
   Tag,
+  BookOpen,
 } from 'lucide-react'
 import { useCartStore } from '@/store/cart'
 import { useUIStore } from '@/store/ui'
@@ -84,6 +85,7 @@ export default function PetHeader() {
     { href: '/products?category=Audio', label: c.care },
     { href: '/products?category=Accessoires', label: c.accessories },
     { href: '/products?category=Stockage', label: c.small },
+    { href: '/blog', label: t.blog },
     { href: '/about', label: t.about }
   ]
 
@@ -350,6 +352,20 @@ export default function PetHeader() {
                 </div>
               )
             })}
+
+            {/* Lien Blog dans le menu mobile */}
+            <Link
+              href="/blog"
+              onClick={() => setOpen(false)}
+              className="flex items-center justify-between rounded-2xl border border-gray-200 bg-gray-50/70 px-4 py-3.5 text-sm font-black text-[#1A1C1F] transition hover:bg-white hover:text-[#1976D2]"
+            >
+              <span className="flex items-center gap-3">
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 bg-white text-[#1976D2]">
+                  <BookOpen className="h-4 w-4" />
+                </span>
+                <span>{t.blog}</span>
+              </span>
+            </Link>
           </div>
         </nav>
       )}
