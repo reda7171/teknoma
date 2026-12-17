@@ -81,7 +81,8 @@ export default function ChatBot() {
 
                 // Auto-open logic
                 const hasOpened = sessionStorage.getItem('bot_auto_opened')
-                if (!hasOpened && !pathname?.includes('/admin')) {
+                const isHiddenRoute = pathname?.includes('/admin') || pathname?.includes('/checkout')
+                if (!hasOpened && !isHiddenRoute) {
                     setTimeout(() => {
                         setUnread(1)
                         sessionStorage.setItem('bot_auto_opened', 'true')
@@ -105,7 +106,7 @@ export default function ChatBot() {
         }
     }, [open])
 
-    if (!mounted || pathname?.includes('/admin')) return null
+    if (!mounted || pathname?.includes('/admin') || pathname?.includes('/checkout')) return null
 
     const handleFeedback = (index: number, type: 'up' | 'down') => {
         setMessages(prev => prev.map((msg, i) => i === index ? { ...msg, feedback: type } : msg))

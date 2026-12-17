@@ -277,6 +277,7 @@ export default function WhatsAppButton({ phone, agentName }: WhatsAppButtonProps
 
     if (!mounted) return null
     if (pathname?.includes('/admin')) return null
+    if (pathname?.includes('/checkout')) return null
 
     // Libellé de l'info-bulle contextuelle
     let tooltipText = ''
