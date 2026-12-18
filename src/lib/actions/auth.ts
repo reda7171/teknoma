@@ -15,7 +15,7 @@ const LoginSchema = z.object({
     password: z.string().min(1, 'Le mot de passe est requis'),
 })
 
-const ADMIN_LOGIN_ROLES = ['ADMIN', 'MANAGER', 'CONFIRMATOR', 'BLOG_MODERATOR']
+const ADMIN_LOGIN_ROLES = ['ADMIN', 'MANAGER', 'CONFIRMATOR', 'BLOG_MODERATOR', 'TEST']
 const DIRECT_PORTAL_ROLES = ['SELLER', 'INFLUENCER']
 const APPROVAL_TTL_MS = 10 * 60 * 1000
 
@@ -87,7 +87,8 @@ export async function login(formData: FormData): Promise<LoginResult> {
         const telegram2faSetting = await prisma.siteSettings.findUnique({
             where: { key: 'telegram_admin_2fa' }
         })
-        const requireTelegramApproval = telegram2faSetting?.value === 'true'
+        // Confirmation Telegram requise par défaut avant chaque connexion admin (sauf désactivation explicite)
+        const requireTelegramApproval = telegram2faSetting?.value !== 'false'
 
         if (requireTelegramApproval && user.role !== 'INFLUENCER' && user.role !== 'SELLER') {
             // Créer une requête d'approbation
@@ -113,10 +114,20 @@ export async function login(formData: FormData): Promise<LoginResult> {
                 ]
             }
 
+            let sentOk = false
             try {
-                await sendTelegramMessage(text, undefined, undefined, replyMarkup)
+                const tgResult = await sendTelegramMessage(text, undefined, undefined, replyMarkup)
+                sentOk = Boolean(tgResult?.ok)
             } catch (e) {
                 console.error('Erreur notification Telegram admin login:', e)
+            }
+
+            if (!sentOk) {
+                await prisma.adminAuthRequest.delete({ where: { id: request.id } }).catch(() => {})
+                return {
+                    success: false,
+                    error: "Impossible d'envoyer la demande de confirmation sur Telegram. Vérifiez la configuration du bot."
+                }
             }
 
             return {
@@ -185,7 +196,7 @@ export async function login(formData: FormData): Promise<LoginResult> {
 
         return {
             success: true,
-            redirect: user.role === 'INFLUENCER' ? '/influencer' : (user.role === 'SELLER' ? '/seller' : '/admin'),
+            redirect: user.role === 'INFLUENCER' ? '/influencer' : (user.role === 'SELLER' ? '/seller' : (user.role === 'TEST' ? '/admin/products' : '/admin')),
         }
     } catch (error) {
         console.error('Erreur lors de la connexion:', error)
@@ -285,7 +296,7 @@ export async function checkApprovalStatus(requestId: string): Promise<LoginResul
 
         return {
             success: true,
-            redirect: '/admin',
+            redirect: user.role === 'TEST' ? '/admin/products' : '/admin',
         }
     }
     return { success: false, error: 'Statut inconnu' }
@@ -392,7 +403,7 @@ export async function verifyAdmin() {
         where: { id: userId },
         select: { role: true }
     })
-    const staffRoles = ['ADMIN', 'MANAGER', 'SELLER', 'CONFIRMATOR', 'BLOG_MODERATOR']
+    const staffRoles = ['ADMIN', 'MANAGER', 'SELLER', 'CONFIRMATOR', 'BLOG_MODERATOR', 'TEST']
 
     if (!user || !staffRoles.includes(user.role)) {
         throw new Error('Interdit - Permission administrateur requise')
@@ -425,6 +436,36 @@ export async function getAdminRole() {
         select: { role: true }
     })
     return user?.role || null
+}
+
+/**
+ * Rôle de l'admin connecté + menus autorisés (onglet « Rôles & Permissions »).
+ * allowed = null : pas de restriction configurée pour ce rôle.
+ */
+export async function getAdminAccess(): Promise<{ role: string | null; allowed: string[] | null; email: string | null; fullName: string | null }> {
+    const userId = await getAdminUser()
+    const user = userId
+        ? await prisma.user.findUnique({
+            where: { id: userId },
+            select: { role: true, email: true, fullName: true }
+        })
+        : null
+
+    const role = user?.role ?? await getAdminRole()
+    const email = user?.email ?? null
+    const fullName = user?.fullName ?? null
+
+    if (!role || role === 'ADMIN') return { role, allowed: null, email, fullName }
+
+    const setting = await prisma.siteSettings.findUnique({ where: { key: 'role_permissions' } })
+    let permissions: Record<string, string[]> = {}
+    try {
+        permissions = JSON.parse(setting?.value || '{}')
+    } catch {
+        permissions = {}
+    }
+    const allowed = permissions[role]
+    return { role, allowed: Array.isArray(allowed) ? allowed : null, email, fullName }
 }
 
 export async function resetPassword(email: string, newPassword: string): Promise<{ success: boolean; error?: string }> {

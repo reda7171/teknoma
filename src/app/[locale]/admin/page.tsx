@@ -4,7 +4,7 @@ import Link from 'next/link'
 import Image from 'next/image'
 import { getBadgeStats } from '@/lib/actions/analytics'
 import DashboardAnalytics from '@/components/admin/DashboardAnalytics'
-import { isAuthenticated, getAdminRole, getAdminUser } from '@/lib/actions/auth'
+import { verifyAdmin, getAdminRole, getAdminUser } from '@/lib/actions/auth'
 import { redirect } from 'next/navigation'
 import { getSetting } from '@/lib/actions/site-settings'
 import ScanRetourButton from '@/components/admin/ScanRetourButton'
@@ -373,12 +373,16 @@ export default async function AdminDashboard(props: { params: Promise<{ locale: 
     const params = await props.params
     const { locale } = params
 
-    const isAuth = await isAuthenticated()
-    if (!isAuth) {
+    try {
+        await verifyAdmin()
+    } catch {
         redirect(`/${locale}/admin/login`)
     }
 
     const role = await getAdminRole()
+    if (role === 'TEST') {
+        redirect(`/${locale}/admin/products`)
+    }
     const userId = await getAdminUser()
 
     const stats = await getStats(role, userId)

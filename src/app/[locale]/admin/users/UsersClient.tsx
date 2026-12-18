@@ -336,7 +336,7 @@ export default function UsersClient({ initialUsers, initialPermissions }: { init
                                                     <option value="INFLUENCER">Influenceur</option>
                                                     <option value="MANAGER">Manager</option>
                                                     <option value="ADMIN">Admin</option>
-                                                    <option value="TEST">Test</option>
+                                                    <option value="TEST">Opérateur</option>
                                                     <option value="BLOG_MODERATOR">Modérateur blog</option>
                                                 </select>
                                                 {user.role === 'BLOG_MODERATOR' && user.managedLanguages && (
@@ -402,7 +402,7 @@ export default function UsersClient({ initialUsers, initialPermissions }: { init
                                     onClick={() => setSelectedRole(role)}
                                     className={`w-full text-left px-4 py-3 rounded-xl font-bold uppercase tracking-widest text-xs transition-colors ${selectedRole === role ? 'bg-black text-white' : 'bg-gray-50 text-gray-600 hover:bg-gray-100'}`}
                                 >
-                                    {role} ({users.filter(u => u.role === role).length})
+                                    {role === 'TEST' ? 'Opérateur' : role} ({users.filter(u => u.role === role).length})
                                 </button>
                             ))}
                             <div className="mt-4 p-4 bg-red-50 text-red-600 rounded-xl text-xs font-bold border border-red-100">
@@ -412,7 +412,7 @@ export default function UsersClient({ initialUsers, initialPermissions }: { init
 
                         <div className="flex-1">
                             <div className="flex items-center justify-between mb-6 border-b border-gray-100 pb-4">
-                                <h3 className="font-bold text-gray-900">Permissions : {selectedRole}</h3>
+                                <h3 className="font-bold text-gray-900">Permissions : {selectedRole === 'TEST' ? 'Opérateur' : selectedRole}</h3>
                                 <button
                                     onClick={handleSavePermissions}
                                     disabled={savingPermissions}
@@ -657,7 +657,7 @@ export default function UsersClient({ initialUsers, initialPermissions }: { init
                                             <option value="INFLUENCER">Influenceur</option>
                                             <option value="MANAGER">Manager</option>
                                             <option value="ADMIN">Admin</option>
-                                            <option value="TEST">Test</option>
+                                            <option value="TEST">Opérateur</option>
                                             <option value="BLOG_MODERATOR">Modérateur blog</option>
                                         </select>
                                     </div>

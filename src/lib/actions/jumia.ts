@@ -316,14 +316,35 @@ export async function resyncCleanJumiaSellerSku(bookIds: string[]) {
 }
 
 
-function cleanJumiaProductName(name: string): string {
+function escapeRegex(value: string): string {
+    return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+}
+
+function cleanJumiaProductName(name: string, forbiddenTerms: string[] = []): string {
     if (!name) return ''
-    return name
+    let cleaned = name
         .replace(/[|]/g, ' - ')
         .replace(/[<>{}[\]~^\\_*+=#$@!?;"]/g, ' ')
+
+    // Retirer le nom de marque et le nom de boutique interdits dans le titre par l'API Jumia
+    for (const term of forbiddenTerms) {
+        const trimmed = term.trim()
+        if (trimmed.length < 2) continue
+        const pattern = new RegExp(`(^|\\s)${escapeRegex(trimmed)}(?=\\s|$)`, 'gi')
+        cleaned = cleaned.replace(pattern, ' ')
+    }
+
+    return cleaned
         .replace(/\s*-\s*-\s*/g, ' - ')
+        .replace(/^[\s\-:,]+|[\s\-:,]+$/g, '')
         .replace(/\s+/g, ' ')
         .trim()
+}
+
+function isJumiaAllowedImageUrl(url: string): boolean {
+    if (!url || url.startsWith('data:')) return false
+    const cleanPath = url.split('?')[0].split('#')[0].toLowerCase()
+    return /\.(jpe?g|png)$/.test(cleanPath)
 }
 
 function cleanJumiaDescription(desc: string): string {
@@ -380,12 +401,57 @@ export async function publishBooksToJumia(bookIds: string[], targetLang: 'all' |
 
         for (const book of books) {
             const hasArabic = (str: string) => /[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF]/.test(str);
+            const brandCode = book.jumiaBrandCode || defaultBrandCode;
+            const brandName = book.jumiaBrandName || defaultBrandName || book.author || "Generic";
+            const categoryCode = book.jumiaCategoryCode || defaultCategoryCode;
+            const categoryName = book.jumiaCategoryName || defaultCategoryName || book.category || "Electronics";
+
+            if (!brandCode) {
+                return { success: false, message: `Marque Jumia manquante pour "${book.title}". Sélectionnez une marque Jumia avant de publier.` };
+            }
+            if (!categoryCode) {
+                return { success: false, message: `Catégorie Jumia manquante pour "${book.title}". Sélectionnez une catégorie Jumia avant de publier.` };
+            }
+
+            const forbiddenTitleTerms = [
+                book.jumiaBrandName || '',
+                book.author || '',
+                'Tekno Store',
+                'tekno.ma',
+                'Tekno',
+            ].filter(Boolean);
+
+            const rawImages = parseImages(book.image).map((imgUrl) =>
+                imgUrl.startsWith('/') ? `https://tekno.ma${imgUrl}` : imgUrl
+            );
+            const validImages = rawImages.filter(isJumiaAllowedImageUrl);
+            if (validImages.length === 0) {
+                return {
+                    success: false,
+                    message: `Image non compatible Jumia pour "${book.title}". Jumia accepte uniquement JPEG, JPG ou PNG (les formats WebP/GIF sont refusés).`
+                };
+            }
+
+            const markupMultiplier = 1 + ((book.jumiaPriceMarkup || 0) / 100);
+            const basePriceRaw = Number(book.originalPrice && book.originalPrice > 0 ? book.originalPrice : book.price);
+            const globalPrice = Math.round(Math.ceil(basePriceRaw * markupMultiplier) * 100) / 100;
+            if (!Number.isFinite(globalPrice) || globalPrice <= 0) {
+                return { success: false, message: `Prix invalide (≤ 0) pour "${book.title}". Le prix global doit être strictement supérieur à 0.` };
+            }
+
+            const rawSalePrice = book.originalPrice && book.originalPrice > book.price
+                ? Math.round(Math.ceil(book.price * markupMultiplier) * 100) / 100
+                : 0;
+            const validSalePrice = rawSalePrice > 0 && rawSalePrice < globalPrice ? rawSalePrice : 0;
+
+            const safeStock = Math.max(0, Math.floor(Number(getSellableStock(book) ?? 0)));
+
             const rawTitleAr = book.title || book.titleEn || book.titleFr || `Produit ${book.id.substring(0, 8)}`;
-            const titleAr = cleanJumiaProductName(rawTitleAr).substring(0, 60).replace(/[-:,]+$/, '').trim();
+            const titleAr = cleanJumiaProductName(rawTitleAr, forbiddenTitleTerms).substring(0, 60).replace(/[-:,]+$/, '').trim();
 
             let rawTitleFr = book.titleFr || book.titleEn || `Produit High-Tech - ${book.sellerSku || book.id.substring(0, 8)}`;
             if (hasArabic(rawTitleFr)) rawTitleFr = `Produit High-Tech - ${book.sellerSku || book.id.substring(0, 8)}`;
-            const titleFr = cleanJumiaProductName(rawTitleFr).substring(0, 60).replace(/[-:,]+$/, '').trim();
+            const titleFr = cleanJumiaProductName(rawTitleFr, forbiddenTitleTerms).substring(0, 60).replace(/[-:,]+$/, '').trim();
 
             const descArRaw = cleanJumiaDescription(book.description || book.descriptionEn || book.descriptionFr || titleAr);
             let descFrRaw = cleanJumiaDescription(book.descriptionFr || book.descriptionEn || book.longDescription || `Produit High-Tech certifié - ${book.sellerSku || book.id.substring(0, 8)}`);
@@ -393,7 +459,7 @@ export async function publishBooksToJumia(bookIds: string[], targetLang: 'all' |
 
             const padDesc = (desc: string) => {
                 const cleaned = cleanJumiaDescription(desc);
-                const suffix = " - Découvrez ce produit High-Tech certifié Tekno Store, livré neuf sous emballage d'origine avec garantie et performance optimale.";
+                const suffix = " - Découvrez ce produit High-Tech certifié neuf sous emballage d'origine avec garantie et performance optimale.";
                 const padded = cleaned.length >= 50 ? cleaned.substring(0, 9000) : (cleaned + " " + suffix).substring(0, 9000);
                 return padded.replace(/\n/g, '<br/>');
             };
@@ -401,13 +467,11 @@ export async function publishBooksToJumia(bookIds: string[], targetLang: 'all' |
             const descAr = padDesc(descArRaw);
             const descFr = padDesc(descFrRaw);
 
-            const markupMultiplier = 1 + ((book.jumiaPriceMarkup || 0) / 100);
-
-            const baseName = titleFr.padEnd(15, ' ').substring(0, 60);
+            const baseName = (titleFr || `Produit High-Tech ${book.id.substring(0, 8)}`).padEnd(15, ' ').substring(0, 60);
             const baseDesc = padDesc(descFr);
 
             const rawTitleEn = book.titleEn || book.titleFr || book.title || `Tech Product - ${book.sellerSku || book.id.substring(0, 8)}`;
-            const titleEn = cleanJumiaProductName(rawTitleEn).substring(0, 60).replace(/[-:,]+$/, '').trim();
+            const titleEn = cleanJumiaProductName(rawTitleEn, forbiddenTitleTerms).substring(0, 60).replace(/[-:,]+$/, '').trim();
             const descEnRaw = book.descriptionEn || book.descriptionFr || book.description || `Certified High-Tech product - ${book.sellerSku || book.id.substring(0, 8)}`;
             const descEn = padDesc(descEnRaw);
 
@@ -419,31 +483,31 @@ export async function publishBooksToJumia(bookIds: string[], targetLang: 'all' |
             if (targetLang === 'ar') {
                 primaryName = (titleAr || baseName).padEnd(15, ' ').substring(0, 60);
                 primaryDesc = descAr;
-                nameTranslations = [{ language: "AR", value: titleAr.substring(0, 60) }];
+                nameTranslations = [{ language: "AR", value: (titleAr || baseName).substring(0, 60) }];
                 descTranslations = [{ language: "AR", value: descAr }];
             } else if (targetLang === 'fr') {
                 primaryName = titleFr.padEnd(15, ' ').substring(0, 60);
                 primaryDesc = descFr;
-                nameTranslations = [{ language: "FR", value: titleFr.substring(0, 60) }];
+                nameTranslations = [{ language: "FR", value: (titleFr || baseName).substring(0, 60) }];
                 descTranslations = [{ language: "FR", value: descFr }];
             } else if (targetLang === 'en') {
                 primaryName = titleEn.padEnd(15, ' ').substring(0, 60);
                 primaryDesc = descEn;
-                nameTranslations = [{ language: "EN", value: titleEn.substring(0, 60) }];
+                nameTranslations = [{ language: "EN", value: (titleEn || baseName).substring(0, 60) }];
                 descTranslations = [{ language: "EN", value: descEn }];
             } else {
                 primaryName = baseName;
                 primaryDesc = baseDesc;
                 nameTranslations = [
-                    { language: "AR", value: titleAr.substring(0, 60) },
-                    { language: "FR", value: titleFr.substring(0, 60) }
+                    { language: "AR", value: (titleAr || baseName).substring(0, 60) },
+                    { language: "FR", value: (titleFr || baseName).substring(0, 60) }
                 ];
                 descTranslations = [
                     { language: "AR", value: descAr },
                     { language: "FR", value: descFr }
                 ];
                 if (book.titleEn) {
-                    nameTranslations.push({ language: "EN", value: titleEn.substring(0, 60) });
+                    nameTranslations.push({ language: "EN", value: (titleEn || baseName).substring(0, 60) });
                 }
                 if (book.descriptionEn) {
                     descTranslations.push({ language: "EN", value: descEn });
@@ -464,43 +528,39 @@ export async function publishBooksToJumia(bookIds: string[], targetLang: 'all' |
                 gtinBarcode: book.isbn || undefined,
                 variation: "1",
                 brand: {
-                    code: book.jumiaBrandCode || defaultBrandCode,
-                    name: book.jumiaBrandName || defaultBrandName || book.author || "Generic"
+                    code: brandCode,
+                    name: brandName
                 },
                 category: {
-                    code: book.jumiaCategoryCode || defaultCategoryCode,
-                    name: book.jumiaCategoryName || defaultCategoryName || book.category || "Electronics"
+                    code: categoryCode,
+                    name: categoryName
                 },
-                images: parseImages(book.image).map((imgUrl, idx) => ({
-                    url: imgUrl.startsWith('/') ? `https://tekno.ma${imgUrl}` : imgUrl,
+                images: validImages.map((imgUrl, idx) => ({
+                    url: imgUrl,
                     primary: idx === 0
                 })),
                 price: {
                     currency: "MAD",
-                    value: Math.ceil((book.originalPrice || book.price) * markupMultiplier),
-                    salePrice: (book.originalPrice && book.originalPrice > book.price) ? {
-                        value: Math.ceil(book.price * markupMultiplier),
+                    value: globalPrice,
+                    salePrice: validSalePrice > 0 ? {
+                        value: validSalePrice,
                         startAt: new Date(Date.now() + 86400000).toISOString().split('T')[0],
                         endAt: new Date(Date.now() + 31536000000).toISOString().split('T')[0]
                     } : undefined
                 },
-                stock: getSellableStock(book),
+                stock: safeStock,
                 attributes: [
-                    ...(book.isbn ? [{
-                        name: "isbn",
-                        value: book.isbn
-                    }] : []),
                     {
                         name: "short_description",
-                        value: cleanJumiaDescription((book.jumiaHighlights || `<ul><li>Produit: ${book.title}</li><li>Marque: ${book.author}</li><li>Catégorie: ${book.category || 'High-Tech'}</li></ul>`).replace(/\|/g, '-'))
+                        value: cleanJumiaDescription((book.jumiaHighlights || `<ul><li>Produit: ${titleFr || book.title}</li><li>Marque: ${brandName}</li><li>Catégorie: ${categoryName}</li></ul>`).replace(/\|/g, '-'))
                     },
                     {
                         name: "package_content",
-                        value: cleanJumiaDescription((book.jumiaPackageContent || `1 x Produit : ${book.title}`).replace(/\|/g, '-'))
+                        value: cleanJumiaDescription((book.jumiaPackageContent || `1 x Produit : ${titleFr || book.title}`).replace(/\|/g, '-'))
                     },
                     {
                         name: "model",
-                        value: book.author || "Standard"
+                        value: brandName || "Standard"
                     },
                     {
                         name: "product_weight",

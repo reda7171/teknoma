@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { usePathname, useRouter, useParams } from 'next/navigation'
 import { useState, useEffect, useMemo } from 'react'
-import { logout, isAuthenticated, getAdminRole } from '@/lib/actions/auth'
+import { logout, isAuthenticated, getAdminAccess } from '@/lib/actions/auth'
+import { ROLES_WITH_FIXED_ACCESS, isAdminPathAllowed, firstAllowedAdminPath } from '@/lib/admin-permissions'
 import { getSettingsByCategory } from '@/lib/actions/site-settings'
 import {
     LayoutDashboard,
@@ -77,6 +78,10 @@ export default function AdminLayout({
     const [sidebarOpen, setSidebarOpen] = useState(false)
     const [sidebarCollapsed, setSidebarCollapsed] = useState(true) // Collapsed by default
     const [userRole, setUserRole] = useState<string | null>(null)
+    const [userEmail, setUserEmail] = useState<string | null>(null)
+    const [userFullName, setUserFullName] = useState<string | null>(null)
+    // Menus autorisés pour le rôle (null = aucune restriction configurée)
+    const [allowedMenus, setAllowedMenus] = useState<string[] | null>(null)
     const [pendingJumiaCount, setPendingJumiaCount] = useState(0)
     const [expandedMenus, setExpandedMenus] = useState<Record<string, boolean>>({
         'Configuration': false
@@ -87,7 +92,14 @@ export default function AdminLayout({
             .then(setFeatureSettings)
             .catch(console.error)
 
-        getAdminRole().then(setUserRole).catch(console.error)
+        getAdminAccess().then(({ role, allowed, email, fullName }) => {
+            setUserRole(role)
+            setUserEmail(email)
+            setUserFullName(fullName)
+            if (role && !ROLES_WITH_FIXED_ACCESS.includes(role)) {
+                setAllowedMenus(allowed ?? null)
+            }
+        }).catch(console.error)
 
         import('@/app/[locale]/admin/jumia-orders/actions').then(({ getPendingJumiaOrdersCount }) => {
             getPendingJumiaOrdersCount().then(setPendingJumiaCount).catch(console.error)
@@ -305,11 +317,42 @@ export default function AdminLayout({
             })
         }
 
+        if (userRole === 'TEST') {
+            filteredNav = filteredNav.filter(item => item.name === 'Catalogue')
+        }
+
+        // Rôles configurés dans « Rôles & Permissions » (/admin/users)
+        if (allowedMenus) {
+            filteredNav = filteredNav
+                .map(item => ({
+                    ...item,
+                    children: item.children.filter(child => isAdminPathAllowed(child.href, allowedMenus))
+                }))
+                .filter(item => item.children.length > 0)
+        }
+
         return filteredNav
-    }, [allNavigation, features, userRole])
+    }, [allNavigation, features, userRole, allowedMenus])
 
     const pathname = usePathname()
     const router = useRouter()
+
+    // Empêche l'accès direct par URL à une page non autorisée pour ce rôle
+    useEffect(() => {
+        if (!pathname || pathname.endsWith('/admin/login')) return
+        if (userRole === 'TEST') {
+            if (!isAdminPathAllowed(pathname, ['books', 'packs'])) {
+                router.replace(`/${lang}/admin/products`)
+            }
+            return
+        }
+        if (!allowedMenus) return
+        if (isAdminPathAllowed(pathname, allowedMenus)) return
+        const target = firstAllowedAdminPath(allowedMenus)
+        if (target && `/${lang}${target}` !== pathname) {
+            router.replace(`/${lang}${target}`)
+        }
+    }, [pathname, allowedMenus, userRole, lang, router])
 
     useEffect(() => {
         navigation.forEach(item => {
@@ -501,11 +544,27 @@ export default function AdminLayout({
                         </div>
                         <div className="flex items-center gap-3 mb-4 p-2 rounded-2xl bg-white border border-slate-100 shadow-sm">
                             <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 to-blue-700 flex items-center justify-center shadow-lg shadow-blue-100 shrink-0">
-                                <span className="text-sm font-bold text-white tracking-widest">AD</span>
+                                <span className="text-sm font-bold text-white tracking-widest">
+                                    {(userFullName || (userRole === 'TEST' ? 'OP' : userRole) || 'AD').slice(0, 2).toUpperCase()}
+                                </span>
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="text-sm font-bold text-slate-900 truncate">Administrateur</p>
-                                <p className="text-[10px] text-slate-500 font-medium truncate">Contact.tekno.ma@gmail.com</p>
+                                <p className="text-sm font-bold text-slate-900 truncate">
+                                    {userRole === 'TEST'
+                                        ? 'Opérateur'
+                                        : userRole === 'MANAGER'
+                                          ? 'Manager'
+                                          : userRole === 'CONFIRMATOR'
+                                            ? 'Confirmateur'
+                                            : userRole === 'BLOG_MODERATOR'
+                                              ? 'Modérateur Blog'
+                                              : userRole === 'SELLER'
+                                                ? 'Vendeur'
+                                                : 'Administrateur'}
+                                </p>
+                                <p className="text-[10px] text-slate-500 font-medium truncate">
+                                    {userEmail || 'Contact.tekno.ma@gmail.com'}
+                                </p>
                             </div>
                         </div>
 

@@ -385,6 +385,42 @@ export default async function BlogPostPage({ params }: { params: Promise<{ slug:
                 )}
 
                 <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-4 md:pt-6 md:pb-6">
+                    {/* Fil d'Ariane visible (Breadcrumb SEO & navigation) */}
+                    <nav
+                        aria-label="Breadcrumb"
+                        className="mb-4 flex flex-wrap items-center gap-1.5 text-xs font-semibold text-slate-500"
+                    >
+                        <Link
+                            href="/"
+                            className="inline-flex items-center gap-1 hover:text-[#1976D2] transition-colors"
+                        >
+                            <Home className="h-3.5 w-3.5" />
+                            <span>{locale === 'ar' ? 'الرئيسية' : locale === 'en' ? 'Home' : 'Accueil'}</span>
+                        </Link>
+                        <ChevronRight className="h-3.5 w-3.5 text-slate-400 rtl:rotate-180 shrink-0" />
+                        <Link
+                            href="/blog"
+                            className="hover:text-[#1976D2] transition-colors"
+                        >
+                            {locale === 'ar' ? 'المدونة' : 'Blog'}
+                        </Link>
+                        {post.category && (
+                            <>
+                                <ChevronRight className="h-3.5 w-3.5 text-slate-400 rtl:rotate-180 shrink-0" />
+                                <Link
+                                    href={`/blog?category=${encodeURIComponent(post.category)}`}
+                                    className="hover:text-[#1976D2] transition-colors"
+                                >
+                                    {post.category}
+                                </Link>
+                            </>
+                        )}
+                        <ChevronRight className="h-3.5 w-3.5 text-slate-400 rtl:rotate-180 shrink-0" />
+                        <span className="line-clamp-1 max-w-[260px] sm:max-w-md font-bold text-slate-800" aria-current="page">
+                            {post.title}
+                        </span>
+                    </nav>
+
                     {/* Call to action vers le livre lié à l'article */}
                     {linkedBook && (
                         <div className="mb-4 sm:mb-6 bg-white/95 backdrop-blur-md border border-amber-200/90 rounded-2xl p-4 sm:p-5 shadow-sm hover:shadow-md transition-all overflow-hidden">

@@ -19,7 +19,30 @@ export default function LoginPage() {
     const [pendingRequestId, setPendingRequestId] = useState<string | null>(null)
 
     useEffect(() => {
-        let eventSource: EventSource
+        let eventSource: EventSource | undefined
+        let pollTimer: ReturnType<typeof setInterval> | undefined
+        let resolved = false
+
+        const finalizeApproval = async () => {
+            if (!pendingRequestId || resolved) return
+            const result = await checkApprovalStatus(pendingRequestId)
+            if (result.success && 'redirect' in result) {
+                resolved = true
+                eventSource?.close()
+                if (pollTimer) clearInterval(pollTimer)
+                const from = safeRedirectPath(searchParams.get('from'), result.redirect)
+                router.push(from)
+                router.refresh()
+            } else if (!result.success && !('pending' in result && result.pending)) {
+                resolved = true
+                eventSource?.close()
+                if (pollTimer) clearInterval(pollTimer)
+                setIsWaitingApproval(false)
+                setPendingRequestId(null)
+                setError(('error' in result ? result.error : undefined) || 'Erreur lors de la validation')
+                setLoading(false)
+            }
+        }
 
         if (isWaitingApproval && pendingRequestId) {
             eventSource = new EventSource(`/api/auth/stream?requestId=${pendingRequestId}`)
@@ -27,37 +50,27 @@ export default function LoginPage() {
             eventSource.onmessage = async (event) => {
                 try {
                     const data = JSON.parse(event.data)
-
                     if (data.status === 'APPROVED' || data.status === 'REJECTED') {
-                        eventSource.close()
-                        // Appel final à checkApprovalStatus pour valider et créer les cookies
-                        const result = await checkApprovalStatus(pendingRequestId)
-
-                        if (result.success && 'redirect' in result) {
-                            const from = safeRedirectPath(searchParams.get('from'), result.redirect)
-                            router.push(from)
-                            router.refresh()
-                        } else if (!result.success && !('pending' in result && result.pending)) {
-                            setIsWaitingApproval(false)
-                            setPendingRequestId(null)
-                            setError(result.error || 'Erreur lors de la validation')
-                            setLoading(false)
-                        }
+                        await finalizeApproval()
                     }
-                } catch (error) {
-                    console.error("Erreur parsing SSE", error)
+                } catch (err) {
+                    console.error("Erreur parsing SSE", err)
                 }
             }
 
             eventSource.onerror = () => {
-                eventSource.close()
+                eventSource?.close()
             }
+
+            // Repli par polling toutes les 2,5s si le flux SSE est mis en mémoire tampon
+            pollTimer = setInterval(() => {
+                finalizeApproval().catch(() => {})
+            }, 2500)
         }
 
         return () => {
-            if (eventSource) {
-                eventSource.close()
-            }
+            eventSource?.close()
+            if (pollTimer) clearInterval(pollTimer)
         }
     }, [isWaitingApproval, pendingRequestId, router, searchParams])
 
@@ -112,7 +125,18 @@ export default function LoginPage() {
                                 <Clock className="w-8 h-8 text-yellow-600" />
                             </div>
                             <h2 className="text-xl font-bold text-gray-900 mb-2">En attente d&apos;approbation</h2>
-                            <p className="text-gray-600">Veuillez patienter, attendez l&apos;approbation du super admin via Telegram.</p>
+                            <p className="text-gray-600 mb-6">Veuillez confirmer ou refuser la connexion sur Telegram.</p>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    setIsWaitingApproval(false)
+                                    setPendingRequestId(null)
+                                    setLoading(false)
+                                }}
+                                className="rounded-lg border border-gray-300 px-4 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50 transition-colors"
+                            >
+                                Annuler
+                            </button>
                         </div>
                     ) : (
                         <form onSubmit={handleSubmit} className="space-y-6">

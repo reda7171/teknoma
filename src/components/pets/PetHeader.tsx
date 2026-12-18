@@ -84,9 +84,7 @@ export default function PetHeader() {
     { href: '/products?category=Mac%20%26%20Apple', label: c.mac },
     { href: '/products?category=Audio', label: c.care },
     { href: '/products?category=Accessoires', label: c.accessories },
-    { href: '/products?category=Stockage', label: c.small },
-    { href: '/blog', label: t.blog },
-    { href: '/about', label: t.about }
+    { href: '/products?category=Stockage', label: c.small }
   ]
 
   return (
@@ -233,10 +231,10 @@ export default function PetHeader() {
         </Link>
 
         <Link
-          href="/contact"
-          className="ms-auto flex items-center justify-center gap-1.5 rounded-full bg-[#75C300] px-4 py-1.5 text-xs font-bold text-[#1A1C1F] hover:bg-[#68ad00] transition"
+          href="/blog"
+          className="rounded-lg px-3 py-2 text-gray-700 hover:bg-gray-100 hover:text-[#1976D2] transition-colors"
         >
-          {c.contact}
+          {t.blog}
         </Link>
       </nav>
 

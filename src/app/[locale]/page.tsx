@@ -1,4 +1,5 @@
 import { HomeWorlds, HomeMore } from '@/components/pets/PetHomeSections'
+import HomeBlogSection from '@/components/pets/HomeBlogSection'
 import HeaderWithUser from '@/components/HeaderWithUser'
 import Footer from '@/components/Footer'
 import PetArtwork from '@/components/pets/PetArtwork'
@@ -66,10 +67,10 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const c = getPetCopy(locale)
 
   // Cache Data Cache 120s : zéro requête SQL répétée sur la page d'accueil
-  const { products, customSlides } = await getCached(
+  const { products, customSlides, latestPosts } = await getCached(
     `homepage:payload:${locale}`,
     async () => {
-      const [rawProducts, slides] = await Promise.all([
+      const [rawProducts, slides, localePosts] = await Promise.all([
         prisma.book.findMany({
           where: { active: true, status: 'APPROVED' },
           orderBy: { createdAt: 'desc' },
@@ -87,8 +88,42 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           },
           take: 48
         }).catch(() => []),
-        getHomeSlides()
+        getHomeSlides(),
+        prisma.post.findMany({
+          where: { published: true, language: locale },
+          orderBy: { publishedAt: 'desc' },
+          select: {
+            id: true,
+            title: true,
+            slug: true,
+            excerpt: true,
+            coverImage: true,
+            category: true,
+            publishedAt: true,
+            totalReadTime: true,
+          },
+          take: 3,
+        }).catch(() => [])
       ])
+
+      const finalPosts =
+        localePosts.length > 0 || locale === 'fr'
+          ? localePosts
+          : await prisma.post.findMany({
+              where: { published: true, language: 'fr' },
+              orderBy: { publishedAt: 'desc' },
+              select: {
+                id: true,
+                title: true,
+                slug: true,
+                excerpt: true,
+                coverImage: true,
+                category: true,
+                publishedAt: true,
+                totalReadTime: true,
+              },
+              take: 3,
+            }).catch(() => [])
 
       // Alléger le payload RSC envoyé aux composants clients (titre résolu + image principale uniquement)
       const mapped = rawProducts.map((p) => {
@@ -109,7 +144,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         }
       })
 
-      return { products: mapped, customSlides: slides }
+      return { products: mapped, customSlides: slides, latestPosts: finalPosts }
     },
     120
   )
@@ -284,6 +319,9 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
           title={c.reviewsTitle}
           subtitle={c.reviewsSubtitle}
         />
+
+        {/* DERNIERS ARTICLES DU BLOG (MAILLAGE SEO) */}
+        <HomeBlogSection posts={latestPosts} locale={locale} />
 
         {/* MORE HOMEPAGE SECTIONS: ROUTINES, VALUES, FAQ, HELP */}
         <HomeMore locale={locale} />

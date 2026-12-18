@@ -1368,6 +1368,27 @@ Ensure the descriptions are catchy, SEO-friendly, and professional. Use natural 
                             initialCategoryCode={book.jumiaCategoryCode}
                             initialCategoryName={book.jumiaCategoryName}
                         />
+                        {(() => {
+                            const imgs = parseImages(bookImage || book.image || '')
+                            const invalidImgs = imgs.filter((u) => {
+                                const clean = u.split('?')[0].split('#')[0].toLowerCase()
+                                return u.startsWith('data:') || !/\.(jpe?g|png)$/.test(clean)
+                            })
+                            const warnings: string[] = []
+                            if (!book.jumiaBrandCode) warnings.push('Code marque Jumia non sélectionné (la valeur par défaut sera utilisée).')
+                            if (!book.jumiaCategoryCode) warnings.push('Code catégorie Jumia non sélectionné (la valeur par défaut sera utilisée).')
+                            if ((book.price || 0) <= 0) warnings.push('Prix ≤ 0 : Jumia refuse les prix nuls ou négatifs.')
+                            if (invalidImgs.length > 0) warnings.push(`${invalidImgs.length} image(s) non JPG/PNG détectée(s) : Jumia refuse WebP/GIF.`)
+                            if (warnings.length === 0) return null
+                            return (
+                                <div className="mt-3 rounded-xl border border-amber-200 bg-amber-50 p-3 text-xs text-amber-900 space-y-1">
+                                    <p className="font-bold">Points de vigilance API Jumia :</p>
+                                    <ul className="list-disc pl-4 space-y-0.5">
+                                        {warnings.map((w, i) => <li key={i}>{w}</li>)}
+                                    </ul>
+                                </div>
+                            )
+                        })()}
                     </div>
 
                     {/* Jumia Highlights */}
