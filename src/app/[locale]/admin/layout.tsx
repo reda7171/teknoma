@@ -3,7 +3,7 @@
 import Link from 'next/link'
 import { usePathname, useRouter, useParams } from 'next/navigation'
 import { useState, useEffect, useMemo } from 'react'
-import { logout, isAuthenticated, getAdminAccess } from '@/lib/actions/auth'
+import { logout, getAdminRole, getAdminAccess } from '@/lib/actions/auth'
 import { ROLES_WITH_FIXED_ACCESS, isAdminPathAllowed, firstAllowedAdminPath } from '@/lib/admin-permissions'
 import { getSettingsByCategory } from '@/lib/actions/site-settings'
 import {
@@ -371,8 +371,9 @@ export default function AdminLayout({
         setSidebarOpen(false)
 
         if (!pathname?.endsWith('/admin/login')) {
-            isAuthenticated().then(isAuth => {
-                if (!isAuth) {
+            getAdminRole().then(role => {
+                const staffRoles = ['ADMIN', 'MANAGER', 'SELLER', 'CONFIRMATOR', 'BLOG_MODERATOR', 'TEST']
+                if (!role || !staffRoles.includes(role)) {
                     router.push(`/${lang}/admin/login`)
                 }
             }).catch(console.error)

@@ -22,25 +22,31 @@ export default function LoginPage() {
         let eventSource: EventSource | undefined
         let pollTimer: ReturnType<typeof setInterval> | undefined
         let resolved = false
+        let inFlight = false
 
         const finalizeApproval = async () => {
-            if (!pendingRequestId || resolved) return
-            const result = await checkApprovalStatus(pendingRequestId)
-            if (result.success && 'redirect' in result) {
-                resolved = true
-                eventSource?.close()
-                if (pollTimer) clearInterval(pollTimer)
-                const from = safeRedirectPath(searchParams.get('from'), result.redirect)
-                router.push(from)
-                router.refresh()
-            } else if (!result.success && !('pending' in result && result.pending)) {
-                resolved = true
-                eventSource?.close()
-                if (pollTimer) clearInterval(pollTimer)
-                setIsWaitingApproval(false)
-                setPendingRequestId(null)
-                setError(('error' in result ? result.error : undefined) || 'Erreur lors de la validation')
-                setLoading(false)
+            if (!pendingRequestId || resolved || inFlight) return
+            inFlight = true
+            try {
+                const result = await checkApprovalStatus(pendingRequestId)
+                if (result.success && 'redirect' in result) {
+                    resolved = true
+                    eventSource?.close()
+                    if (pollTimer) clearInterval(pollTimer)
+                    const from = safeRedirectPath(searchParams.get('from'), result.redirect)
+                    router.push(from)
+                    router.refresh()
+                } else if (!result.success && !('pending' in result && result.pending)) {
+                    resolved = true
+                    eventSource?.close()
+                    if (pollTimer) clearInterval(pollTimer)
+                    setIsWaitingApproval(false)
+                    setPendingRequestId(null)
+                    setError(('error' in result ? result.error : undefined) || 'Erreur lors de la validation')
+                    setLoading(false)
+                }
+            } finally {
+                inFlight = false
             }
         }
 

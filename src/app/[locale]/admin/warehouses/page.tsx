@@ -23,10 +23,15 @@ export default function WarehousesPage() {
 
     const load = async () => {
         setLoading(true)
-        const res = await fetch('/api/admin/warehouses')
-        const data = await res.json()
-        setWarehouses(data)
-        setLoading(false)
+        try {
+            const res = await fetch('/api/admin/warehouses')
+            const data = res.ok ? await res.json() : []
+            setWarehouses(Array.isArray(data) ? data : [])
+        } catch {
+            setWarehouses([])
+        } finally {
+            setLoading(false)
+        }
     }
 
     useEffect(() => { load() }, [])

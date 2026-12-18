@@ -51,15 +51,23 @@ export default function InventoryPage() {
 
     const load = useCallback(async () => {
         setLoading(true)
-        const params = new URLSearchParams()
-        if (warehouseFilter) params.set('warehouseId', warehouseFilter)
-        const [invRes, whRes] = await Promise.all([
-            fetch(`/api/admin/inventory?${params}`),
-            fetch('/api/admin/warehouses'),
-        ])
-        setInventory(await invRes.json())
-        setWarehouses(await whRes.json())
-        setLoading(false)
+        try {
+            const params = new URLSearchParams()
+            if (warehouseFilter) params.set('warehouseId', warehouseFilter)
+            const [invRes, whRes] = await Promise.all([
+                fetch(`/api/admin/inventory?${params}`),
+                fetch('/api/admin/warehouses'),
+            ])
+            const invData = invRes.ok ? await invRes.json() : []
+            const whData = whRes.ok ? await whRes.json() : []
+            setInventory(Array.isArray(invData) ? invData : [])
+            setWarehouses(Array.isArray(whData) ? whData : [])
+        } catch {
+            setInventory([])
+            setWarehouses([])
+        } finally {
+            setLoading(false)
+        }
     }, [warehouseFilter])
 
     // Charger les commandes (EXIT movements) pour l'entrepôt

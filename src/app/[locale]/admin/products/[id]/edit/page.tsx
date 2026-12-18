@@ -201,10 +201,18 @@ export default function EditBookPage({ params, searchParams }: { params: Promise
 
                 // Fetch warehouses and inventory
                 try {
-                    const whRes = await fetch('/api/admin/warehouses')
-                    const warehouses = await whRes.json()
-                    const invRes = await fetch(`/api/admin/inventory?bookId=${bookId}`)
-                    const inventory = await invRes.json()
+                    const [whRes, invRes] = await Promise.all([
+                        fetch('/api/admin/warehouses'),
+                        fetch(`/api/admin/inventory?bookId=${bookId}`)
+                    ])
+                    const warehousesRaw = whRes.ok ? await whRes.json() : []
+                    const inventoryRaw = invRes.ok ? await invRes.json() : []
+                    const warehouses = Array.isArray(warehousesRaw)
+                        ? warehousesRaw
+                        : (Array.isArray(warehousesRaw?.warehouses) ? warehousesRaw.warehouses : [])
+                    const inventory = Array.isArray(inventoryRaw)
+                        ? inventoryRaw
+                        : (Array.isArray(inventoryRaw?.inventory) ? inventoryRaw.inventory : [])
 
                     const stocks = warehouses.map((w: any) => {
                         const inv = inventory.find((i: any) => i.warehouseId === w.id)

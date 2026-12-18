@@ -226,6 +226,7 @@ export async function checkApprovalStatus(requestId: string): Promise<LoginResul
 
     if (request.status === 'PENDING') return { success: false, pending: true }
     if (request.status === 'REJECTED') return { success: false, error: 'Accès refusé par le super admin' }
+    if (request.status === 'CONSUMED') return { success: false, pending: true }
 
     if (request.status === 'APPROVED') {
         const claimed = await prisma.adminAuthRequest.updateMany({
